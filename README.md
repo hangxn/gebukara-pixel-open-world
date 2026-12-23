@@ -1,52 +1,85 @@
-# ⚔️ GEBUKARA v4 — Metroidvania Hutan Abyss
+# 🔺 GEBUKARA v5 — Metroidvania Hutan Abyss
 
 **▶️ Main sekarang: https://hangxn.github.io/gebukara-pixel-open-world/**
 
-GEBUKARA turun ke hutan Abyss sebagai ksatria pengembara. Game **metroidvania side-scrolling** yang jalan langsung di browser HP & desktop, tanpa install. Di v4, visualnya memakai sprite asli: ksatria berzirah dengan animasi lari, combo pedang, roll, dan mati; hutan parallax berlapis dengan pohon raksasa; serta monster babi hutan, lebah, siput raksasa, dan penjaga humanoid.
-
-Terinspirasi mekanik genre metroidvania: dunia saling terhubung, kemampuan baru membuka jalan lama, bangku untuk bernafas, dan boss yang polanya harus dipelajari. Nama, tempat, dan cerita orisinal.
+GEBUKARA turun ke hutan Abyss sebagai pengembara **bertudung merah**. Game **metroidvania side-scrolling** yang jalan langsung di browser HP & desktop, tanpa install. V5 menambah area kelima, boss baru, mode boss rush, skin, quest, dan pengaturan — jauh lebih seru dari v4.
 
 📦 Repo: https://github.com/hangxn/gebukara-pixel-open-world
 
-## 🗺️ Empat area, satu dunia
+## 🗺️ Lima area, satu dunia
 
-1. **Gerbang Abyss** — tutorial: gerak, lompat, serang 4 arah, pogo di jamur, bangku pertama, Nenek Luma.
-2. **Hutan Jamur** — lebah & siput penyembur, sarang lebah, pedagang jimat Miro, altar **Dash** untuk melewati celah lebar.
-3. **Kota Tenggelam** — hujan abadi, platform bergerak, penjaga humanoid, tuas gerbang, miniboss **Penjaga Gerbang Kota**, altar **Lompat Ganda**.
-4. **Puncak Kristal** — pohon emas, platform kristal, duri, dinding rahasia berisi jimat + serpih topeng, dan **Penjaga Puncak** — ksatria gelap multi-fase.
+1. **Gerbang Abyss** — rumah panjang Vikings, patung **Pantheon** (boss rush), tutorial, bangku pertama, Nenek Luma.
+2. **Hutan Jamur** — lebah & siput, pedagang Miro (quest Madu Emas), altar **Dash**, dan **Gerbang Madu** menuju sarang.
+3. **Kota Tenggelam** — pesisir laut Vikings, hujan, tangga kayu yang bisa dipanjat, penjaga viking biru, Bjarni, miniboss **Penjaga Gerbang Kota**, altar **Lompat Ganda**.
+4. **Puncak Kristal** — pohon emas, dinding rahasia, dan **Penjaga Puncak**.
+5. **Sarang Ratu Lebah** 🍯 — platform madu lengket, altar **Panjat Dinding**, dan boss **Ratu Lebah** bermahkota: sengat charge, hujan sengat, summon lebah.
 
 ## 🎮 Cara main
 
-- **HP:** analog kiri (gerak + arah atas/bawah untuk ayunan), tombol **LOMPAT / SERANG / DASH / FOKUS** kanan. Multi-touch: gerak sambil menyerang bisa.
-- **Desktop:** A/D atau panah gerak · W/S arah ayunan · Space/K lompat · J/Z serang · Shift/L dash · tahan C/I fokus · E interaksi · M peta · P/Esc jeda · N suara.
-- **Jiwa:** memukul monster mengisi wadah jiwa. **Tap FOKUS** menembak jiwa; **tahan FOKUS** sambil diam menyembuhkan 1 topeng.
-- **Pogo:** serang ke bawah di udara untuk memantul dari monster, jamur pegas, dan duri.
-- **Bangku:** menyembuhkan, menyimpan permainan, memperbarui peta, dan tempat memasang **jimat** (takik terbatas: jangkauan, jiwa rakus, fokus tenang, langkah ringan, kulit duri).
-- **Mati bukan akhir:** bayangan gelapmu menunggu di tempat kau tumbang sambil membawa semua geo. Kalahkan dia untuk mengambilnya kembali.
-- **Geo** dari monster dan batu geo bisa dibelanjakan jimat di Miro, Pedagang Spora.
-- Permainan tersimpan otomatis di browser (bangku, geo, kemampuan, jimat, boss yang tumbang) dan kompatibel dengan simpanan v3. Tombol **LANJUTKAN** muncul di menu bila ada simpanan.
+- **HP:** analog kiri, tombol **LOMPAT / SERANG / DASH / FOKUS / AKSI** kanan. Multi-touch. Mode kidal tersedia di Pengaturan.
+- **Desktop:** A/D gerak · W/S arah ayunan · Space lompat · J serang · Shift dash · tahan C fokus · E interaksi · M peta · P jeda.
+- **Nail Art:** tahan SERANG sampai berkilau emas, lepas = gelombang tebasan damage 3×.
+- **Hantaman Jiwa:** analog bawah + tap FOKUS di udara = menghantam tanah AoE.
+- **Jiwa:** pukul monster untuk mengisi jiwa. Tap FOKUS menembak; tahan FOKUS menyembuhkan topeng.
+- **Combo & kritis:** hit beruntun tanpa kena pukul menaikkan combo (bonus geo tiap 10), serangan bisa kritis emas.
+- **Elite emas:** monster langka ber-aura emas, HP tebal, drop geo besar + Madu Emas.
+- **Quest & koleksi:** 5 Madu Emas untuk Miro, 20 Spora Emas tersebar (hadiah serpih topeng + geo), pencapaian di jurnal jeda.
+- **Pantheon Gebukara:** boss rush 3 penjaga berurutan di patung Abyss, ada timer + rekor + gelar.
+- **Skin:** Tudung Merah (awal), Ksatria Baja (kalahkan miniboss / 400 geo), Ksatria Senja (tamat / menang Pantheon / 800 geo).
+- **Kereta Lebah:** fast travel antar bangku yang sudah dikunjungi, dari panel bangku.
+- **Pengaturan:** kesulitan Santai/Normal/Abyss (Abyss: topeng maks 3, geo 2×), ukuran & opasitas tombol, mode kidal, kualitas efek, getar HP.
+- **Bangku** menyembuhkan, menyimpan, memasang jimat (7 jimat). Mati meninggalkan bayangan pembawa geo.
+- Simpanan v3/v4 tetap kompatibel — LANJUTKAN langsung jalan.
 
-## ✨ Fitur
+## ✨ Fitur teknis
 
-- Hero sprite **Fantasy Knight**: idle, run, combo pedang bergantian, dash/roll, lompat/jatuh, wall slide, crouch fokus, kena pukul, mati — semua animasi asli dari asset pack.
-- Dunia **Legacy Fantasy: High Forest**: langit + deretan pohon parallax, pohon besar hijau/gelap/emas/merah per area, tile tanah berumput, jembatan papan, batu berlumut, jamur, sarang lebah, pagar, peti, gerbang tambang, rak buku kota.
-- Monster aset: **babi hutan** charger, **lebah** terbang menyengat, **siput** yang bersembunyi di cangkang setelah kena pukul, **penjaga humanoid**, babi raksasa, miniboss, dan boss ksatria gelap — lengkap dengan animasi hit/mati.
-- Fisika platformer enak: coyote time, jump buffer, lompat variabel, wall slide/jump, dash, lompat ganda, platform bergerak, jamur pegas.
-- Peta area yang sudah dikunjungi, tablet lore, NPC berdialog Bahasa Indonesia, dinding rahasia, serpih topeng (+1 HP maksimum).
-- Layar loading aset dengan progress; bila aset gagal dimuat, game tetap jalan dengan gambar prosedural cadangan.
-- Suara + musik ambient prosedural WebAudio, intensitas naik saat boss. Tanpa dependensi JavaScript, ringan di HP.
-
-## 🛠️ Teknologi
-
-HTML + CSS + JavaScript canvas murni, tanpa build step. Aset digabung jadi 5 atlas PNG di folder `assets/` (total ±330 KB) supaya loading cepat. Buka `index.html` lewat server lokal atau main versi live di GitHub Pages.
+- Karakter tudung merah dari animation sheet (latar putih dibersihkan flood-fill): idle, lari, lompat, putaran dash, jongkok fokus, serang, menghilang, mati meleleh.
+- Sprite Fantasy Knight (2 warna: skin + boss/shade), hutan Legacy Fantasy, dan aset Vikings (rumah panjang, laut, tangga, pinus, patung, koin, musuh viking).
+- Pohon parallax tertanam di tanah dengan bayangan kontak — tidak ada pohon mengambang.
+- Fisika: coyote, jump buffer, wall slide/jump/climb, tangga, platform madu lengket, platform bergerak, pogo.
+- Musik ambient berubah nada per area, SFX WebAudio, getar HP, layar loading aset + fallback prosedural.
+- 5 atlas PNG di `assets/` (±520 KB), nol dependensi JavaScript.
 
 ## 🎨 Kredit aset
 
-Sprite dan lingkungan memakai asset pack gratis berikut (boleh untuk game komersial, kredit dihargai):
+Asset pack gratis (boleh untuk game komersial, kredit dihargai):
 
+- **Super Dialogue Audio Pack v1** oleh **Dillon Becker** (dillonbecker.com), lisensi CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) — subset klip dipilih, dikompres OGG mono, dipakai sebagai suara NPC/Raka/boss; pack mentah tidak didistribusikan ulang. Aktor: Alex Brodie, Ian Lampert, Sean Lenhart, Karen Cenon, Meghan Christian
+- **Universal 16-Bit Pixel Art UI & HUD Pack** oleh **nvisibles** — https://nvisibles.itch.io (gratis personal+komersial, boleh modifikasi, jangan jual ulang sebagai aset)
+- **Raven Fantasy Icons** oleh **Caio / Clockwork Raven Studios** — hanya ikon terpilih yang dipakai di game, pack tidak didistribusikan ulang
 - **Fantasy Knight** oleh **aamatniekss** — https://aamatniekss.itch.io/fantasy-knight-free-pixelart-animated-character
 - **Legacy Fantasy: High Forest** oleh **Anokolisa** — https://anokolisa.itch.io/sidescroller-pixelart-sprites-asset-pack-forest-16x16
+- **Vikings Asset Pack** oleh **Fernando Baroli & Jose Maria Costa** — https://ferddn.itch.io/2d-platformer-free-asset-pack-vikings
+- Karakter tudung merah: animation sheet yang diberikan pemilik repo.
 
 ---
 
-Dibuat oleh **hangxn** · GEBUKARA v4.0
+Dibuat oleh **hangxn** · GEBUKARA v6.0
+
+## Cerita v6 — 24 Jam Menuju Hidup
+
+Berdasarkan naskah **"GEBUKARA: 24 Jam Menuju Hidup"** (10.206 kata). Raka, kurir bertudung merah, meninggal menyelamatkan adiknya Sinta — tetapi namanya tidak tertulis di Buku Ajal. Sang Pencatat memberinya **tujuh hari, tujuh Tugas Penebusan, tujuh Fragmen Hidup** (Nama, Janji, Kebaikan, Keberanian, Kebenaran, Pengampunan, Perpisahan). Gagal berarti meleleh jadi Shade.
+
+- Intro cutscene kematian Raka + dialog ketik bawah layar (ketuk/AKSI lanjut, pilihan moral 2 opsi).
+- Sang Pencatat di Gerbang Abyss, dialog berubah tiap fragmen; Nenek Luma, Miro, Pak Darsa, Ratu Lebah, Bjorn, Pak Wirya, Mbak Sari, Timo, Suara Ayah.
+- Objektif tugas aktif di HUD + jurnal pause + penanda peta; fragmen x/7 di HUD.
+- Pilihan moral tercatat (Shade Kecil, arwah miskin, lebah pekerja, Ayah, bayangan) memengaruhi ending.
+- Boss terakhir dua fase: Penjaga Puncak berubah jadi **MARA — Penelan Nama**. 3 ending: **Hidup Kembali**, **Penjaga Baru** (rahasia: 20 spora + quest sampingan + pilihan baik), **Meleleh Jadi Shade**. Setelah ending: lanjut eksplorasi atau NG+ (musuh lebih kuat, geo lebih besar, save tidak dihapus).
+- Quest sampingan cerita: Teh Terakhir Nenek (3 embun), Roti untuk Pak Wirya, Elite untuk Miro, Tablet Timo — selain Madu Miro & 20 Spora Emas.
+
+Kejujuran skala: naskah dirancang 24 jam tamat 100% sebagai peta jalan bertahap (v6–v10). V6 adalah kampanye cerita lengkap yang bisa ditamatkan di browser — bukan 24 jam konten.
+
+## 📱 APK Android (cara main utama)
+
+GEBUKARA sekarang aplikasi Android offline. GitHub Actions membangun APK otomatis setiap push ke `main`.
+
+1. Buka halaman **Releases** repo ini: https://github.com/hangxn/gebukara-pixel-open-world/releases
+2. Unduh **GEBUKARA.apk** dari rilis v6.0.
+3. Instal di HP Android. Bila diminta, izinkan "instal dari sumber tidak dikenal" untuk browser/file manager kamu.
+4. Main 100% offline — tidak butuh internet, save tersimpan di HP.
+
+Catatan tanda tangan: APK ditandatangani kunci debug dari CI (tidak ada keystore/password di repo publik). Bila suatu saat tanda tangan CI berubah, update mungkin perlu uninstall dulu sebelum instal versi baru — save bisa hilang, jadi duduk di bangku dulu.
+
+Build manual: tab **Actions** → workflow "Build GEBUKARA APK" → **Run workflow**. APK juga tersedia sebagai artifact run tersebut.
+
+Versi web/GitHub Pages hanya pratinjau sumber yang sama; fokus utama adalah APK. Proyek Android ada di `android/` (WebView native ringan, tanpa Capacitor/Node), workflow menyalin file game root ke assets APK saat build sehingga tidak ada duplikasi manual.

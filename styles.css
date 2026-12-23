@@ -62,11 +62,11 @@ h1 span{color:#7fd8c7}
 .miniBtn:disabled{opacity:.4}
 
 #touch{position:absolute;inset:0;z-index:28;pointer-events:none}
-#joy{position:absolute;left:22px;bottom:calc(26px + env(safe-area-inset-bottom));width:128px;height:128px;border-radius:50%;border:1px solid rgba(220,240,232,.34);background:radial-gradient(circle,rgba(255,255,255,.05),rgba(4,18,24,.42));pointer-events:auto;touch-action:none}
+#joy{position:absolute;left:22px;transform:scale(var(--btnScale,1));transform-origin:bottom left;opacity:var(--btnOpacity,.92);bottom:calc(26px + env(safe-area-inset-bottom));width:128px;height:128px;border-radius:50%;border:1px solid rgba(220,240,232,.34);background:radial-gradient(circle,rgba(255,255,255,.05),rgba(4,18,24,.42));pointer-events:auto;touch-action:none}
 #joy:before,#joy:after{content:"";position:absolute;background:rgba(220,240,232,.16)}
 #joy:before{left:50%;top:12px;bottom:12px;width:1px}#joy:after{top:50%;left:12px;right:12px;height:1px}
 #joyKnob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.72),rgba(111,190,178,.48) 48%,rgba(10,45,54,.78));border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 24px rgba(0,0,0,.4)}
-#buttons{position:absolute;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));width:196px;height:196px;pointer-events:none}
+#buttons{position:absolute;right:16px;transform:scale(var(--btnScale,1));transform-origin:bottom right;opacity:var(--btnOpacity,.92);bottom:calc(20px + env(safe-area-inset-bottom));width:196px;height:196px;pointer-events:none}
 .act{position:absolute;width:74px;height:74px;border-radius:50%;border:1px solid rgba(255,255,255,.48);background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.28),rgba(13,55,64,.72) 58%,rgba(4,18,24,.86));box-shadow:0 10px 28px rgba(0,0,0,.42);pointer-events:auto;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 .act b{font-size:24px;line-height:1}.act span{font-size:9px;font-weight:900;letter-spacing:.12em}
 .act.big{width:88px;height:88px;right:0;bottom:0;background:radial-gradient(circle at 35% 28%,rgba(255,240,190,.75),rgba(154,105,35,.78) 58%,rgba(54,34,8,.9))}
@@ -91,3 +91,12 @@ h1 span{color:#7fd8c7}
 #stage.inMenu #touch,#stage.inMenu #topButtons{opacity:0;pointer-events:none}
 #touch,#topButtons{transition:opacity .3s}
 #stage.inMap #touch{opacity:.25}
+
+body.lefty #joy{left:auto;right:22px;transform-origin:bottom right}
+body.lefty #buttons{right:auto;left:16px;transform-origin:bottom left}
+
+body.dialog-on .touchUI,body.dialog-on #interactBtn{opacity:.12;pointer-events:none}
+.ico{width:22px;height:22px;object-fit:none;object-position:0 0;image-rendering:pixelated;vertical-align:-5px;margin-right:5px;clip-path:inset(0 calc(100% - 22px) 0 0)}
+.charmIcon{image-rendering:pixelated}
+span.ico{display:inline-block;background-size:704px 22px;background-repeat:no-repeat}
+body.dialog-on #touch,body.dialog-on .act,body.dialog-on #joy{opacity:.10!important;pointer-events:none!important}
