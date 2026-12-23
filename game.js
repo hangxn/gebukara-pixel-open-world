@@ -118,7 +118,7 @@ function buzz(ms){if(settings.vibrate&&navigator.vibrate&&(!navigator.userActiva
    forest.png  : tiles/buildings/tree-assets/props/hive/interior.
    background.png: langit 480x272 di (0,0), deretan pohon (0,272,896,256).
    trees.png   : 4 pohon besar 448x400 (hijau, gelap, emas, merah). */
-const ASSET_FILES={knight:"assets/knight.png",mobs:"assets/mobs.png",forest:"assets/forest.png",background:"assets/background.png",trees:"assets/trees.png",hero:"assets/hero.png",creatures:"assets/creatures.png",mossy:"assets/mossy.png",ui:"assets/ui-darkages.png",kenney:"assets/ui-kenney.png"};
+const ASSET_FILES={knight:"assets/knight.png",mobs:"assets/mobs.png",forest:"assets/forest.png",background:"assets/background.png",trees:"assets/trees.png",hero:"assets/hero.png",creatures:"assets/creatures.png",mossy:"assets/mossy.png",ui:"assets/ui-darkages.png",kenney:"assets/ui-kenney.png",mara:"assets/boss-mara.webp",queen:"assets/boss-ratu-lebah.webp",latar:"assets/dunia-latar.webp"};
 const IMG={},IMG_OK={};
 let assetsLoaded=0,assetsFailed=0;
 const KNIGHT_ANIM={idle:[0,10],run:[1,10],attack:[2,4],attack2:[3,6],dash:[4,2],roll:[5,12],jump:[6,3],fall:[7,3],hit:[8,1],death:[9,10],wallslide:[10,3],crouch:[11,3],
@@ -142,7 +142,7 @@ const VIK={sea:[0,0,384,256],mountain:[384,0,160,198],island:[544,0,224,96],ladd
  spikes:[416,256,128,16],door:[544,256,19,28],ship:[576,256,31,26],groundBlock:[608,256,96,89]};
 function drawVik(name,dx,dy,dw,dh,alpha=1){const v=VIK[name];if(!v)return false;
   return drawForest("vik",v[0],v[1],v[2],v[3],dx,dy,dw,dh,alpha);}
-let knightWhite=null,mobsWhite=null,knightDark=null,mobsGold=null,knightGold=null,creaturesWhite=null,creaturesGold=null,heroWhite=null;
+let knightWhite=null,mobsWhite=null,knightDark=null,mobsGold=null,knightGold=null,creaturesWhite=null,creaturesGold=null,heroWhite=null,maraWhite=null,queenWhite=null;
 function tintedCopy(img,color){
   const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;
   const g=c.getContext("2d");g.drawImage(img,0,0);
@@ -194,12 +194,14 @@ function loadAssets(){
       if(name==="mobs"){mobsWhite=tintedCopy(img,"#ffffff");mobsGold=tintedCopy(img,"rgba(255,190,40,.55)");}
       if(name==="creatures"){creaturesWhite=tintedCopy(img,"#ffffff");creaturesGold=tintedCopy(img,"rgba(255,190,40,.55)");}
       if(name==="hero"){heroWhite=tintedCopy(img,"#ffffff");}
+      if(name==="mara"){maraWhite=tintedCopy(img,"#ffffff");}
+      if(name==="queen"){queenWhite=tintedCopy(img,"#ffffff");}
       settle(true);};
     img.onerror=()=>settle(false);
     // timeout per aset: lewat 12 detik anggap gagal, pakai fallback;
     // bila gambar akhirnya tiba, onload tetap meng-upgrade tampilan.
     setTimeout(()=>settle(false),12000);
-    img.src=ASSET_FILES[name]+"?v=71";
+    img.src=ASSET_FILES[name]+"?v=72";
   });
 }
 /* Gambar frame knight: cx=center, feetY=kaki, s=skala, face=1 kanan. */
@@ -553,7 +555,7 @@ function resize(){
   VW=canvas.clientWidth||window.innerWidth;VH=canvas.clientHeight||window.innerHeight;
   canvas.width=Math.round(VW*DPR);canvas.height=Math.round(VH*DPR);
   const aspect=VW/VH;
-  viewW=aspect<0.72?620:aspect<1.15?900:1240;
+  viewW=aspect<0.72?470:aspect<1.15?700:980; // v7.2 skala Hollow Knight: kamera zoom-in
   viewH=viewW/aspect;scale=VW/viewW;
 }
 window.addEventListener("resize",resize);
@@ -935,7 +937,7 @@ function hurtPlayer(dmg=1,fromX=null,heavy=false){
   return true;
 }
 function slashBox(){
-  const reach=hasCharm("reach")?78:60,cx=player.x+12,cy=player.y+22;
+  const reach=hasCharm("reach")?104:84,cx=player.x+12,cy=player.y+22;
   if(player.slashDir==="up")return{x:cx-34,y:player.y-reach+18,w:68,h:reach};
   if(player.slashDir==="down")return{x:cx-34,y:player.y+player.h-14,w:68,h:reach};
   return{x:player.face>0?cx+8:cx-8-reach,y:cy-38,w:reach,h:76};
@@ -1124,7 +1126,7 @@ function updatePlayer(dt){
   if(lad&&(Math.abs(input.y)>.35||player.onLadder)){
     player.onLadder=true;player.vy=input.y*235;player.vx=clamp((lad.x-cxp)*8,-160,160);
     player.grounded=false;player.jumps=save.abilities.double?1:0;
-    if(input.jumpPressed){player.onLadder=false;player.vy=-600;SFX.jump();}
+    if(input.jumpPressed){player.onLadder=false;player.vy=-735;SFX.jump();}
     if(player.y+player.h<=lad.y0+4&&input.y<0){player.onLadder=false;player.y=lad.y0-player.h;player.vy=0;}
     if(player.y+player.h>=lad.y1&&input.y>0)player.onLadder=false;
     moveEntity(player,dt,true);
@@ -1161,13 +1163,13 @@ function updatePlayer(dt){
   if(input.jumpPressed)player.jumpBuffer=.12;else player.jumpBuffer-=dt;
   if(player.jumpBuffer>0){
     if(player.grounded||player.coyote>0){
-      player.vy=-631;player.squash=-.22; // launch jump_tuner v7.1 (target 2.15 tile)
+      player.vy=-775;player.squash=-.22; // v7.2 launch: lompat ~151px = 1,64x badan visual 92
       player.grounded=false;player.coyote=0;player.jumpBuffer=0;player.jumps=save.abilities.double?1:0;SFX.jump();
       spawnParticles(player.x+12,player.y+44,8,"#cfe5dc",90,.4,2,120);
     }else if(player.wallDir!==0){
-      player.vy=-620;player.vx=-player.wallDir*330;player.face=-player.wallDir;player.jumpBuffer=0;SFX.jump();
+      player.vy=-760;player.vx=-player.wallDir*380;player.face=-player.wallDir;player.jumpBuffer=0;SFX.jump();
     }else if(save.abilities.double&&player.jumps>0){
-      player.vy=-600;player.jumps--;player.jumpBuffer=0;player.doubleTimer=.2;SFX.jump();
+      player.vy=-735;player.jumps--;player.jumpBuffer=0;player.doubleTimer=.2;SFX.jump();
       spawnParticles(player.x+12,player.y+58,22,"#d9b8ff",170,.55,3,-30);
       floater(player.x+12,player.y-8,"SAYAP!","#e8d8ff");
     }
@@ -1246,15 +1248,15 @@ function finishPlayerFrame(dt){
   // springs
   for(const s of springs){
     if(Math.abs(player.x+12-s.x)<s.r&&player.y+player.h>s.y-34&&player.y+player.h<s.y+24&&player.vy>=-80){
-      player.vy=-860;player.jumps=save.abilities.double?1:0;SFX.jump();
+      player.vy=-980;player.jumps=save.abilities.double?1:0;SFX.jump();
       spawnParticles(s.x,s.y-8,20,"#b8ffb0",180,.55,3,180);
     }
   }
   // spikes
   for(const s of spikes){
     if(rectsOverlap(player,s)&&player.invuln<=0){
-      if(hasCharm("thorn")){player.vy=-620;player.invuln=.6;floater(player.x+12,player.y-10,"DURI AMAN","#b8ffb0");}
-      else{if(SFX.trap)SFX.trap();hurtPlayer(1,s.x+s.w/2);player.vy=-560;}
+      if(hasCharm("thorn")){player.vy=-700;player.invuln=.6;floater(player.x+12,player.y-10,"DURI AMAN","#b8ffb0");}
+      else{if(SFX.trap)SFX.trap();hurtPlayer(1,s.x+s.w/2);player.vy=-680;}
     }
   }
   // safe respawn point + pits
@@ -2156,10 +2158,10 @@ function playerAnim(){
   if(Math.abs(player.vx)>34)return[A("run"),player.runPhase*2.6];
   return[A("idle"),time*7];
 }
-function heroScale(){return skinPrefix()==="red"?1.12:1.78;}
+function heroScale(){return skinPrefix()==="red"?1.55:2.45;} // v7.2 hero besar ala HK
 function drawSlashArc(){
   if(player.slashTime<=0)return;
-  const t=1-player.slashTime/.18,reach=hasCharm("reach")?78:60;
+  const t=1-player.slashTime/.18,reach=hasCharm("reach")?104:84;
   ctx.save();ctx.translate(player.x+12,player.y+44);ctx.scale(player.face,1);
   ctx.globalAlpha=.8*(1-t*.55);ctx.strokeStyle="#ffffff";ctx.lineWidth=6-t*3;ctx.lineCap="round";
   ctx.shadowColor="#b8ffe9";ctx.shadowBlur=14;ctx.beginPath();
@@ -2195,8 +2197,8 @@ function drawPlayerOld71(){
   }
   if(player.dead)return;
   for(const a of afterimages)
-    drawHeroFigure(a.x+12,a.y+44,1,a.face,{run:a.runPhase,alpha:a.life*1.5,air:true});
-  drawHeroFigure(player.x+12,player.y+44,1,player.face,{
+    drawHeroFigure(a.x+12,a.y+44,1.38,a.face,{run:a.runPhase,alpha:a.life*1.5,air:true});
+  drawHeroFigure(player.x+12,player.y+44,1.38,player.face,{
     run:player.runPhase,air:!player.grounded,vx:player.vx,
     slash:player.slashTime,slashDir:player.slashDir,reach:hasCharm("reach")?78:60,
     focus:player.focusTime,hurt:player.invuln>0&&player.dashTime<=0,
@@ -2262,51 +2264,68 @@ function drawNPCOld71(n){
   drawNameTag(n);
 }
 /* ---------------- Enemies (sprite aset) ---------------- */
+/* Boss Canva v7.2: cutout transparan, animasi transform melayang/napas/serang */
+function drawBossCanva(name,e,cx,feet,h){
+  if(!IMG_OK[name])return false;
+  const img=e.flash>0?(name==="mara"?maraWhite:queenWhite):IMG[name];
+  const w=h*img.naturalWidth/img.naturalHeight;
+  const bob=Math.sin(time*(name==="queen"?3.4:1.7)+e.x)* (name==="queen"?10:7);
+  const breathe=1+Math.sin(time*2.2+e.x)*.025;
+  let tilt=Math.sin(time*1.3+e.x)*.03,lunge=0,squash=1;
+  if(e.state==="telegraph"){tilt+=Math.sin(time*46)*.02;squash=.96;}
+  if(e.state==="charge"||e.state==="slam"){lunge=e.face*26;tilt+=e.face*.10;squash=1.05;}
+  ellipse(cx,feet+6,w*.30,10,"rgba(0,0,0,.42)");
+  ctx.save();ctx.translate(cx+lunge,feet+bob);ctx.rotate(tilt);
+  ctx.scale(e.face*breathe,squash/breathe);
+  ctx.drawImage(img,-w/2,-h,w,h);
+  ctx.restore();return true;
+}
 function enemySprite(e){
   const cx=e.x+e.w/2,feet=e.y+e.h,white=e.flash>0,gold=e.elite&&!white;
   if(e.elite)glowCircle(cx,e.y+e.h/2,e.w*.85,"#ffd76a",.4);
   const speed=Math.abs(e.vx);
   switch(e.kind){
     case "beetle": // Slime hijau (pack Slimes)
-      return drawCreature("slimeGreen",e.animT*(speed>150?14:10),cx,feet+4,74,e.face,{white,gold});
+      return drawCreature("slimeGreen",e.animT*(speed>150?14:10),cx,feet+4,124,e.face,{white,gold});
     case "brute": // Slime oranye raksasa bertanduk akar
-      return drawCreature("slimeOrange",e.animT*9,cx,feet+6,138,e.face,{white,gold});
+      return drawCreature("slimeOrange",e.animT*9,cx,feet+6,176,e.face,{white,gold});
     case "jumper": // Tanaman melompat (PlantJump)
-      return drawCreature(e.grounded?"plantJump":"plantJump2",e.animT*11,cx,feet+4,82,e.face,{white,gold});
+      return drawCreature(e.grounded?"plantJump":"plantJump2",e.animT*11,cx,feet+4,106,e.face,{white,gold});
     case "archer": // Bunga biru penembak (BlueFlower)
-      return drawCreature(e.state==="telegraph"?"blueFlower2":"blueFlower",e.animT*8,cx,feet+4,92,e.face,{white,gold});
+      return drawCreature(e.state==="telegraph"?"blueFlower2":"blueFlower",e.animT*8,cx,feet+4,118,e.face,{white,gold});
     case "kamikaze": { // Slime oranye kecil berkedip sebelum meledak
       const blink=e.state==="telegraph"&&Math.floor(time*14)%2===0;
       if(e.state==="telegraph")glowCircle(cx,e.y+e.h/2,64,"#ff5a3c",.55);
-      return drawCreature("slimeOrange",e.animT*16,cx,feet+4,64,e.face,{white:white||blink,gold});
+      return drawCreature("slimeOrange",e.animT*16,cx,feet+4,82,e.face,{white:white||blink,gold});
     }
     case "bat": { // tanaman terbang PlantJump2
-      return drawCreature("plantJump2",e.animT*13,cx,e.y+e.h+22,72,e.face,{white,gold});
+      return drawCreature("plantJump2",e.animT*13,cx,e.y+e.h+22,92,e.face,{white,gold});
     }
     case "spitter": // tanaman racun penyembur (Plant 8 Poison)
       return drawCreature(e.hideT>0?"plant7":"plantPoison",e.animT*8,cx,feet+4,96,e.face,{white,gold});
     case "shield": { // Penyihir biru penjaga (BlueWizard)
       const anim=e.state==="telegraph"||e.state==="charge"?"wizDash":speed>24?"wizWalk":"wizIdle";
-      return drawCreature(anim,e.animT*10,cx,feet+2,96,e.face,{white,gold});
+      return drawCreature(anim,e.animT*10,cx,feet+2,124,e.face,{white,gold});
     }
     case "miniboss": { // Penyihir biru besar
       const anim=e.state==="telegraph"||e.state==="charge"||e.state==="slam"?"wizDash":speed>24?"wizWalk":"wizIdle";
       glowCircle(cx,e.y+e.h/2,90,"#7fc7e8",.35);
-      return drawCreature(anim,e.animT*9,cx,feet+2,150,e.face,{white,gold});
+      return drawCreature(anim,e.animT*9,cx,feet+2,238,e.face,{white,gold});
     }
     case "shade": {
       const anim=speed>60?"bossRun":"bossIdle";
-      const ok=drawKnight(anim,e.animT*10,cx,feet,1.62,e.face,{dark:true,alpha:.94,white});
+      const ok=drawKnight(anim,e.animT*10,cx,feet,2.1,e.face,{dark:true,alpha:.94,white});
       ellipse(cx+e.face*7,feet-64,3,4.4,"#ffffff");ellipse(cx+e.face*17,feet-64,3,4.4,"#ffffff");
       return ok;
     }
     case "viking": { // Penyihir biru musuh
       const anim=e.state==="telegraph"||e.state==="charge"?"wizDash":speed>24?"wizWalk":"wizIdle";
-      return drawCreature(anim,e.animT*10,cx,feet+2,102,e.face,{white,gold});
+      return drawCreature(anim,e.animT*10,cx,feet+2,132,e.face,{white,gold});
     }
     case "queen": {
       const near=e.state==="telegraph"||e.state==="charge";
       glowCircle(cx,e.y+e.h/2,120,"#ffd76a",.42);
+      if(IMG_OK.queen)return drawBossCanva("queen",e,cx,e.y+e.h+96,310);
       const ok=drawMob(near?"beeAttack":"beeFly",e.animT*15,cx,e.y+e.h/2+42,3.45,-e.face,{white,gold:!white,anchorY:32});
       // mahkota ratu
       ctx.save();ctx.translate(cx,e.y-8+Math.sin(time*3)*4);
@@ -2323,7 +2342,8 @@ function enemySprite(e){
         else if(e.state==="charge"||e.state==="slam"){ma="maraAttack";mf=e.animT*12;}
         else if(speed>24){ma="maraWalk";mf=e.animT*10;}
         if(e.flash>.05)ma="maraHurt";
-        return drawKnight(ma,mf,cx,feet,2.9,e.face,{white});
+        if(IMG_OK.mara)return drawBossCanva("mara",e,cx,feet+10,350);
+        return drawKnight(ma,mf,cx,feet,3.6,e.face,{white});
       }
       // Penjaga Puncak: BlueWizard raksasa gelap
       let anim="wizIdle",fr=e.animT*7;
@@ -2661,7 +2681,7 @@ function drawHUD(){
   }
   // objektif maks 2 baris wrap, zona atas-tengah, teks terbaca penuh
   const obj=rush.active?("PANTHEON "+fmtTime(rush.timer)):objectiveText();
-  const ow=Math.min(viewW-24,portrait?viewW-24:560);
+  const ow=portrait?viewW-24:Math.min(viewW-392,560); // v7.2 landscape: pil objektif tidak menimpa panel HP kiri
   let objLines=null;
   for(const fs of[12.5,11.5,10.5,9.5]){
     ctx.font="600 "+fs+"px Georgia";
@@ -2669,13 +2689,13 @@ function drawHUD(){
     if(objLines.length<=3)break;
   } // tanpa elipsis: teks tugas selalu terbaca penuh
   const oh=objLines.length*15+14;
-  const ox=(viewW-ow)/2,oy=portrait?106:14;
+  const ox=portrait?(viewW-ow)/2:258+(viewW-258-ow)/2,oy=portrait?106:14;
   ctx.fillStyle="rgba(7,13,20,.68)";ctx.fillRect(ox,oy,ow,oh);
   if(!drawKenney9("btnGold",ox,oy,ow,oh,10,.95)&&!drawUI9("longGreen",ox,oy,ow,oh,9,.96)){
     ctx.fillStyle="rgba(4,14,18,.55)";pathRoundRect(ox,oy,ow,oh,12);ctx.fill();
     ctx.strokeStyle="rgba(255,215,106,.4)";pathRoundRect(ox,oy,ow,oh,12);ctx.stroke();}
   ctx.fillStyle="rgba(255,240,190,.95)";ctx.textAlign="center";
-  objLines.forEach((ln,i)=>ctx.fillText(ln,viewW/2,oy+19+i*15));
+  objLines.forEach((ln,i)=>ctx.fillText(ln,ox+ow/2,oy+19+i*15));
   if(bossRef&&!bossRef.dead&&(bossActive||miniActive||rush.active)){
     const bw=Math.min(viewW*.8,520),bx=(viewW-bw)/2,by=oy+oh+38;
     ctx.fillStyle="rgba(7,13,20,.72)";ctx.fillRect(bx-10,by-24,bw+20,48);
@@ -2768,7 +2788,7 @@ window.GEBUKARA={
   killPlayer:()=>{player.hp=1;player.invuln=0;hurtPlayer(1,player.x-10);},
   damageBoss:(n=999)=>{if(bossRef)damageEnemy(bossRef,n);},
   interact:()=>{const i=nearestInteract();if(i)i.fn();return !!i;},
-  area:()=>AREAS[areaAt(player.x)].name,version:"7.1.0",
+  area:()=>AREAS[areaAt(player.x)].name,version:"7.2.0",
   settings:()=>settings,setSettings:v=>{settings={...settings,...v};saveSettings();player.maxHp=maxHpCalc();player.hp=Math.min(player.hp,player.maxHp);},
   rush:()=>rush,startRush:startBossRush,objective:objectiveText,
   story:()=>JSON.parse(JSON.stringify(story())),fragCount:()=>fragCount(),task:()=>currentTask(),
@@ -3428,7 +3448,7 @@ function die(){
     document.querySelectorAll("#panelActions .panelBtn").forEach(b=>b.addEventListener("click",restore));
   },1500);
 }
-window.GEBUKARA.version="7.1.0";
+window.GEBUKARA.version="7.2.0";
 window.GEBUKARA.hazards=()=>({crumbles:CRUMBLES.length,turrets:TURRETS.length,rockDrops:ROCK_DROPS.length});
 
 /* Summer game-feel: audio ducking sesaat saat pukulan berat */
@@ -3492,7 +3512,7 @@ function drawPlayer(){
   ellipse(player.x+12,player.y+46,25,6,"rgba(0,0,0,.38)");
   glowCircle(player.x+12,player.y+20,104,"#b8ffe9",.14);
   for(const a of afterimages)
-    drawHeroNew("walk",time*18,a.x+12,a.y+44,66,a.face,{alpha:a.life*1.2});
+    drawHeroNew("walk",time*18,a.x+12,a.y+44,92,a.face,{alpha:a.life*1.2});
   const moving=Math.abs(player.vx)>34;
   let anim="idle",frame=time*5;
   if(player.dead){anim="idle";frame=9;}
@@ -3508,7 +3528,7 @@ function drawPlayer(){
   if(player.charging&&player.chargeT>.25)glowCircle(player.x+12,player.y+22,58+player.chargeT*46,"#ffd76a",.5);
   ctx.save();ctx.translate(player.x+12,player.y+44);ctx.rotate(player.dead?Math.min(1.4,player.deadT*2):lean);
   ctx.scale(1+sq+breathe*.4,1-sq+breathe);ctx.translate(-(player.x+12),-(player.y+44));
-  drawHeroNew(anim,frame,player.x+12,player.y+44,66,player.face,{alpha:blink?.45:1,white:player.hurtT>.16});
+  drawHeroNew(anim,frame,player.x+12,player.y+44,92,player.face,{alpha:blink?.45:1,white:player.hurtT>.16});
   ctx.restore();
   drawSlashArc();
   if(player.focusTime>0){
@@ -3524,11 +3544,11 @@ function drawNPC(n){
   ellipse(n.x,n.y+3,24,6,"rgba(0,0,0,.35)");
   glowCircle(n.x,n.y-44,62,n.kind==="elder"?"#d9b8ff":n.kind==="pencatat"?"#a8dcff":"#b8ffb0",.30);
   const bob=Math.sin(time*2+n.x)*2;
-  if(n.kind==="pencatat")drawCreature("wizIdle",time*7+n.x,n.x,n.y+bob,104,face,{dark:true});
-  else if(n.kind==="elder")drawCreature("wizIdle",time*6+n.x,n.x,n.y+bob,88,face,{});
-  else if(n.kind==="merchant"){drawCreature("wizWalk",time*4+n.x,n.x,n.y,84,face,{});
-    drawCreature("blueFlower",time*6+n.x,n.x+42,n.y,52,1,{});}
-  else drawCreature("wizIdle",time*6+n.x,n.x,n.y+bob,92,face,{});
+  if(n.kind==="pencatat")drawCreature("wizIdle",time*7+n.x,n.x,n.y+bob,134,face,{dark:true});
+  else if(n.kind==="elder")drawCreature("wizIdle",time*6+n.x,n.x,n.y+bob,114,face,{});
+  else if(n.kind==="merchant"){drawCreature("wizWalk",time*4+n.x,n.x,n.y,108,face,{});
+    drawCreature("blueFlower",time*6+n.x,n.x+54,n.y,66,1,{});}
+  else drawCreature("wizIdle",time*6+n.x,n.x,n.y+bob,118,face,{});
   drawNameTag(n);
 }
 /* Latar: Mossy hills/siluet + tanaman gantung, tint per area */
@@ -3543,6 +3563,15 @@ function drawBackground(){
   ellipse(mx-14,my-8,34,34,a.sky[0]+"cc");
   const groundScreen=a.groundY-cam.y;
   const horizon=clamp(groundScreen+30,viewH*.55,viewH*1.05);
+  // latar hutan Canva v7.2: parallax lambat di area hutan
+  if(IMG_OK.latar&&(a.name==="GERBANG ABYSS"||a.name==="HUTAN JAMUR"||a.name==="SARANG RATU LEBAH")){
+    const lw=Math.max(viewW*1.6,viewH*1.77),lh=lw*723/1280;
+    const lx=-((cam.x*.12)%lw);
+    ctx.save();ctx.globalAlpha=.82;
+    for(let x=lx-lw;x<viewW+lw;x+=lw)ctx.drawImage(IMG.latar,x,horizon-lh+40,lw,lh);
+    ctx.restore();
+    ctx.fillStyle=a.tint;ctx.fillRect(0,0,viewW,viewH);
+  }
   // siluet jauh Mossy (parallax .18)
   const far=[["bgTall",190,560],["bgBlob",300,430],["bgHill",460,300],["bgMound",460,210]];
   let fx=-((cam.x*.18)%1500)-300;
@@ -3582,10 +3611,10 @@ function drawPlatform(s){
     pg.addColorStop(0,crystal?"#57497e":honey?"#a8730f":"#2c3a32");pg.addColorStop(1,"#0d1613");
     ctx.fillStyle=pg;pathRoundRect(s.x,s.y+2,s.w,24,10);ctx.fill();
     // lumut Mossy menutupi permukaan, dipotong rapi selebar platform
-    ctx.save();ctx.beginPath();ctx.rect(s.x-2,s.y-30,s.w+4,42);ctx.clip();
+    ctx.save();ctx.beginPath();ctx.rect(s.x-2,s.y-40,s.w+4,54);ctx.clip();
     const stripW=Math.max(240,s.w);
     for(let x=s.x-10;x<s.x+s.w;x+=stripW*.92)
-      drawMossy("platMid",x,s.y-26,stripW,58,1);
+      drawMossy("platMid",x,s.y-34,stripW,76,1);
     ctx.restore();
     if(crystal){ctx.fillStyle="rgba(201,167,255,.35)";pathRoundRect(s.x,s.y-4,s.w,8,4);ctx.fill();}
     if(honey){ctx.fillStyle="rgba(255,207,94,.5)";pathRoundRect(s.x,s.y-4,s.w,8,4);ctx.fill();}
@@ -3614,9 +3643,9 @@ function drawPlatform(s){
   ctx.fillStyle=a.tint;ctx.fillRect(s.x,s.y+12,s.w,s.h-12);
   ctx.restore();
   // permukaan lumut Mossy menyatu sepanjang tanah
-  ctx.save();ctx.beginPath();ctx.rect(s.x-4,s.y-34,s.w+8,52);ctx.clip();
-  for(let x=s.x-30;x<s.x+s.w;x+=430)
-    drawMossy("platLong",x,s.y-30,470,76,1,hash(x)>.5);
+  ctx.save();ctx.beginPath();ctx.rect(s.x-4,s.y-46,s.w+8,66);ctx.clip();
+  for(let x=s.x-30;x<s.x+s.w;x+=510)
+    drawMossy("platLong",x,s.y-40,560,98,1,hash(x)>.5);
   ctx.restore();
   if(crystal){ctx.fillStyle="rgba(201,167,255,.30)";ctx.fillRect(s.x,s.y-3,s.w,7);}
   if(honey){ctx.fillStyle="rgba(255,207,94,.42)";ctx.fillRect(s.x,s.y-3,s.w,7);
@@ -3632,7 +3661,7 @@ function drawTreesBack(){
     const n=hash(x*.13),area=areaAt(x+215),a=AREAS[area];
     const dx=x+cam.x*.18+(n-.5)*120,baseY=a.groundY+24;
     const name=n>.66?"bgTall":n>.33?"bgBlob":"hillBig";
-    const h=330+n*170,w=name==="hillBig"?h*1.45:h*.42;
+    const h=410+n*210,w=name==="hillBig"?h*1.45:h*.42;
     ellipse(dx+w/2,baseY-4,w*.4,12,"rgba(0,0,0,.4)");
     drawMossy(name,dx,baseY-h,w,h,.96,n>.5);
   }
@@ -3645,13 +3674,13 @@ function drawPropsDecor(){
     const n=hash(x*.61),area=areaAt(x),gy=AREAS[area].groundY;
     if(n<.72&&IMG_OK.creatures){
       const name=plants[Math.floor(hash(x*1.3)*plants.length)];
-      const h=name.startsWith("blue")?74:62+hash(x*2.1)*36;
+      const h=name.startsWith("blue")?94:80+hash(x*2.1)*46;
       ellipse(x+60,gy+3,26,6,"rgba(0,0,0,.35)");
       drawCreature(name,time*7+x,x+60,gy+4,h,hash(x*3)>.5?1:-1,{alpha:.96});
     }
     if(n>.35){
       const prop=n>.8?"rock2":n>.62?"bush":n>.48?"grass":"sprout";
-      const w=prop.startsWith("rock")?130:84,h=prop.startsWith("rock")?86:76;
+      const w=prop.startsWith("rock")?164:106,h=prop.startsWith("rock")?108:96;
       ellipse(x+190,gy+3,w*.36,7,"rgba(0,0,0,.38)");
       drawMossy(prop,x+190-w/2,gy+4-h,w,h,.97,n>.7);
     }

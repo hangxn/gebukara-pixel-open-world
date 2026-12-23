@@ -353,3 +353,21 @@ html,body{touch-action:auto}
   .saveInfo{margin-top:6px;font-size:12px}
   .credit{display:none}
 }
+
+/* ===== v7.2: prompt+AKSI sebaris di kepala dek, bebas divider =====
+   Kepala dek 76px: baris prompt(kiri)+AKSI(kanan) tinggi 48 di y 10..58,
+   divider Kenney digeser ke y 64 di bawah baris itu, tidak menembus tombol. */
+:root{--deckH:calc(76px + 166px*var(--btnScale,1) + env(safe-area-inset-bottom))}
+@media (orientation:portrait){
+  #touch{background-position:center 64px,0 0;background-size:96px 14px,100% 100%}
+  #prompt{left:12px;right:auto;bottom:calc(var(--deckH) - 58px);height:48px;box-sizing:border-box;
+    display:flex;align-items:center;max-width:calc(100vw - 148px);padding:4px 14px;font-size:13.5px;z-index:29}
+  body.lefty #prompt{left:auto;right:12px}
+  .act.interact{right:8px;bottom:calc(var(--deckH) - 68px);min-width:104px;height:48px;z-index:29}
+  body.lefty .act.interact{right:auto;left:8px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .act.interact{bottom:146px;min-width:96px;height:48px}
+  #prompt{right:12px;bottom:calc(208px + env(safe-area-inset-bottom));max-width:min(44vw,300px)}
+  body.lefty #prompt{right:auto;left:12px}
+}
