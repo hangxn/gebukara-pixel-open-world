@@ -52,7 +52,7 @@ try{settings={...settings,...JSON.parse(localStorage.getItem(SET_KEY)||"{}")};}c
 const I18N={
  id:{eyebrow:"METROIDVANIA · TUJUH DUNIA",tagline:"24 Jam Menuju Hidup — tujuh hari, tujuh Fragmen Hidup.",
   start:"START GAME",continue:"LANJUTKAN",settings:"PENGATURAN",how:"CARA MAIN",back:"← KEMBALI",
-  credit:"hangxn · Key art menu dibuat dengan Canva · UI Dark Ages: Hypnobius · Mossy · Plant · Slimes · BlueWizard · Sample Idle/Walk",
+  credit:"hangxn · Key art menu dibuat dengan Canva · Mossy · Plant · Slimes · BlueWizard · Sample Idle/Walk · Monster sheet kiriman Farhan",
   noSave:"Belum ada simpanan. Tujuh hari menunggu, Raka.",frag:"Fragmen",
   jump:"LOMPAT",attack:"SERANG",dash:"DASH",focus:"FOKUS",act:"AKSI",
   hintNext:"Ketuk untuk lanjut ▸",hintAll:"Ketuk untuk tampilkan semua",
@@ -66,7 +66,7 @@ const I18N={
   welcome:"Selamat kembali, Raka.",begin:"<b>Gerbang Abyss</b> — berjalanlah ke timur."},
  en:{eyebrow:"METROIDVANIA · SEVEN WORLDS",tagline:"24 Hours to Live — seven days, seven Fragments of Life.",
   start:"START GAME",continue:"CONTINUE",settings:"SETTINGS",how:"HOW TO PLAY",back:"← BACK",
-  credit:"hangxn · Menu key art made with Canva · Dark Ages UI: Hypnobius · Mossy · Plant · Slimes · BlueWizard · Sample Idle/Walk",
+  credit:"hangxn · Menu key art made with Canva · Dark Ages UI: Hypnobius · Mossy · Plant · Slimes · BlueWizard · Sample Idle/Walk · Monster sheet kiriman Farhan",
   noSave:"No save yet. Seven days await, Raka.",frag:"Fragments",
   jump:"JUMP",attack:"ATTACK",dash:"DASH",focus:"FOCUS",act:"USE",
   hintNext:"Tap to continue ▸",hintAll:"Tap to show all",
@@ -119,7 +119,7 @@ function buzz(ms){if(settings.vibrate&&navigator.vibrate&&(!navigator.userActiva
    forest.png  : tiles/buildings/tree-assets/props/hive/interior.
    background.png: langit 480x272 di (0,0), deretan pohon (0,272,896,256).
    trees.png   : 4 pohon besar 448x400 (hijau, gelap, emas, merah). */
-const ASSET_FILES={knight:"assets/knight.png",mobs:"assets/mobs.png",forest:"assets/forest.png",background:"assets/background.png",trees:"assets/trees.png",hero:"assets/hero.png",creatures:"assets/creatures.png",mossy:"assets/mossy.png",ui:"assets/ui-darkages.png",kenney:"assets/ui-kenney.png",mara:"assets/boss-mara.webp",queen:"assets/boss-ratu-lebah.webp",latar:"assets/dunia-latar.webp"};
+const ASSET_FILES={knight:"assets/knight.png",mobs:"assets/mobs.png",forest:"assets/forest.png",background:"assets/background.png",trees:"assets/trees.png",hero:"assets/hero.png",creatures:"assets/creatures.png",mossy:"assets/mossy.png",mara:"assets/boss-mara.webp",queen:"assets/boss-ratu-lebah.webp",latar:"assets/dunia-latar.webp",monsters:"assets/monsters.png"};
 const IMG={},IMG_OK={};
 let assetsLoaded=0,assetsFailed=0;
 const KNIGHT_ANIM={idle:[0,10],run:[1,10],attack:[2,4],attack2:[3,6],dash:[4,2],roll:[5,12],jump:[6,3],fall:[7,3],hit:[8,1],death:[9,10],wallslide:[10,3],crouch:[11,3],
@@ -143,7 +143,7 @@ const VIK={sea:[0,0,384,256],mountain:[384,0,160,198],island:[544,0,224,96],ladd
  spikes:[416,256,128,16],door:[544,256,19,28],ship:[576,256,31,26],groundBlock:[608,256,96,89]};
 function drawVik(name,dx,dy,dw,dh,alpha=1){const v=VIK[name];if(!v)return false;
   return drawForest("vik",v[0],v[1],v[2],v[3],dx,dy,dw,dh,alpha);}
-let knightWhite=null,mobsWhite=null,knightDark=null,mobsGold=null,knightGold=null,creaturesWhite=null,creaturesGold=null,heroWhite=null,maraWhite=null,queenWhite=null;
+let knightWhite=null,mobsWhite=null,knightDark=null,mobsGold=null,knightGold=null,creaturesWhite=null,creaturesGold=null,heroWhite=null,maraWhite=null,queenWhite=null,monstersWhite=null,monstersGold=null;
 function tintedCopy(img,color){
   const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;
   const g=c.getContext("2d");g.drawImage(img,0,0);
@@ -197,12 +197,13 @@ function loadAssets(){
       if(name==="hero"){heroWhite=tintedCopy(img,"#ffffff");}
       if(name==="mara"){maraWhite=tintedCopy(img,"#ffffff");}
       if(name==="queen"){queenWhite=tintedCopy(img,"#ffffff");}
+      if(name==="monsters"){monstersWhite=tintedCopy(img,"#ffffff");monstersGold=tintedCopy(img,"rgba(255,190,40,.55)");}
       settle(true);};
     img.onerror=()=>settle(false);
     // timeout per aset: lewat 12 detik anggap gagal, pakai fallback;
     // bila gambar akhirnya tiba, onload tetap meng-upgrade tampilan.
     setTimeout(()=>settle(false),12000);
-    img.src=ASSET_FILES[name]+"?v=72";
+    img.src=ASSET_FILES[name]+"?v=74";
   });
 }
 /* Gambar frame knight: cx=center, feetY=kaki, s=skala, face=1 kanan. */
@@ -484,6 +485,51 @@ function updateMusic(dt){if(!AC||muted||state==="menu")return;musicTimer-=dt;if(
   noteIdx++;}
 
 /* ---------------- Level / entities ---------------- */
+
+/* ===== v7.4 MONSTER SHEET kiriman Farhan: 38 sprite diekstrak dari
+   gambar grid berlatar ungu -> assets/monsters.png (atlas 8 kolom, sel 96px,
+   sprite menapak dasar sel). Kredit: sprite dari gambar kiriman Farhan. ===== */
+const MONSTERS={
+ /* kind: [sprite, nama, perilaku, serangan, hp, geo, w, h, tinggiGambar, kecepatan, warnaEfek] */
+ mSkeleton:[0,"Kerangka Penjaga","melee","slash",3,10,34,54,96,86,"#e8f0ea"],
+ mElf:[1,"Pemanah Elf","ranged","arrow",3,14,34,54,96,96,"#b8ffb0"],
+ mGunner:[2,"Penembak Karat","ranged","bullet",4,18,36,54,98,80,"#ffd76a"],
+ mRedMage:[3,"Penyihir Merah","ranged","fire",5,24,38,56,104,72,"#ff7a3c"],
+ mDarkKnight:[4,"Ksatria Gelap","melee","slash",9,34,42,60,112,92,"#c9a7ff"],
+ mReaper:[5,"Pencabut Jiwa","teleport","soul",7,36,42,58,110,70,"#b8ffe9"],
+ mGoblin:[6,"Goblin Belati","melee","slash",2,8,32,48,88,138,"#b8ffb0"],
+ mOrc:[7,"Orc Kapak","melee","slash",6,20,42,58,106,96,"#8fe388"],
+ mBoar:[8,"Goblin Penunggang Babi","charge","charge",5,20,52,52,100,104,"#ffb37a"],
+ mOgre:[9,"Ogre Rawa","slam","shock",11,38,56,66,122,66,"#cfd8ce"],
+ mBombGoblin:[10,"Goblin Bom","ranged","bomb",3,16,38,50,92,88,"#ff9a5c"],
+ mGoblinGun:[11,"Goblin Senapan","ranged","bullet",3,16,34,50,92,104,"#ffd76a"],
+ mTroll:[12,"Troll Kapak","charge","charge",9,32,46,60,112,84,"#7fe8d8"],
+ mSpider:[13,"Laba-laba Abyss","dash","web",4,16,46,38,84,118,"#e8f0ea"],
+ mSlimeG:[14,"Slime Hijau","hop","slash",2,7,38,34,76,90,"#7fe86a"],
+ mSlimeO:[15,"Slime Oranye","hop","spit",3,11,40,36,80,86,"#ffb03c"],
+ mSlimeR:[16,"Slime Merah","hop","fire",4,15,42,38,84,92,"#ff5a3c"],
+ mDemonHead:[17,"Kepala Iblis","fly","spit",6,26,50,48,104,88,"#c9a7ff"],
+ mGhost:[18,"Api Arwah","fly","soul",3,15,36,46,92,96,"#8fd8ff"],
+ mSnake:[19,"Ular Pasir","slither","slash",3,12,48,34,80,132,"#ffd76a"],
+ mWolf:[20,"Serigala Abu","dash","slash",4,15,48,40,88,128,"#cfe5dc"],
+ mWolfDark:[21,"Serigala Bayangan","dash","slash",6,22,50,42,94,146,"#9a7fe8"],
+ mBear:[22,"Beruang Gua","charge","charge",10,34,56,58,112,88,"#ffb37a"],
+ mBarbarian:[23,"Barbar Sungai","melee","slash",7,24,40,58,106,108,"#ff9a7a"],
+ mHarpy:[24,"Harpy Langit","fly","dive",5,22,44,52,104,118,"#7fe8d8"],
+ mFireElem:[25,"Elemental Api","fly","fire",6,26,46,52,106,92,"#ff8a3c"],
+ mImp:[26,"Imp Kecil","fly","fire",2,10,34,42,84,128,"#ff7a5c"],
+ mDemonWing:[27,"Iblis Bersayap","teleport","fire",8,34,46,58,112,84,"#ff5a7a"],
+ mDemonBrute:[28,"Iblis Raksasa","slam","shock",14,52,58,68,128,72,"#ff5a3c"],
+ mHellhound:[29,"Anjing Neraka","dash","fire",7,28,52,44,96,150,"#ff7a3c"],
+ mSpearKnight:[30,"Ksatria Tombak","charge","charge",8,30,42,60,112,100,"#cfe5dc"],
+ mTombstone:[31,"Batu Nisan Hidup","summon","summon",8,26,40,52,96,50,"#b8ffe9"],
+ mZombie:[32,"Zombie Abyss","melee","slash",5,14,36,54,98,76,"#a8e88a"],
+ mWitch:[33,"Penyihir Rawa","ranged","poison",5,24,38,56,104,82,"#7fe86a"],
+ mVampire:[34,"Vampir Tua","teleport","soul",8,36,40,58,110,86,"#ff5a7a"],
+ mDarkMage:[35,"Penyihir Kegelapan","summon","magic",9,42,44,58,112,66,"#c9a7ff"],
+ mYeti:[36,"Yeti Tambang","slam","shock",13,46,58,66,126,70,"#bcd2ff"],
+ mGolem:[37,"Golem Baja","slam","shock",16,58,60,68,130,56,"#ffd76a"]};
+const MONSTER_FLY=new Set(["mDemonHead","mGhost","mHarpy","mFireElem","mImp","mReaper","mDemonWing","mVampire"]);
 const ENEMY_TEMPLATES=[
   {kind:"beetle",x:980,y:742},{kind:"bat",x:1420,y:560},{kind:"beetle",x:1880,y:742},
   {kind:"bat",x:2380,y:610},{kind:"spitter",x:2860,y:742},{kind:"bat",x:3180,y:500},
@@ -497,7 +543,21 @@ const ENEMY_TEMPLATES=[
   {kind:"jumper",x:2550,y:742},{kind:"archer",x:3980,y:742},{kind:"kamikaze",x:4680,y:560},
   {kind:"jumper",x:5650,y:762},{kind:"archer",x:6380,y:762},{kind:"kamikaze",x:7000,y:520},
   {kind:"archer",x:7580,y:702},{kind:"jumper",x:8300,y:732},{kind:"kamikaze",x:9020,y:540},
-  {kind:"archer",x:10400,y:742},{kind:"jumper",x:11880,y:742},{kind:"kamikaze",x:12260,y:500}
+  {kind:"archer",x:10400,y:742},{kind:"jumper",x:11880,y:742},{kind:"kamikaze",x:12260,y:500},
+  /* v7.4 monster sheet Farhan, tersebar per dunia makin sulit */
+  {kind:"mGoblin",x:1040,y:742},{kind:"mSkeleton",x:1780,y:736},{kind:"mZombie",x:1960,y:736},
+  {kind:"mSlimeG",x:2140,y:756},{kind:"mSpider",x:2680,y:762},{kind:"mSnake",x:2940,y:766},
+  {kind:"mWolf",x:3660,y:760},{kind:"mWitch",x:3820,y:744},{kind:"mBombGoblin",x:2460,y:750},
+  {kind:"mOrc",x:4760,y:762},{kind:"mGunner",x:5140,y:766},{kind:"mBear",x:5740,y:762},
+  {kind:"mSpearKnight",x:5480,y:760},{kind:"mGhost",x:6060,y:540},{kind:"mHarpy",x:6340,y:500},
+  {kind:"mBarbarian",x:6260,y:762},{kind:"mImp",x:6680,y:520},{kind:"mElf",x:6600,y:552},
+  {kind:"mYeti",x:7060,y:694},{kind:"mDarkMage",x:7520,y:634},{kind:"mWolfDark",x:7860,y:718},
+  {kind:"mGolem",x:8020,y:692},{kind:"mFireElem",x:8300,y:500},{kind:"mDarkKnight",x:8240,y:730},
+  {kind:"mDemonHead",x:9280,y:470},{kind:"mSlimeR",x:10060,y:762},{kind:"mVampire",x:10980,y:742},
+  {kind:"mHellhound",x:11660,y:756},{kind:"mDemonBrute",x:12330,y:732},{kind:"mTombstone",x:11860,y:748},
+  {kind:"mBoar",x:4980,y:768},{kind:"mTroll",x:6380,y:760},{kind:"mOgre",x:7280,y:472},
+  {kind:"mRedMage",x:8960,y:734},{kind:"mReaper",x:9180,y:520},{kind:"mDemonWing",x:12080,y:520},
+  {kind:"mGoblinGun",x:5580,y:770},{kind:"mSlimeO",x:3160,y:764}
 ];
 function makeEnemy(kind,x,y,opts={}){
   const base={kind,x,y,w:36,h:36,vx:0,vy:0,hp:2,maxHp:2,face:-1,t:rand(0,9),state:"idle",stateT:0,flash:0,invuln:0,dead:false,geo:6,homeX:x,homeY:y,phase:1,attackCd:rand(.6,1.4),stagger:0,animT:rand(0,9),hideT:0,...opts};
@@ -513,6 +573,8 @@ function makeEnemy(kind,x,y,opts={}){
   if(kind==="jumper"){base.w=36;base.h=40;base.hp=base.maxHp=4;base.geo=18;}
   if(kind==="archer"){base.w=36;base.h=56;base.hp=base.maxHp=4;base.geo=20;}
   if(kind==="kamikaze"){base.w=30;base.h=28;base.hp=base.maxHp=2;base.geo=14;}
+  if(MONSTERS[kind]){const m=MONSTERS[kind];base.monster=true;base.w=m[6];base.h=m[7];
+    base.hp=base.maxHp=m[4];base.geo=m[5];base.name=m[1];}
   // kurva kesulitan per bab: makin timur, makin keras
   const tier=areaAt(x);base.tier=tier;
   if(!["boss","miniboss","queen"].includes(kind)&&tier>0){
@@ -1368,10 +1430,105 @@ function finishPlayerFrame(dt){
   else{prompt.classList.remove("show");ib.classList.add("hidden");}
 }
 
+const SHOT_FX={arrow:"#b8ffb0",bullet:"#ffd76a",fire:"#ff8a3c",magic:"#c9a7ff",poison:"#7fe86a",soul:"#8fd8ff",web:"#e8f0ea",spit:"#c9a7ff",bomb:"#ff9a5c",shock:"#d9b8ff",slash:"#ffffff"};
 function enemyShoot(e,speed=330,dmg=1,spread=0){
   const cx=e.x+e.w/2,cy=e.y+e.h/2,tx=player.x+12,ty=player.y+22;
   let a=Math.atan2(ty-cy,tx-cx)+spread;
   enemyShots.push({x:cx,y:cy,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,r:9,dmg,life:3.2,kind:e.kind});
+}
+
+/* v7.4 AI monster sheet: pola gerak + serangan khas per jenis */
+function monsterShoot(e,fx,speed=360,spread=0,grav=0){
+  const cx=e.x+e.w/2,cy=e.y+e.h/2,tx=player.x+12,ty=player.y+22;
+  const a=Math.atan2(ty-cy,tx-cx)+spread;
+  enemyShots.push({x:cx+e.face*18,y:cy-4,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed-(grav?150:0),
+    r:fx==="bomb"?12:9,dmg:1,life:3,kind:e.kind,fx,grav});
+  if(SFX.monster)SFX.monster(fx);
+  spawnParticles(cx+e.face*22,cy-4,7,MONSTERS[e.kind][10],150,.3,3,0);
+}
+function updateMonster(e,dt,dx,dy,dist,cx,cy,px,py){
+  const m=MONSTERS[e.kind],beh=m[2],atk=m[3],spd=m[9]*(1+(e.tier||0)*.06);
+  const dir=Math.sign(dx)||e.face,near=dist<620;
+  if(e.state==="telegraph"){
+    e.vx*=MONSTER_FLY.has(e.kind)?.9:.55;
+    if(e.stateT>0)return;
+    e.state="attack";e.stateT=.38;
+    if(beh==="melee"||beh==="slither"){e.vx=dir*(beh==="slither"?560:440);if(e.grounded)e.vy=-140;
+      spawnParticles(cx+dir*30,cy,12,m[10],240,.35,3,60);if(SFX.monster)SFX.monster("slash");}
+    else if(beh==="charge"){e.vx=dir*(470+spd);if(SFX.monster)SFX.monster("charge");}
+    else if(beh==="dash"){e.vx=dir*640;if(SFX.monster)SFX.monster("dash");
+      if(atk==="web")monsterShoot(e,"web",380);}
+    else if(beh==="slam"){e.vy=-640;e.vx=clamp(dx*.85,-330,330);e.wasAir=true;if(SFX.monster)SFX.monster("charge");}
+    else if(beh==="ranged"){
+      if(atk==="bomb")monsterShoot(e,"bomb",330,0,900);
+      else if(atk==="fire"&&e.kind==="mRedMage")[-.16,0,.16].forEach(sp=>monsterShoot(e,"fire",350,sp));
+      else monsterShoot(e,atk,atk==="bullet"?560:atk==="arrow"?500:370);
+    }
+    else if(beh==="fly"){
+      if(atk==="dive"){const a=Math.atan2(dy,dx);e.vx=Math.cos(a)*560;e.vy=Math.sin(a)*560;
+        if(SFX.monster)SFX.monster("dash");}
+      else if(e.kind==="mDemonHead")[-.2,0,.2].forEach(sp=>monsterShoot(e,"spit",340,sp));
+      else monsterShoot(e,atk,360);
+    }
+    else if(beh==="teleport"){
+      spawnParticles(cx,cy,26,m[10],220,.6,4,0);if(SFX.monster)SFX.monster("teleport");
+      e.x=clamp(px-dir*rand(120,190)-e.w/2,40,WORLD_W-90);
+      e.y=MONSTER_FLY.has(e.kind)?clamp(py-rand(70,130),120,760):e.y;
+      e.vx=dir*160;monsterShoot(e,atk,390);
+      spawnParticles(e.x+e.w/2,e.y+e.h/2,26,m[10],220,.6,4,0);
+    }
+    else if(beh==="summon"){
+      const minion=e.kind==="mDarkMage"?"mImp":"mZombie";
+      const alive=enemies.filter(o=>!o.dead&&o.kind===minion&&Math.abs(o.x-e.x)<520).length;
+      if(alive<3){const s=makeEnemy(minion,cx+rand(-90,90),e.y-10);enemies.push(s);
+        spawnParticles(s.x+s.w/2,s.y+s.h/2,30,m[10],240,.8,4,-40);
+        floater(cx,e.y-18,m[1]+" memanggil bantuan!",m[10]);}
+      else monsterShoot(e,"magic",380);
+      if(SFX.monster)SFX.monster("summon");
+    }
+    else if(beh==="hop"){monsterShoot(e,atk,340);}
+    return;
+  }
+  if(e.state==="attack"){
+    if(beh==="charge"||beh==="dash")e.vx=dir*(beh==="dash"?640:470+spd);
+    if(beh==="fly"&&atk==="dive"){/* velocity dive dipertahankan */}
+    if(e.stateT<=0)e.state="idle";
+    return;
+  }
+  if(e.state==="slam"||(beh==="slam"&&e.wasAir)){
+    if(e.grounded&&e.vy===0){e.wasAir=false;e.state="idle";shake=Math.max(shake,7);
+      spawnParticles(cx,e.y+e.h,34,m[10],320,.7,4,520);if(SFX.monster)SFX.monster("slam");
+      for(const d of[-1,1])enemyShots.push({x:cx,y:e.y+e.h-14,vx:d*300,vy:0,r:14,dmg:1,life:.9,kind:e.kind,fx:"shock"});
+      if(Math.abs(px-cx)<170&&player.grounded)hurtPlayer(1,cx);}
+    return;
+  }
+  /* gerak dasar per perilaku */
+  const aggro=dist<(beh==="ranged"||beh==="summon"?680:560);
+  if(MONSTER_FLY.has(e.kind)){
+    const tx=aggro?px-dir*190:e.homeX+Math.sin(e.t*.9)*120;
+    const ty=aggro?py-120+Math.sin(e.t*2.6)*34:e.homeY+Math.sin(e.t*2.2)*40;
+    e.vx+=clamp((tx-cx)*2.0-e.vx,-560*dt,560*dt);
+    e.vy+=clamp((ty-cy)*2.4-e.vy,-560*dt,560*dt);
+  }else if(beh==="hop"){
+    if(e.grounded){e.vx*=.6;
+      if(aggro&&e.attackCd<=0){e.attackCd=rand(.55,.95);
+        if(atk!=="slash"&&dist>230&&!e.spitAlt){e.spitAlt=true;e.state="telegraph";e.stateT=.32;e.vx=0;}
+        else{e.spitAlt=false;e.vy=-(430+spd);e.vx=dir*(170+spd);e.state="attack";e.stateT=.45;}}}
+  }else if(beh==="ranged"){
+    e.vx=aggro?(dist<250?-dir*spd:dist>470?dir*spd:Math.sin(e.t*1.7)*72):Math.sin(e.t*.7)*30;
+  }else if(beh==="summon"||beh==="stationary"){
+    e.vx=aggro?(dist>330?dir*spd:dist<180?-dir*spd*.6:Math.sin(e.t*1.3)*spd*.5):Math.sin(e.t*.7)*spd*.4;
+  }else{ /* melee, charge, dash, slither, teleport darat */
+    e.vx=aggro?dir*spd*(dist<70?.25:1):Math.sin(e.t*.8+e.homeX)*spd*.45;
+  }
+  /* pemicu serangan */
+  if(!aggro||e.attackCd>0)return;
+  const range={melee:112,slither:190,charge:320,dash:300,slam:205,ranged:620,fly:560,teleport:640,summon:680,hop:0}[beh]||200;
+  if(dist<range&&Math.abs(dy)<(beh==="ranged"||beh==="fly"||beh==="teleport"||beh==="summon"?340:150)){
+    e.state="telegraph";e.stateT=beh==="slam"?.55:beh==="charge"?.48:.4;
+    e.attackCd=(beh==="summon"?4.2:beh==="ranged"?2.1:beh==="teleport"?2.6:1.7)-Math.min(.5,(e.tier||0)*.07);
+    if(SFX.monster)SFX.monster("telegraph");
+  }
 }
 function updateEnemy(e,dt){
   if(e.dead)return;
@@ -1380,8 +1537,9 @@ function updateEnemy(e,dt){
   const dx=px-cx,dy=py-cy,dist=Math.hypot(dx,dy);
   if(dist>1250&&(e.kind!=="boss"&&e.kind!=="miniboss"))return;
   e.face=dx>=0?1:-1;
-  const gravityKind=["beetle","spitter","shield","brute","miniboss","boss","shade","viking","jumper","archer"].includes(e.kind);
+  const gravityKind=["beetle","spitter","shield","brute","miniboss","boss","shade","viking","jumper","archer"].includes(e.kind)||(e.monster&&!MONSTER_FLY.has(e.kind));
   if(e.stagger>0){e.stagger-=dt;e.vx*=.86;}
+  else if(e.monster)updateMonster(e,dt,dx,dy,dist,cx,cy,px,py);
   else switch(e.kind){
     case "jumper": case "beetle":
       e.vx=(dist<430?Math.sign(dx)*92:Math.sin(e.t*.8)*42);
@@ -1496,7 +1654,7 @@ function updateEnemy(e,dt){
   if(e.kind==="beetle"&&e.wallDir!==0)e.homeX=e.x;
   // contact damage
   if(rectsOverlap(player,e)&&player.dashTime<=0){
-    if(e.kind==="boss"||e.kind==="miniboss"||e.kind==="queen"||e.state==="charge"||e.kind==="shade"||dist<e.w*.72)
+    if(e.kind==="boss"||e.kind==="miniboss"||e.kind==="queen"||e.state==="charge"||e.state==="attack"||e.kind==="shade"||dist<e.w*.72)
       hurtPlayer(1,cx,!!e.elite||["boss","miniboss","queen"].includes(e.kind));
   }
 }
@@ -1509,7 +1667,10 @@ function updateProjectiles(dt){
   }
   projectiles=projectiles.filter(p=>p.life>0);
   for(const s of enemyShots){
+    if(s.grav)s.vy+=s.grav*dt;
     s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;
+    if(s.fx&&Math.random()<.7)particles.push({x:s.x,y:s.y,vx:rand(-25,25),vy:rand(-25,25),life:.3,maxLife:.3,
+      color:SHOT_FX[s.fx]||"#d8ffb0",size:rand(2,4.5),grav:0});
     if(Math.hypot(s.x-(player.x+12),s.y-(player.y+22))<s.r+22&&player.dashTime<=0){
       if(hurtPlayer(s.dmg,s.x))s.life=0;
     }
@@ -2391,10 +2552,39 @@ function drawBossCanva(name,e,cx,feet,h){
   ctx.drawImage(img,-w/2,-h,w,h);
   ctx.restore();return true;
 }
+
+/* v7.4 gambar monster sheet: animasi prosedural squash/bob/tilt per perilaku */
+function drawMonsterSprite(e,white,gold){
+  const m=MONSTERS[e.kind];if(!m||!IMG_OK.monsters)return false;
+  const cx=e.x+e.w/2,feet=e.y+e.h,fly=MONSTER_FLY.has(e.kind),beh=m[2];
+  const img=white?monstersWhite:gold?monstersGold:IMG.monsters;
+  const sx=(m[0]%8)*96,sy=Math.floor(m[0]/8)*96;
+  const spd=Math.abs(e.vx);
+  let bob=0,tilt=0,sqx=1,sqy=1,alpha=1;
+  if(fly){bob=Math.sin(e.animT*3.4)*7;tilt=Math.sin(e.animT*2.2)*.05+clamp(e.vx*.00022,-.14,.14);}
+  else if(beh==="hop"){const air=!e.grounded;bob=air?0:Math.abs(Math.sin(e.animT*7))*2;
+    sqy=air?1.1:.9+Math.sin(e.animT*9)*.05;sqx=2-sqy;}
+  else if(beh==="slither"){bob=Math.abs(Math.sin(e.animT*11))*3;tilt=Math.sin(e.animT*11)*.07;sqx=1+Math.sin(e.animT*11)*.06;}
+  else if(e.kind==="mTombstone"){bob=0;tilt=Math.sin(e.animT*1.4)*.02;}
+  else{bob=spd>18?Math.abs(Math.sin(e.animT*10))*4:Math.sin(e.animT*2.4)*1.6;
+    tilt=spd>18?Math.sin(e.animT*10)*.045:0;sqy=1+Math.sin(e.animT*2.4)*.018;}
+  if(e.state==="telegraph"){tilt+=Math.sin(time*44)*.025;sqy*=.93;sqx*=1.06;
+    glowCircle(cx,e.y+e.h/2,e.w*.95,m[10],.5);}
+  if(e.state==="attack"){sqx*=1.13;sqy*=.94;tilt+=e.face*.09;}
+  if(e.kind==="mGhost")alpha=.72+Math.sin(e.animT*3)*.2;
+  if(!fly)ellipse(cx,feet+5,e.w*.46,7,"rgba(0,0,0,.4)");
+  else ellipse(cx,feet+34,e.w*.36,6,"rgba(0,0,0,.28)");
+  const dh=m[8]*(e.elite?1.16:1);
+  ctx.save();ctx.globalAlpha=alpha;
+  ctx.translate(cx,feet+bob);ctx.rotate(tilt);ctx.scale(e.face*sqx,sqy);
+  ctx.drawImage(img,sx,sy,96,96,-dh/2,-dh,dh,dh);
+  ctx.restore();return true;
+}
 function enemySprite(e){
   const cx=e.x+e.w/2,feet=e.y+e.h,white=e.flash>0,gold=e.elite&&!white;
   if(e.elite)glowCircle(cx,e.y+e.h/2,e.w*.85,"#ffd76a",.4);
   const speed=Math.abs(e.vx);
+  if(e.monster)return drawMonsterSprite(e,white,gold);
   switch(e.kind){
     case "beetle": // Slime hijau (pack Slimes)
       return drawCreature("slimeGreen",e.animT*(speed>150?14:10),cx,feet+4,124,e.face,{white,gold});
@@ -2471,7 +2661,10 @@ function enemySprite(e){
 function drawCorpse(c){
   const cx=c.x+c.w/2,feet=c.y+c.h,alpha=clamp(1.15-c.t/c.life,0,1);
   ctx.save();ctx.globalAlpha=alpha;
-  if(c.kind==="beetle"||c.kind==="brute"||c.kind==="kamikaze")
+  if(MONSTERS[c.kind]){const m=MONSTERS[c.kind];
+    ctx.translate(cx,feet);ctx.rotate(c.face*Math.min(.5,c.t*1.4));ctx.translate(-cx,-feet);
+    drawMonsterSprite({kind:c.kind,x:c.x,y:c.y+c.t*16,w:c.w,h:c.h,face:c.face,animT:c.t*4,vx:0,vy:0,grounded:true,state:"idle",elite:false},false,false);}
+  else if(c.kind==="beetle"||c.kind==="brute"||c.kind==="kamikaze")
     drawCreature(c.kind==="beetle"?"slimeGreen":"slimeOrange",c.t*8,cx,feet+4,c.kind==="brute"?138:72,c.face,{});
   else if(c.kind==="jumper"||c.kind==="bat")drawCreature("plantJump",c.t*8,cx,feet+4,80,c.face,{});
   else if(c.kind==="archer")drawCreature("blueFlower",c.t*7,cx,feet+4,90,c.face,{});
@@ -2498,6 +2691,11 @@ function drawEnemy(e){
       else if(e.kind==="shield"){ctx.beginPath();ctx.moveTo(cx+e.face*40,e.y+40);ctx.lineTo(cx+e.face*200,e.y+40);ctx.stroke();}
       else if(e.kind==="queen"&&e.pattern===0){ctx.beginPath();ctx.moveTo(cx+e.face*70,e.y+62);ctx.lineTo(cx+e.face*380,e.y+62);ctx.stroke();}
       else if(e.kind==="viking"){ctx.beginPath();ctx.moveTo(cx+e.face*40,e.y+40);ctx.lineTo(cx+e.face*210,e.y+40);ctx.stroke();}
+      else if(e.monster){const m=MONSTERS[e.kind];
+        if(m[2]==="charge"||m[2]==="dash"||m[2]==="melee"||m[2]==="slither"){
+          ctx.beginPath();ctx.moveTo(cx+e.face*36,e.y+e.h/2);ctx.lineTo(cx+e.face*(m[2]==="melee"?130:300),e.y+e.h/2);ctx.stroke();}
+        else if(m[2]==="slam"){ctx.beginPath();ctx.ellipse(cx,e.y+e.h+2,96,14,0,0,TAU);ctx.stroke();}
+        else{ctx.beginPath();ctx.arc(cx,e.y+e.h/2,e.w*.8+Math.sin(time*18)*4,0,TAU);ctx.stroke();}}
       else if(e.kind==="brute"||e.kind==="miniboss"||(e.kind==="boss"&&e.pattern===2)){
         ctx.beginPath();ctx.ellipse(cx,e.y+e.h+2,e.kind==="boss"?118:92,14,0,0,TAU);ctx.stroke();}
       ctx.restore();
@@ -2651,8 +2849,11 @@ function drawWorld(){
     ellipse(p.x,p.y,p.r*.55,p.r*.4,"#9fe8d8");
   }
   for(const s of enemyShots){
-    glowCircle(s.x,s.y,s.kind==="shock"?54:34,s.kind==="shock"?"#d9b8ff":"#b8ffb0",.45);
-    ellipse(s.x,s.y,s.r,s.r*.75,s.kind==="shock"?"#e8d8ff":"#d8ffb0");
+    const col=s.fx?(SHOT_FX[s.fx]||"#d8ffb0"):s.kind==="shock"?"#d9b8ff":"#b8ffb0";
+    glowCircle(s.x,s.y,s.kind==="shock"||s.fx==="shock"?54:36,col,.5);
+    ellipse(s.x,s.y,s.r,s.r*.75,s.fx==="bullet"?"#fff3c9":col);
+    if(s.fx==="arrow"||s.fx==="web"){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2.5;
+      ctx.beginPath();ctx.moveTo(s.x-s.vx*.045,s.y-s.vy*.045);ctx.lineTo(s.x,s.y);ctx.stroke();ctx.restore();}
   }
   for(const p of particles){
     ctx.save();ctx.globalAlpha=clamp(p.life/p.maxLife,0,1);
@@ -2700,59 +2901,6 @@ function wrapLines(txt,maxW){
   return lines;
 }
 
-/* ===== Dark Ages UI (Hypnobius) — atlas assets/ui-darkages.png ===== */
-const UI_DA={ornateFrame:[0,0,96,96],darkFrame:[98,0,60,60],greenFrame:[160,0,60,60],longDark:[222,0,64,19],longGreen:[288,0,64,19],longBlue:[0,98,64,27],rectOrnate:[66,98,32,23],rectGreen:[100,98,32,15],rectDark:[134,98,32,15],sqBlue:[168,98,32,32],sqDark:[202,98,28,27],sqGreen:[232,98,28,27],barDark:[262,98,84,7],barGreen:[0,132,84,7],barBlue:[86,132,84,7],barOrnate:[172,132,86,15],lineBlue:[260,132,82,4],lineRed:[0,149,82,4],lineGreen:[84,149,82,4],diaGold:[168,149,13,12],diaGrey:[183,149,13,12],excl:[198,149,14,17],divider:[214,149,55,8],flourish:[271,149,56,21],parchRect:[0,172,64,32]};
-function drawUI(name,dx,dy,dw,dh,alpha=1){
-  const m=UI_DA[name];if(!m||!IMG_OK.ui)return false;
-  ctx.save();ctx.globalAlpha=alpha;ctx.imageSmoothingEnabled=false;
-  ctx.drawImage(IMG.ui,m[0],m[1],m[2],m[3],dx,dy,dw,dh);ctx.restore();return true;
-}
-/* 9-slice: sudut utuh, tepi+tengah meregang (panel/dialog/pil) */
-function drawUI9(name,dx,dy,dw,dh,inset,alpha=1){
-  const m=UI_DA[name];if(!m||!IMG_OK.ui)return false;
-  const[sx,sy,sw,sh]=m,i=Math.min(inset,sw/2-1,sh/2-1,dw/2-1,dh/2-1);
-  ctx.save();ctx.globalAlpha=alpha;ctx.imageSmoothingEnabled=false;
-  const X=[sx,sx+i,sx+sw-i],W=[i,sw-2*i,i],DX=[dx,dx+i,dx+dw-i],DW=[i,dw-2*i,i];
-  const Y=[sy,sy+i,sy+sh-i],H=[i,sh-2*i,i],DY=[dy,dy+i,dy+dh-i],DH=[i,dh-2*i,i];
-  for(let r=0;r<3;r++)for(let c=0;c<3;c++)
-    if(DW[c]>0&&DH[r]>0)ctx.drawImage(IMG.ui,X[c],Y[r],W[c],H[r],DX[c],DY[r],DW[c],DH[r]);
-  ctx.restore();return true;
-}
-/* bar: bingkai Dark Ages + garis isi berwarna terpotong sesuai fraksi */
-function drawUIBar(frame,line,dx,dy,dw,dh,frac){
-  if(!IMG_OK.ui)return false;
-  drawUI(frame,dx,dy,dw,dh);
-  const f=clamp(frac,0,1);
-  if(f>0){const m=UI_DA[line],pad=Math.max(3,dw*.03);
-    ctx.save();ctx.imageSmoothingEnabled=false;
-    ctx.drawImage(IMG.ui,m[0],m[1],m[2]*f,m[3],dx+pad,dy+dh*.32,(dw-pad*2)*f,dh*.36);
-    ctx.restore();}
-  return true;
-}
-/* Kenney Fantasy UI Borders (CC0) — frame emas untuk panel/bar/tombol */
-const UI_KEN={frameGold:[0,0,48,48],btnGold:[50,0,48,48],btnTan:[100,0,48,48],
-  barGold:[0,50,48,48],dividerGold:[50,50,96,18],notchGold:[0,100,48,48]};
-function drawKenney9(name,dx,dy,dw,dh,inset=12,alpha=1){
-  const m=UI_KEN[name];if(!m||!IMG_OK.kenney)return false;
-  const[sx,sy,sw,sh]=m,i=Math.min(inset,sw/2-1,sh/2-1,dw/2-1,dh/2-1);
-  ctx.save();ctx.globalAlpha=alpha;ctx.imageSmoothingEnabled=false;
-  const X=[sx,sx+i,sx+sw-i],W=[i,sw-2*i,i],DX=[dx,dx+i,dx+dw-i],DW=[i,dw-2*i,i];
-  const Y=[sy,sy+i,sy+sh-i],H=[i,sh-2*i,i],DY=[dy,dy+i,dy+dh-i],DH=[i,dh-2*i,i];
-  for(let r=0;r<3;r++)for(let c=0;c<3;c++)
-    if(DW[c]>0&&DH[r]>0)ctx.drawImage(IMG.kenney,X[c],Y[r],W[c],H[r],DX[c],DY[r],DW[c],DH[r]);
-  ctx.restore();return true;
-}
-/* bar berbingkai Kenney: isi gradasi terpotong fraksi, jelas berubah */
-function drawKenneyBar(dx,dy,dw,dh,frac,c0,c1){
-  ctx.fillStyle="rgba(5,10,16,.82)";ctx.fillRect(dx+3,dy+3,dw-6,dh-6);
-  const f=clamp(frac,0,1);
-  if(f>0){const g=ctx.createLinearGradient(dx,0,dx+dw,0);
-    g.addColorStop(0,c0);g.addColorStop(1,c1);ctx.fillStyle=g;
-    ctx.fillRect(dx+4,dy+4,Math.max(2,(dw-8)*f),dh-8);
-    ctx.fillStyle="rgba(255,255,255,.28)";ctx.fillRect(dx+4,dy+4,Math.max(2,(dw-8)*f),2);}
-  // sekat per satuan nyawa agar perubahan terbaca
-  return drawKenney9("barGold",dx,dy,dw,dh,10,.98);
-}
 let hpShown=null,hpFlashT=0;
 function simpleBar(x,y,w,h,frac,c0,c1){
   ctx.fillStyle="rgba(4,12,16,.72)";pathRoundRect(x,y,w,h,h/2);ctx.fill();
@@ -2902,7 +3050,7 @@ window.GEBUKARA={
   killPlayer:()=>{player.hp=1;player.invuln=0;hurtPlayer(1,player.x-10);},
   damageBoss:(n=999)=>{if(bossRef)damageEnemy(bossRef,n);},
   interact:()=>{const i=nearestInteract();if(i)i.fn();return !!i;},
-  area:()=>AREAS[areaAt(player.x)].name,version:"7.3.0",
+  area:()=>AREAS[areaAt(player.x)].name,version:"7.4.0",
   settings:()=>settings,setSettings:v=>{settings={...settings,...v};saveSettings();player.maxHp=maxHpCalc();player.hp=Math.min(player.hp,player.maxHp);},
   rush:()=>rush,startRush:startBossRush,objective:objectiveText,
   story:()=>JSON.parse(JSON.stringify(story())),fragCount:()=>fragCount(),task:()=>currentTask(),
@@ -2916,7 +3064,9 @@ window.GEBUKARA={
   assetsReady,assetsLoaded:()=>assetsLoaded,assetsFailed:()=>assetsFailed,
   playerAnim:()=>player.anim,corpses:()=>corpses,comboStep:()=>player.lastSlashStep,
   slash:()=>doSlash(),layout:()=>settings.btnLayout,openLayout:()=>openLayoutEditor("play"),
-  layoutEditing:()=>layoutEditing
+  layoutEditing:()=>layoutEditing,
+  spawnMonster:(kind,x,y)=>{const e=makeEnemy(kind,x,y);enemies.push(e);return e;},
+  monsterKinds:()=>Object.keys(MONSTERS),monsters:()=>MONSTERS
 };
 
 /* ===== v6 CERITA: 24 Jam Menuju Hidup ===== */
@@ -2997,18 +3147,15 @@ function drawStoryDialog(){
   const bh=nameH+textH+choiceH+16;
   const by=viewH-bh-12;
   // bingkai Dark Ages (ornateFrame 9-slice), fallback prosedural
-  ctx.fillStyle="rgba(8,14,22,.94)";ctx.fillRect(bx,by,bw,bh);
-  if(!drawKenney9("frameGold",bx,by,bw,bh,13,.98)&&!drawUI9("ornateFrame",bx,by,bw,bh,16,.98)){
-    ctx.fillStyle="rgba(4,10,16,.92)";pathRoundRect(bx,by,bw,bh,16);ctx.fill();
-    ctx.strokeStyle="rgba(255,215,106,.65)";ctx.lineWidth=2;pathRoundRect(bx,by,bw,bh,16);ctx.stroke();}
+  ctx.fillStyle="rgba(6,16,24,.92)";pathRoundRect(bx,by,bw,bh,18);ctx.fill();
+  ctx.strokeStyle="rgba(232,200,119,.45)";ctx.lineWidth=1.5;pathRoundRect(bx,by,bw,bh,18);ctx.stroke();
   let cy=by+14;
   if(line.who){
     // papan nama Dark Ages di belakang nama pembicara
     ctx.font="800 14px Georgia";
     const nw=ctx.measureText(line.who.toUpperCase()).width+34;
-    ctx.fillStyle="rgba(21,32,47,.92)";ctx.fillRect(bx+padX-8,cy-2,nw,27);
-    if(!drawKenney9("btnGold",bx+padX-8,cy-2,nw,27,8,.98)){
-      ctx.fillStyle="rgba(255,215,106,.16)";pathRoundRect(bx+padX-8,cy-2,nw,27,8);ctx.fill();}
+    ctx.fillStyle="rgba(232,200,119,.16)";pathRoundRect(bx+padX-8,cy-2,nw,27,999);ctx.fill();
+    ctx.strokeStyle="rgba(232,200,119,.5)";ctx.lineWidth=1;pathRoundRect(bx+padX-8,cy-2,nw,27,999);ctx.stroke();
     ctx.fillStyle="#ffe2a0";ctx.textAlign="left";ctx.shadowColor="#000";ctx.shadowBlur=3;
     ctx.fillText(line.who.toUpperCase(),bx+padX+9,cy+16);ctx.shadowBlur=0;
     cy+=nameH;
@@ -3031,10 +3178,10 @@ function drawStoryDialog(){
     choiceRows.forEach((c,i)=>{
       const x2=c.stacked?bx+padX:bx+padX+i*(c.w+14);
       const y2=c.stacked?yy:cy;
-      if(!drawUI9(i===0?"longBlue":"longDark",x2,y2,c.w,c.h,9,.98)){
-        ctx.fillStyle=i===0?"rgba(64,108,145,.95)":"rgba(30,48,60,.95)";
-        pathRoundRect(x2,y2,c.w,c.h,10);ctx.fill();}
-      drawKenney9(i===0?"btnGold":"btnTan",x2,y2,c.w,c.h,9,.9);
+      ctx.fillStyle=i===0?"rgba(201,150,62,.92)":"rgba(16,36,46,.92)";
+      pathRoundRect(x2,y2,c.w,c.h,999);ctx.fill();
+      ctx.strokeStyle=i===0?"rgba(255,233,184,.9)":"rgba(232,200,119,.5)";ctx.lineWidth=1.2;
+      pathRoundRect(x2,y2,c.w,c.h,999);ctx.stroke();
       ctx.fillStyle="#ffffff";ctx.shadowColor="#000";ctx.shadowBlur=3;
       const ty=y2+c.h/2-(c.lines.length-1)*9.5+5;
       c.lines.forEach((ln,j)=>ctx.fillText(ln,x2+c.w/2,ty+j*19));
@@ -3412,7 +3559,20 @@ SFX.enemyDie=(kind)=>_layer(()=>{
     noise(.22,.11,1900);noise(.14,.07,800);tone(740*_pitch(),.16,"triangle",.05,-420);}
   else if(kind==="shield"||kind==="viking"||kind==="miniboss"||kind==="boss"){ // penyihir: dengung sihir runtuh
     tone(880,.3,"triangle",.08,-560);tone(587,.34,"sine",.07,-380,.05);noise(.2,.06,2400);}
+  else if(MONSTERS[kind]){tone(300*_pitch(),.26,"sawtooth",.09,-210);noise(.2,.1,760);tone(150,.24,"sine",.08,-70,.04);}
   else{tone(520,.2,"sine",.08,-300);noise(.14,.07,1000);}
+});
+SFX.monster=(fx)=>_layer(()=>{
+  if(fx==="slash"){noise(.09,.11,2400);tone(640,.08,"triangle",.05,-380);}
+  else if(fx==="arrow"){noise(.12,.07,3000);tone(1180,.12,"sine",.04,-700);}
+  else if(fx==="bullet"){noise(.07,.16,900);tone(190,.09,"square",.09,-90);}
+  else if(fx==="fire"||fx==="bomb"){noise(.24,.13,620);tone(240,.26,"sawtooth",.07,190);}
+  else if(fx==="magic"||fx==="soul"||fx==="summon"){tone(740,.3,"sine",.07,520);tone(1110,.34,"triangle",.05,340,.05);}
+  else if(fx==="poison"||fx==="spit"||fx==="web"){noise(.16,.09,1100);tone(420,.18,"sine",.06,-210);}
+  else if(fx==="teleport"){tone(1320,.24,"sine",.07,-980);noise(.18,.06,2600);}
+  else if(fx==="charge"||fx==="dash"){noise(.2,.1,1500);tone(300,.18,"sawtooth",.05,260);}
+  else if(fx==="slam"){noise(.3,.17,300);tone(74,.34,"sine",.16,-26);}
+  else if(fx==="telegraph"){tone(980,.1,"square",.028,240);}
 });
 SFX.roar=()=>_layer(()=>{tone(82,.9,"sawtooth",.17,55);tone(61,1.05,"square",.12,34,.08);
   tone(123,.8,"sawtooth",.08,-40,.04);noise(.75,.09,240);noise(.4,.05,900);});
@@ -3564,7 +3724,7 @@ function die(){
     document.querySelectorAll("#panelActions .panelBtn").forEach(b=>b.addEventListener("click",restore));
   },1500);
 }
-window.GEBUKARA.version="7.3.0";
+window.GEBUKARA.version="7.4.0";
 window.GEBUKARA.hazards=()=>({crumbles:CRUMBLES.length,turrets:TURRETS.length,rockDrops:ROCK_DROPS.length});
 
 /* Summer game-feel: audio ducking sesaat saat pukulan berat */
