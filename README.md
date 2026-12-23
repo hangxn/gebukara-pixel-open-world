@@ -1,8 +1,8 @@
-# 🔺 GEBUKARA v5 — Metroidvania Hutan Abyss
+# 🔺 GEBUKARA v6.1 — 24 Jam Menuju Hidup
 
-**▶️ Main sekarang: https://hangxn.github.io/gebukara-pixel-open-world/**
+**▶️ Main sekarang (versi web): https://hangxn.github.io/gebukara-pixel-open-world/?v=61**
 
-GEBUKARA turun ke hutan Abyss sebagai pengembara **bertudung merah**. Game **metroidvania side-scrolling** yang jalan langsung di browser HP & desktop, tanpa install. V5 menambah area kelima, boss baru, mode boss rush, skin, quest, dan pengaturan — jauh lebih seru dari v4.
+GEBUKARA turun ke hutan Abyss sebagai pengembara **bertudung merah**. Game **metroidvania side-scrolling** yang jalan langsung di browser HP & desktop, tanpa install. V6 menambah kampanye cerita **24 Jam Menuju Hidup** (7 Tugas Penebusan, pilihan moral, 3 ending, boss terakhir MARA). **V6.1** fokus perbaikan versi web: karakter lebih kecil, dunia & kamera menyesuaikan, UI tombol ringkas baru, teks tidak lagi bertumpuk, dan perburuan bug menyeluruh.
 
 📦 Repo: https://github.com/hangxn/gebukara-pixel-open-world
 
