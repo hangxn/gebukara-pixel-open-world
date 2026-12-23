@@ -3,15 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#07131c">
-<meta name="description" content="GEBUKARA v3 — metroidvania side-scrolling HD di browser: jelajahi empat area, kumpulkan jiwa dan geo, buka dash dan lompat ganda, kalahkan Penjaga Puncak.">
-<title>GEBUKARA — Metroidvania HD</title>
+<meta name="theme-color" content="#0b1f1a">
+<meta name="description" content="GEBUKARA v4 — metroidvania side-scrolling di browser dengan sprite Fantasy Knight dan hutan Legacy Fantasy: jelajahi empat area, kumpulkan jiwa dan geo, buka dash dan lompat ganda, kalahkan Penjaga Puncak.">
+<title>GEBUKARA — Metroidvania Hutan Abyss</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <main id="stage" aria-label="Game GEBUKARA">
   <canvas id="game" aria-label="Arena permainan GEBUKARA"></canvas>
+
+  <div id="loading" aria-live="polite">
+    <div class="loadCard">
+      <p class="loadTitle">GEBUKARA</p>
+      <p class="loadSub">Memuat hutan Abyss…</p>
+      <div class="loadBar"><div id="loadFill"></div></div>
+      <p id="loadPct" class="loadPct">0%</p>
+    </div>
+  </div>
 
   <div id="topButtons" aria-label="Tombol sistem">
     <button id="mapBtn" class="sysBtn" type="button" aria-label="Buka peta">PETA</button>
@@ -26,9 +35,9 @@
   <section id="menu" aria-label="Menu utama">
     <div class="menuShade"></div>
     <div class="menuCard">
-      <p class="eyebrow">METROIDVANIA · KARAKTER HD · EMPAT AREA</p>
+      <p class="eyebrow">METROIDVANIA · SPRITE HD · EMPAT AREA</p>
       <h1>GEBUK<span>ARA</span></h1>
-      <p class="tagline">Turun ke kerajaan yang tenggelam. Pukul roh untuk mengisi jiwa, duduk di bangku untuk bernafas, dan gebuk jalan menuju Puncak Kristal.</p>
+      <p class="tagline">Turun ke hutan Abyss sebagai ksatria pengembara. Pukul monster untuk mengisi jiwa, duduk di bangku untuk bernafas, dan gebuk jalan menuju Puncak Kristal.</p>
       <div class="menuActions">
         <button id="continueBtn" class="primary hidden" type="button">LANJUTKAN</button>
         <button id="newBtn" class="primary" type="button">MULAI BARU</button>
@@ -36,7 +45,7 @@
       </div>
       <p id="saveInfo" class="saveInfo"></p>
       <p class="controls">HP: analog kiri · tombol kanan &nbsp;|&nbsp; Desktop: A/D gerak · Space lompat · J serang · Shift dash · tahan C fokus · E interaksi · M peta</p>
-      <p class="credit">Karya orisinal hangxn · terinspirasi semangat metroidvania klasik</p>
+      <p class="credit">Karya hangxn · Sprite: Fantasy Knight oleh aamatniekss · Legacy Fantasy: High Forest oleh Anokolisa</p>
     </div>
   </section>
 
@@ -60,6 +69,6 @@
     </div>
   </div>
 </main>
-<script src="game.js?v=3"></script>
+<script src="game.js?v=4"></script>
 </body>
 </html>

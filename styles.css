@@ -80,6 +80,14 @@ h1 span{color:#7fd8c7}
 @media (max-height:520px){#joy{width:104px;height:104px;left:14px;bottom:14px}#joyKnob{width:46px;height:46px}#buttons{transform:scale(.82);transform-origin:bottom right;right:8px;bottom:8px}#prompt{bottom:34%}}
 @media (min-width:900px) and (hover:hover){#touch{opacity:.72}#joy{width:112px;height:112px}}
 
+#loading{position:absolute;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#0d2b26,#071711);transition:opacity .45s}
+#loading.done{opacity:0;pointer-events:none}
+.loadCard{text-align:center;width:min(340px,84vw)}
+.loadTitle{font-size:42px;letter-spacing:.14em;font-weight:600;color:#f8f3e3}
+.loadSub{margin:6px 0 18px;color:#bfe3d5;letter-spacing:.08em}
+.loadBar{height:12px;border:1px solid rgba(232,200,119,.65);border-radius:999px;overflow:hidden;background:rgba(0,0,0,.45)}
+#loadFill{height:100%;width:0%;background:linear-gradient(90deg,#57b98a,#e8c877);transition:width .2s}
+.loadPct{margin-top:9px;color:#ffe2a0;font-weight:700}
 #stage.inMenu #touch,#stage.inMenu #topButtons{opacity:0;pointer-events:none}
 #touch,#topButtons{transition:opacity .3s}
 #stage.inMap #touch{opacity:.25}
