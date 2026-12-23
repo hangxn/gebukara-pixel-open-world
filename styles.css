@@ -371,3 +371,51 @@ html,body{touch-action:auto}
   #prompt{right:12px;bottom:calc(208px + env(safe-area-inset-bottom));max-width:min(44vw,300px)}
   body.lefty #prompt{right:auto;left:12px}
 }
+
+
+/* ===== v7.3: KEMBALI diam, AKSI di cluster bawah, custom letak, HUD simple ===== */
+/* Panel: kartu flex, KEMBALI baris tetap di atas, hanya .panelScroll yang bergerak */
+.panelCard{display:flex;flex-direction:column;overflow:hidden;padding:14px 14px 10px;max-height:92dvh}
+.panelBack{position:static;float:none;flex:0 0 auto;align-self:flex-start;z-index:6;margin:0 0 6px}
+.panelScroll{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  touch-action:pan-y;min-height:0;padding:2px 8px 14px;scrollbar-width:thin;
+  scrollbar-color:rgba(232,200,119,.65) rgba(255,255,255,.06)}
+.panelScroll::-webkit-scrollbar{width:6px}
+.panelScroll::-webkit-scrollbar-thumb{background:rgba(232,200,119,.55);border-radius:99px}
+.panelScroll::-webkit-scrollbar-track{background:rgba(255,255,255,.05)}
+#panelKicker{clear:none;margin-top:8px}
+@media (max-width:480px){.panelCard{padding:12px 10px 8px}.panelScroll{padding:2px 6px 12px}}
+/* AKSI turun ke cluster tombol kanan bawah (sejajar FOKUS/DASH), bukan kepala dek */
+@media (orientation:portrait){
+  .act.interact{right:148px;bottom:74px;min-width:56px;width:56px;height:56px;border-radius:12px;
+    flex-direction:column;gap:0;padding:0}
+  .act.interact b{font-size:16px}.act.interact span{font-size:8px}
+  #prompt{max-width:calc(100vw - 36px)}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .act.interact{right:138px;bottom:62px;min-width:52px;width:52px;height:52px;border-radius:12px;
+    flex-direction:column;gap:0;padding:0}
+  #prompt{bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+/* Custom letak tombol: posisi bebas tersimpan (fraksi viewport) */
+body.has-custom-layout #buttons{transform:none}
+body.has-custom-layout #joy,body.has-custom-layout .act{position:fixed;right:auto;bottom:auto;
+  transform:translate(-50%,-50%) scale(var(--btnScale,1));transform-origin:center;z-index:45}
+body.has-custom-layout .act.pressed{transform:translate(-50%,-50%) scale(calc(var(--btnScale,1)*1.1))}
+body.layout-edit #touch{opacity:1!important;pointer-events:auto;z-index:70}
+body.layout-edit #stage.inMenu #touch,body.layout-edit #touch *{pointer-events:auto!important}
+body.layout-edit #joy,body.layout-edit .act{outline:2px dashed rgba(255,215,106,.95);outline-offset:3px;
+  cursor:grab;touch-action:none}
+body.layout-edit #prompt{display:none!important}
+#layoutBar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);
+  z-index:90;display:flex;align-items:center;gap:8px;max-width:96vw;padding:8px 10px;
+  border:1px solid rgba(255,215,106,.7);border-radius:14px;background:rgba(5,16,22,.94);
+  box-shadow:0 14px 38px rgba(0,0,0,.6);font-size:12.5px;text-align:center}
+#layoutBar span{color:#f2ead8;line-height:1.3}
+#layoutBar button{min-height:44px;padding:0 16px;border-radius:10px;font-weight:900;letter-spacing:.06em;
+  border:1px solid rgba(255,215,106,.75);background:rgba(25,64,70,.9);color:#ffe9b8}
+#layoutBar button.main{background:linear-gradient(180deg,#f4d98c,#c9963e);color:#231607}
+@media (max-width:520px){#layoutBar{flex-wrap:wrap;justify-content:center}#layoutBar span{flex:1 1 100%}}
+#layoutBar{flex-wrap:nowrap;padding:6px 8px;gap:6px}
+#layoutBar span{flex:1 1 auto;font-size:11.5px}
+#layoutBar button{min-height:42px;padding:0 13px;font-size:12px}
