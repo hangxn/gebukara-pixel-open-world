@@ -120,3 +120,33 @@ body.dialog-on #touch,body.dialog-on .act,body.dialog-on #joy{opacity:.10!import
 .act.pressed{transform:scale(1.1);filter:brightness(1.45);box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 26px rgba(255,215,106,.55),inset 0 1px 0 rgba(255,255,255,.4)}
 .act.locked{opacity:.38;filter:grayscale(.85)}
 .sysBtn{border-color:rgba(232,200,119,.5);background:rgba(5,18,25,.62);box-shadow:0 8px 20px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16)}
+
+/* --- v6.3: tombol kembali, panel skin sprite, teks tidak menutupi hero --- */
+.panelCard{position:relative;padding-top:64px}
+.panelBack{position:sticky;top:0;z-index:5;float:left;min-width:118px;min-height:48px;padding:0 16px;border:1.5px solid rgba(255,226,160,.85);border-radius:999px;background:linear-gradient(180deg,#f4d98c,#c9963e);color:#231607;font-size:13px;font-weight:900;letter-spacing:.1em;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.panelBack:active{transform:scale(.96)}
+.mapBack{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:65;float:none}
+#panelKicker{clear:both}
+.skinCard{display:flex;align-items:center;gap:14px;text-align:left;padding:12px;margin:10px 0;border:1px solid rgba(190,225,210,.25);border-radius:16px;background:rgba(255,255,255,.045)}
+.skinCard.active{border-color:rgba(255,226,160,.8);background:rgba(232,200,119,.10)}
+.skinPreview{flex:0 0 84px;width:84px;height:84px;border-radius:14px;background:radial-gradient(circle at 50% 78%,rgba(127,216,199,.22),rgba(4,16,22,.65) 72%);border:1px solid rgba(232,200,119,.35);image-rendering:pixelated}
+.skinInfo{flex:1;min-width:0}
+.skinInfo b{display:block;font-size:18px;color:#ffe9b8}
+.skinInfo small{display:block;color:#c4d8cc;line-height:1.4;margin-top:3px}
+.skinCard .miniBtn{flex:0 0 auto;min-height:48px;min-width:92px}
+@media (max-width:480px){.panelCard{padding:60px 14px 18px}.skinCard{gap:10px;padding:10px}.skinPreview{flex-basis:68px;width:68px;height:68px}.skinCard .miniBtn{min-width:82px;padding:0 10px}.skinInfo b{font-size:16px}}
+#prompt{left:auto;right:14px;bottom:calc(206px + env(safe-area-inset-bottom));transform:translateY(6px);max-width:min(52vw,300px);padding:6px 11px;font-size:12px;background:rgba(4,15,21,.78)}
+#prompt.show{transform:translateY(0)}
+body.lefty #prompt{right:auto;left:14px}
+#toast{top:calc(146px + env(safe-area-inset-top));max-width:min(78vw,400px);padding:7px 13px;border-radius:12px;font-size:12.5px;line-height:1.35;background:rgba(4,20,25,.82)}
+@media (min-aspect-ratio:1/1){#toast{top:calc(64px + env(safe-area-inset-top))}#prompt{bottom:calc(196px + env(safe-area-inset-bottom))}}
+
+/* --- v6.3b: kontrol emas terbaca jelas, toast/prompt ringkas --- */
+#joy{border:2px solid rgba(255,215,106,.95);background:radial-gradient(circle at 50% 38%,rgba(127,216,199,.20),rgba(8,26,34,.78) 62%,rgba(3,12,17,.92));box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 18px rgba(232,200,119,.25),inset 0 1px 0 rgba(255,255,255,.25)}
+.act{border:2px solid rgba(255,215,106,.9);background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.26),rgba(16,48,58,.82) 56%,rgba(4,16,22,.95))}
+.act span{color:#fff;font-size:8px}
+.act.locked{opacity:.78;filter:grayscale(.25)}
+.act.locked b,.act.locked span{color:rgba(255,240,200,.92)}
+@media (min-width:900px) and (hover:hover){#touch{opacity:.92}}
+#toast{max-width:min(72vw,380px);font-size:12px;padding:6px 12px}
+#prompt{bottom:calc(218px + env(safe-area-inset-bottom))}

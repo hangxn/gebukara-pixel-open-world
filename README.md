@@ -1,8 +1,8 @@
-# 🔺 GEBUKARA v6.2 — 24 Jam Menuju Hidup
+# 🔺 GEBUKARA v6.3 — 24 Jam Menuju Hidup
 
-**▶️ Main sekarang (versi web): https://hangxn.github.io/gebukara-pixel-open-world/?v=62**
+**▶️ Main sekarang (versi web): https://hangxn.github.io/gebukara-pixel-open-world/?v=63**
 
-GEBUKARA turun ke hutan Abyss sebagai pengembara **bertudung merah**. Game **metroidvania side-scrolling** yang jalan langsung di browser HP & desktop, tanpa install. V6 menambah kampanye cerita **24 Jam Menuju Hidup** (7 Tugas Penebusan, pilihan moral, 3 ending, boss terakhir MARA). **V6.1** fokus perbaikan versi web: karakter lebih kecil, dunia & kamera menyesuaikan, UI tombol ringkas baru, teks tidak lagi bertumpuk, dan perburuan bug menyeluruh. **V6.2** patch kamera desktop/landscape (tanah utama ~80% tinggi layar, langit lebih terlihat), hero menu lebih kecil tanpa label dunia yang tertutup, pil objektif wrap 2 baris terbaca penuh, loading tahan lambat (timeout per aset + tombol Masuk bila aset >8 detik), tanah/platform bersih tanpa tile kotak-kotak, dan joystick + tombol sentuh premium kaca gelap ring emas.
+GEBUKARA turun ke hutan Abyss sebagai pengembara **bertudung merah**. Game **metroidvania side-scrolling** yang jalan langsung di browser HP & desktop, tanpa install. V6 menambah kampanye cerita **24 Jam Menuju Hidup** (7 Tugas Penebusan, pilihan moral, 3 ending, boss terakhir MARA). **V6.1** fokus perbaikan versi web: karakter lebih kecil, dunia & kamera menyesuaikan, UI tombol ringkas baru, teks tidak lagi bertumpuk, dan perburuan bug menyeluruh. **V6.3** tombol ← KEMBALI besar di semua panel (skin/pengaturan/jeda/peta/jurnal/toko/bantuan) + Escape/back HP, panel skin dengan pratinjau sprite karakter asli beranimasi, prompt & toast kecil tidak lagi menutupi karakter, label NPC/dunia memudar saat hero dekat, kamera dialog bergeser agar hero terlihat, tablet lore batu berlumut menyatu dunia. **V6.2** patch kamera desktop/landscape (tanah utama ~80% tinggi layar, langit lebih terlihat), hero menu lebih kecil tanpa label dunia yang tertutup, pil objektif wrap 2 baris terbaca penuh, loading tahan lambat (timeout per aset + tombol Masuk bila aset >8 detik), tanah/platform bersih tanpa tile kotak-kotak, dan joystick + tombol sentuh premium kaca gelap ring emas.
 
 📦 Repo: https://github.com/hangxn/gebukara-pixel-open-world
 
