@@ -1,49 +1,44 @@
-# ⚔️ GEBUKARA v2 — Roguelike Chamber Vertikal Analog
+# ⚔️ GEBUKARA v3 — Metroidvania HD
 
 **▶️ Main sekarang: https://hangxn.github.io/gebukara-pixel-open-world/**
 
-GEBUKARA turun ke Abyss. Game roguelike aksi **vertikal (portrait)** dengan **kontrol analog** yang jalan langsung di browser HP & desktop, tanpa install dan tanpa aset eksternal — semua grafik digambar prosedural di canvas (arena pseudo-isometrik, obor berapi, jubah & syal berkibar), semua suara + musik disintesis pakai WebAudio.
+GEBUKARA turun ke kerajaan yang tenggelam. Game **metroidvania side-scrolling** dengan **karakter HD** yang jalan langsung di browser HP & desktop, tanpa install dan tanpa aset eksternal — hero topeng putih, jubah teal berkibar, dunia parallax berlapis, dan musik ambient semuanya digambar/disintesis prosedural di canvas + WebAudio.
 
-Terinspirasi mekanik genre roguelike aksi chamber: **Attack combo / Special / Cast / Dash / Call Dewa**, chamber terkunci, pintu hadiah, dan berkat dewa yang mengubah cara bertarungmu. Semua karakter, dewa, dan nama orisinal.
+Terinspirasi mekanik genre metroidvania: dunia saling terhubung, kemampuan baru membuka jalan lama, bangku untuk bernafas, dan boss yang polanya harus dipelajari. Semua karakter, tempat, dan nama orisinal.
 
 📦 Repo: https://github.com/hangxn/gebukara-pixel-open-world
 
+## 🗺️ Empat area, satu dunia
+
+1. **Gerbang Abyss** — tutorial: gerak, lompat, serang 4 arah, pogo di jamur, bangku pertama, Nenek Luma.
+2. **Hutan Jamur** — roh terbang & penyembur spora, pedagang jimat Miro, altar **Dash** untuk melewati celah lebar.
+3. **Kota Tenggelam** — hujan abadi, platform bergerak, ksatria perisai, tuas gerbang, miniboss **Penjaga Gerbang Kota**, altar **Lompat Ganda**.
+4. **Puncak Kristal** — platform kristal, duri, dinding rahasia berisi jimat + serpih topeng, dan **Penjaga Puncak** multi-fase.
+
 ## 🎮 Cara main
 
-1. Pilih 1 dari 3 senjata: **🗡️ Pedang Aruna** (combo area + Nova Api), **🔱 Tombak Bayu** (tusukan jauh + lempar-kembali), **🏹 Busur Candra** (panah cepat + hujan panah).
-2. Masuk chamber → pintu terkunci → gebuk semua roh penjaga.
-3. Chamber bersih → pilih 1 dari 2 **pintu hadiah**: ✦ Berkat Dewa, 🪙 Gold, ❤️ Sembuh, 🔨 Palu Senjata, 🌑 Kegelapan. Jalan ke pintunya atau ketuk pintunya.
-4. **Berkat 6 dewa** (Aruna Api 🔥, Bayu Angin 🌪️, Guntur Petir ⚡, Segara Es ❄️, Pertiwi Bumi ⛰️, Candra Bulan 🌙) menempel di socket Serangan/Spesial/Cast/Dash/Pasif dengan rarity Biasa→Legendaris, bisa ditumpuk levelnya.
-5. **Cast** Batu Jiwa (3) menempel di musuh dan kembali setelahnya; **Dash** 2 charge kebal sesaat; **Call Dewa** saat gauge penuh = serangan area raksasa.
-6. Tiap 4 chamber zona berganti (Lorong Abyss → Sungai Api → Taman Beku → Kuil Emas) dan ada **🏺 Toko Roh**. Chamber 5 miniboss, **Chamber 10 BOSS Raksasa Kuil Emas** multi-fase. Menang bisa lanjut **Tanpa Akhir**.
-7. Mati bukan akhir: **🌑 Kegelapan** yang terkumpul jadi upgrade permanen di menu (+HP, +damage, +dash, bangkit 1x).
-
-Musuh: Roh Pedang, Pemanah Roh, Brute Golem (slam AoE), Bomber, Penyihir Abyss (teleport + proyektil homing), Penjaga Perisai (blok frontal — serang dari belakang!), plus varian Elite ber-aura emas.
-
-## 🕹️ Kontrol
-
-| Aksi | HP | Desktop |
-|---|---|---|
-| Gerak | Analog virtual kiri (sentuh & seret) | WASD / panah |
-| Serang combo | Tombol ⚔ SERANG (tahan = combo) | Klik kiri / J |
-| Spesial | Tombol ✸ SPESIAL | Klik kanan / E |
-| Cast Batu Jiwa | Tombol ◆ CAST | Q |
-| Dash kebal | Tombol ➤ DASH | Space / Shift |
-| Call Dewa | Tombol ✦ CALL (saat gauge penuh) | F / R |
-| Jeda / build | Tombol ⏸ | P / Esc |
-| Suara | Tombol 🔊 | M |
-
-Multi-touch didukung: gerak analog sambil serang + dash bersamaan bisa. Di desktop mouse membidik, di HP ada soft lock-on ke musuh terdekat.
+- **HP:** analog kiri (gerak + arah atas/bawah untuk ayunan), tombol **LOMPAT / SERANG / DASH / FOKUS** kanan. Multi-touch: gerak sambil menyerang bisa.
+- **Desktop:** A/D atau panah gerak · W/S arah ayunan · Space/K lompat · J/Z serang · Shift/L dash · tahan C/I fokus · E interaksi · M peta · P/Esc jeda · N suara.
+- **Jiwa:** memukul roh mengisi wadah jiwa. **Tap FOKUS** menembak jiwa; **tahan FOKUS** sambil diam menyembuhkan 1 topeng.
+- **Pogo:** serang ke bawah di udara untuk memantul dari musuh, jamur pegas, dan duri.
+- **Bangku:** menyembuhkan, menyimpan permainan, memperbarui peta, dan tempat memasang **jimat** (takik terbatas: jangkauan, jiwa rakus, fokus tenang, langkah ringan, kulit duri).
+- **Mati bukan akhir:** bayanganmu menunggu di tempat kau tumbang sambil membawa semua geo. Kalahkan dia untuk mengambilnya kembali.
+- **Geo** dari roh dan batu geo bisa dibelanjakan jimat di Miro, Pedagang Spora.
+- Permainan tersimpan otomatis di browser (bangku, geo, kemampuan, jimat, boss yang tumbang). Tombol **LANJUTKAN** muncul di menu bila ada simpanan.
 
 ## ✨ Fitur
 
-- Arena portrait 540×960, fullscreen di HP, frame portrait + panel info di desktop
-- Grafik prosedural: lantai ubin batu pseudo-isometrik bertekstur, dinding gerbang berornamen, pilar rune, obor api flicker + glow, sungai energi, kabut partikel, vignette, bayangan & depth-sort
-- Animasi kaya: hero berlari/idle bernapas, jubah + syal fisika, combo 3 tahap dengan arc trail, dash afterimage, musuh melayang/merayap/terbang, telegraph serangan, portal spawn, hitstop, screen shake, slow-mo boss mati, damage number & crit
-- 6 dewa × 5 socket boon berefek nyata (burn, hempasan, petir berantai, slow/beku, perisai, lifesteal/crit), Palu Senjata, shop, meta-progression persisten
-- Musik latar prosedural + SFX synth, bisa mute; hormati `prefers-reduced-motion`
-- Ringan: 5 file, nol dependensi, lantai di-pre-render, cap partikel, DPR dibatasi
+- Hero HD vektor: topeng bergradasi + tanduk melengkung, mata berkedip, jubah & syal fisika kain, animasi lari/lompat/jatuh/ayunan 4 arah/dash afterimage/fokus/duduk/mati.
+- Dunia hand-drawn: parallax 3 lapis, god rays, kabut, spora melayang, hujan kota, kristal berkilau, lentera bercahaya, nama area memudar ala metroidvania.
+- Fisika platformer enak: coyote time, jump buffer, lompat variabel, wall slide/jump, dash, lompat ganda, platform bergerak, jamur pegas.
+- 6 jenis roh + bayangan + miniboss + boss multi-fase (charge, hujan paku, slam shockwave, summon) dengan telegraph yang adil.
+- Peta area yang sudah dikunjungi, tablet lore, NPC berdialog Bahasa Indonesia, dinding rahasia, serpih topeng (+1 HP maksimum).
+- Suara + musik ambient prosedural WebAudio, intensitas naik saat boss. Nol dependensi eksternal, ringan di HP.
 
 ## 🛠️ Teknologi
 
-HTML + CSS + JavaScript vanilla, Canvas 2D, WebAudio. Buka `index.html` lewat server statis apa pun, atau main langsung di link di atas.
+HTML + CSS + JavaScript canvas murni, 5 file, tanpa build step. Buka `index.html` atau main versi live di GitHub Pages.
+
+---
+
+Dibuat oleh **hangxn** · GEBUKARA v3.0

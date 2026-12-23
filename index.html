@@ -1,135 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#120a24">
-<meta name="description" content="GEBUKARA v2 — game roguelike vertikal analog: jelajahi chamber demi chamber, terima berkat para dewa, gebuk roh penjaga, dan kalahkan Boss Kuil Emas.">
-<title>GEBUKARA — Roguelike Vertikal Analog</title>
+<meta name="theme-color" content="#07131c">
+<meta name="description" content="GEBUKARA v3 — metroidvania side-scrolling HD di browser: jelajahi empat area, kumpulkan jiwa dan geo, buka dash dan lompat ganda, kalahkan Penjaga Puncak.">
+<title>GEBUKARA — Metroidvania HD</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
-<div class="side side-left" aria-hidden="true">
-  <h2>GEBUKARA</h2>
-  <p>Turun ke Abyss. Setiap chamber terkunci sampai semua roh tumbang. Pilih pintu hadiahmu, terima berkat dewa, dan jangan mati — atau mati, lalu bangkit lebih kuat.</p>
-  <ul>
-    <li><b>WASD</b> gerak · <b>Mouse</b> bidik</li>
-    <li><b>Klik kiri</b> Serang combo</li>
-    <li><b>Klik kanan / E</b> Spesial</li>
-    <li><b>Q</b> Cast Batu Jiwa</li>
-    <li><b>Space / Shift</b> Dash kebal</li>
-    <li><b>F</b> Call Dewa · <b>P</b> Jeda · <b>M</b> Suara</li>
-  </ul>
-</div>
+<main id="stage" aria-label="Game GEBUKARA">
+  <canvas id="game" aria-label="Arena permainan GEBUKARA"></canvas>
 
-<main id="frame">
-  <canvas id="game" width="540" height="960"></canvas>
-
-  <div id="hud" class="hidden">
-    <div id="hud-top">
-      <div id="hp-wrap">
-        <div id="hp-bar"><div id="hp-fill"></div><span id="hp-text">100/100</span></div>
-        <div id="call-bar"><div id="call-fill"></div><span>CALL DEWA</span></div>
-        <div id="pips"><span id="dash-pips"></span><span id="cast-pips"></span></div>
-      </div>
-      <div id="hud-stats">
-        <div id="chamber-label">Chamber 1</div>
-        <div id="hud-sub"><span id="gold-label">🪙 0</span><span id="dark-label">🌑 0</span><span id="timer-label">00:00</span></div>
-      </div>
-      <div id="hud-btns">
-        <button id="btn-mute" class="icon-btn" aria-label="Suara">🔊</button>
-        <button id="btn-pause" class="icon-btn" aria-label="Jeda">⏸</button>
-      </div>
-    </div>
-    <div id="boss-wrap" class="hidden"><div id="boss-name">BOSS</div><div id="boss-bar"><div id="boss-fill"></div></div></div>
-    <div id="banner" class="hidden"></div>
-    <div id="toast" class="hidden"></div>
+  <div id="topButtons" aria-label="Tombol sistem">
+    <button id="mapBtn" class="sysBtn" type="button" aria-label="Buka peta">PETA</button>
+    <button id="pauseBtn" class="sysBtn" type="button" aria-label="Jeda">II</button>
+    <button id="muteBtn" class="sysBtn" type="button" aria-label="Suara">♪</button>
   </div>
 
-  <div id="controls" class="hidden">
-    <div id="joy-zone"><div id="joy-base"><div id="joy-knob"></div></div></div>
-    <div id="action-btns">
-      <button id="btn-call" class="act-btn call hidden-btn" aria-label="Call Dewa">✦<small>CALL</small></button>
-      <button id="btn-cast" class="act-btn cast" aria-label="Cast">◆<small>CAST</small></button>
-      <button id="btn-dash" class="act-btn dash" aria-label="Dash">➤<small>DASH</small></button>
-      <button id="btn-special" class="act-btn special" aria-label="Spesial">✸<small>SPESIAL</small></button>
-      <button id="btn-attack" class="act-btn attack" aria-label="Serang">⚔<small>SERANG</small></button>
+  <div id="areaTitle" aria-live="polite"><small id="areaSub"></small><strong id="areaName"></strong></div>
+  <div id="prompt" aria-live="polite"></div>
+  <div id="toast" aria-live="polite"></div>
+
+  <section id="menu" aria-label="Menu utama">
+    <div class="menuShade"></div>
+    <div class="menuCard">
+      <p class="eyebrow">METROIDVANIA · KARAKTER HD · EMPAT AREA</p>
+      <h1>GEBUK<span>ARA</span></h1>
+      <p class="tagline">Turun ke kerajaan yang tenggelam. Pukul roh untuk mengisi jiwa, duduk di bangku untuk bernafas, dan gebuk jalan menuju Puncak Kristal.</p>
+      <div class="menuActions">
+        <button id="continueBtn" class="primary hidden" type="button">LANJUTKAN</button>
+        <button id="newBtn" class="primary" type="button">MULAI BARU</button>
+        <button id="howBtn" class="ghost" type="button">CARA MAIN</button>
+      </div>
+      <p id="saveInfo" class="saveInfo"></p>
+      <p class="controls">HP: analog kiri · tombol kanan &nbsp;|&nbsp; Desktop: A/D gerak · Space lompat · J serang · Shift dash · tahan C fokus · E interaksi · M peta</p>
+      <p class="credit">Karya orisinal hangxn · terinspirasi semangat metroidvania klasik</p>
+    </div>
+  </section>
+
+  <section id="panel" class="hidden" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+    <div class="panelCard">
+      <p id="panelKicker"></p>
+      <h2 id="panelTitle"></h2>
+      <div id="panelBody"></div>
+      <div id="panelActions"></div>
+    </div>
+  </section>
+
+  <div id="touch" aria-label="Kontrol sentuh">
+    <div id="joy" aria-label="Analog gerak"><div id="joyKnob"></div></div>
+    <div id="buttons">
+      <button id="focusBtn" class="act small" type="button"><b>✦</b><span>FOKUS</span></button>
+      <button id="dashBtn" class="act small locked" type="button"><b>≫</b><span>DASH</span></button>
+      <button id="attackBtn" class="act" type="button"><b>⚔</b><span>SERANG</span></button>
+      <button id="jumpBtn" class="act big" type="button"><b>↑</b><span>LOMPAT</span></button>
+      <button id="interactBtn" class="act small interact hidden" type="button"><b>E</b><span>AKSI</span></button>
     </div>
   </div>
-
-  <section id="menu" class="overlay">
-    <div class="menu-inner">
-      <div class="menu-kicker">ROGUELIKE CHAMBER · VERTIKAL ANALOG</div>
-      <h1 class="logo">GEBUK<span>ARA</span></h1>
-      <p class="tagline">Turun ke Abyss, terima berkat para dewa,<br>dan gebuk jalan pulangmu.</p>
-      <div class="menu-spacer"></div>
-      <div class="pick-label">— PILIH SENJATA —</div>
-      <div id="weapon-cards"></div>
-      <button id="btn-start" class="big-btn">⚔ MULAI TURUN</button>
-      <div id="meta-box">
-        <div id="meta-head"><span>🌑 Kegelapan: <b id="meta-dark">0</b></span><span id="meta-best">Rekor Chamber: 0</span></div>
-        <div id="meta-upgrades"></div>
-      </div>
-      <p class="menu-help">HP: analog kiri + tombol kanan · Desktop: WASD + mouse, klik serang, E spesial, Q cast, Space dash, F call</p>
-    </div>
-  </section>
-
-  <section id="draft" class="overlay hidden">
-    <div class="panel">
-      <div id="draft-kicker">BERKAT DEWA</div>
-      <h2 id="draft-title">Pilih Berkat</h2>
-      <div id="draft-cards"></div>
-      <p class="panel-help">Ketuk kartu atau tekan 1 · 2 · 3</p>
-    </div>
-  </section>
-
-  <section id="shop" class="overlay hidden">
-    <div class="panel">
-      <div class="panel-kicker">🏺 TOKO ROH</div>
-      <h2>Penjaga Toko</h2>
-      <p id="shop-gold">🪙 0</p>
-      <div id="shop-items"></div>
-      <button id="btn-shop-leave" class="big-btn small">LANJUT KE CHAMBER BERIKUTNYA ➤</button>
-    </div>
-  </section>
-
-  <section id="pause" class="overlay hidden">
-    <div class="panel">
-      <h2>Jeda</h2>
-      <div id="build-list"></div>
-      <button id="btn-resume" class="big-btn small">▶ LANJUT</button>
-      <button id="btn-restart" class="ghost-btn">↻ Run Baru</button>
-      <button id="btn-quit" class="ghost-btn">⌂ Menu Utama</button>
-    </div>
-  </section>
-
-  <section id="end" class="overlay hidden">
-    <div class="panel">
-      <div id="end-kicker">KAU TUMBANG</div>
-      <h2 id="end-title">Abyss Menelanmu</h2>
-      <p id="end-quote"></p>
-      <div id="end-stats"></div>
-      <button id="btn-endless" class="big-btn small hidden">∞ LANJUT TANPA AKHIR</button>
-      <button id="btn-again" class="big-btn small">⚔ TURUN LAGI</button>
-      <button id="btn-end-menu" class="ghost-btn">⌂ Menu Utama</button>
-    </div>
-  </section>
 </main>
-
-<div class="side side-right" aria-hidden="true">
-  <h2>Para Dewa</h2>
-  <ul class="gods">
-    <li><i style="--c:#ff7a2f"></i><b>Aruna</b> — Api membakar</li>
-    <li><i style="--c:#7be0a3"></i><b>Bayu</b> — Angin menghempas</li>
-    <li><i style="--c:#ffd83d"></i><b>Guntur</b> — Petir berantai</li>
-    <li><i style="--c:#6fd8ff"></i><b>Segara</b> — Es membekukan</li>
-    <li><i style="--c:#b08954"></i><b>Pertiwi</b> — Bumi melindungi</li>
-    <li><i style="--c:#c9a7ff"></i><b>Candra</b> — Bulan menghisap</li>
-  </ul>
-  <p>Boss Kuil Emas menunggu di Chamber 10. Kegelapan yang kau kumpulkan jadi kekuatan permanen.</p>
-</div>
-
-<script src="game.js?v=2"></script>
+<script src="game.js?v=3"></script>
 </body>
 </html>
