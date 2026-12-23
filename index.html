@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>GEBUKARA — Pixel Open World Survivor</title>
+<meta name="description" content="GEBUKARA: game pixel open world survivor di browser. Jelajahi 5 biome, lawan gerombolan monster, naik level, buka chest, dan kalahkan Boss Terakhir!">
+<meta name="theme-color" content="#14101f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="xpbar"><div id="xpfill"></div><span id="xplabel">Lv 1</span></div>
+    <div id="topleft">
+      <div id="hpbar"><div id="hpfill"></div><span id="hplabel">100/100</span></div>
+      <div id="dashbar"><div id="dashfill"></div><span>DASH</span></div>
+      <div id="weaponIcons"></div>
+    </div>
+    <div id="topcenter">
+      <div id="timer">00:00</div>
+      <div id="counters"><span id="killCount">💀 0</span><span id="goldCount">🪙 0</span></div>
+    </div>
+    <canvas id="minimap" width="144" height="144"></canvas>
+    <div id="bossbar" class="hidden"><div id="bossname">BOSS</div><div id="bossbg"><div id="bossfill"></div></div></div>
+    <div id="banner" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+    <div id="sysbtns">
+      <button id="muteBtn" title="Suara (M)" aria-label="Suara">🔊</button>
+      <button id="pauseBtn" title="Jeda (P/Esc)" aria-label="Jeda">⏸️</button>
+    </div>
+  </div>
+
+  <!-- Mobile controls -->
+  <div id="joy" class="hidden"><div id="knob"></div></div>
+  <button id="dashBtn" class="hidden" aria-label="Dash">⚡</button>
+
+  <!-- Menu -->
+  <div id="menu" class="overlay">
+    <div class="panel menuPanel">
+      <div class="logoSub">PIXEL OPEN WORLD SURVIVOR</div>
+      <h1 class="logo">GEBUK<span>ARA</span></h1>
+      <p class="tagline">Jelajahi dunia pixel raksasa, gebuk gerombolan monster, kumpulkan XP &amp; gold, buka chest, aktifkan shrine, dan kalahkan <b>Boss Terakhir di menit 10!</b></p>
+      <div class="pickLabel">— PILIH HERO —</div>
+      <div id="heroCards"></div>
+      <button id="startBtn" class="bigBtn">▶&nbsp; MULAI GEBUK!</button>
+      <div id="bestScore"></div>
+      <div class="howto">
+        <div><b>⌨️ Gerak</b> WASD / Panah</div>
+        <div><b>⚡ Dash</b> Shift / Space (kebal sesaat)</div>
+        <div><b>⏸️ Jeda</b> P / Esc &nbsp;·&nbsp; <b>🔇</b> M</div>
+        <div><b>📱 HP</b> Joystick + tombol ⚡</div>
+        <div class="howtoWide">Senjata menyerang <b>otomatis</b> — tugasmu cuma gerak, dash, dan pilih upgrade tiap naik level (klik kartu / tombol 1·2·3). Hancurkan pot 🍯, bayar chest 🧰 pakai gold, berdiri di shrine ⛩️, dan jangan mati!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level up -->
+  <div id="levelup" class="overlay hidden">
+    <div class="panel">
+      <h2 class="lvlTitle">⭐ NAIK LEVEL! ⭐</h2>
+      <p class="sub">Pilih 1 upgrade (klik / tombol 1·2·3)</p>
+      <div id="cards"></div>
+    </div>
+  </div>
+
+  <!-- Pause -->
+  <div id="pauseOv" class="overlay hidden">
+    <div class="panel smallPanel">
+      <h2>⏸️ JEDA</h2>
+      <div id="buildList"></div>
+      <button id="resumeBtn" class="bigBtn">▶ LANJUT</button>
+      <button id="restartBtn" class="menuBtn">🔄 Ulang dari Awal</button>
+      <button id="quitBtn" class="menuBtn">🏠 Menu Utama</button>
+    </div>
+  </div>
+
+  <!-- Game over -->
+  <div id="overOv" class="overlay hidden">
+    <div class="panel smallPanel">
+      <h2 class="overTitle">💀 KAMU TUMBANG</h2>
+      <div id="overStats" class="stats"></div>
+      <button id="againBtn" class="bigBtn">🔄 MAIN LAGI</button>
+      <button id="overMenuBtn" class="menuBtn">🏠 Menu Utama</button>
+    </div>
+  </div>
+
+  <!-- Victory -->
+  <div id="winOv" class="overlay hidden">
+    <div class="panel smallPanel">
+      <h2 class="winTitle">🏆 BOSS TERAKHIR TUMBANG!</h2>
+      <p class="sub">GEBUKARA aman… untuk sekarang.</p>
+      <div id="winStats" class="stats"></div>
+      <button id="endlessBtn" class="bigBtn">♾️ LANJUT ENDLESS</button>
+      <button id="winMenuBtn" class="menuBtn">🏠 Menu Utama (simpan skor)</button>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

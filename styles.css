@@ -1,0 +1,117 @@
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#14101f;font-family:"Courier New",ui-monospace,monospace;color:#fff;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#wrap{position:fixed;inset:0}
+#game{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges;background:#2e7d32}
+.hidden{display:none!important}
+
+/* ---------- HUD ---------- */
+#hud{position:absolute;inset:0;pointer-events:none;z-index:5}
+#xpbar{position:absolute;top:0;left:0;right:0;height:22px;background:rgba(10,8,20,.85);border-bottom:3px solid #000}
+#xpfill{height:100%;width:0;background:repeating-linear-gradient(90deg,#38e1ff 0 14px,#25b7d6 14px 28px);transition:width .15s}
+#xplabel{position:absolute;inset:0;text-align:center;font-weight:900;font-size:14px;line-height:22px;text-shadow:2px 2px 0 #000;letter-spacing:2px}
+#topleft{position:absolute;top:30px;left:10px;width:min(260px,42vw)}
+#hpbar{position:relative;height:24px;background:rgba(10,8,20,.8);border:3px solid #000;box-shadow:0 0 0 2px #fff3}
+#hpfill{height:100%;width:100%;background:repeating-linear-gradient(90deg,#ff4757 0 14px,#e03347 14px 28px);transition:width .15s}
+#hplabel{position:absolute;inset:0;text-align:center;font-weight:900;font-size:14px;line-height:20px;text-shadow:2px 2px 0 #000}
+#dashbar{position:relative;height:14px;margin-top:5px;background:rgba(10,8,20,.8);border:3px solid #000}
+#dashfill{height:100%;width:100%;background:#f4c542}
+#dashbar span{position:absolute;inset:0;text-align:center;font-size:10px;font-weight:900;line-height:10px;text-shadow:1px 1px 0 #000;letter-spacing:3px}
+#weaponIcons{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.wicon{background:rgba(10,8,20,.85);border:3px solid #000;box-shadow:inset 0 0 0 2px #ffffff2e;padding:2px 5px;font-size:15px;font-weight:900}
+.wicon small{font-size:10px;color:#f4c542}
+#topcenter{position:absolute;top:30px;left:50%;transform:translateX(-50%);text-align:center}
+#timer{font-size:30px;font-weight:900;text-shadow:3px 3px 0 #000;letter-spacing:2px}
+#counters{display:flex;gap:14px;justify-content:center;font-size:17px;font-weight:900;text-shadow:2px 2px 0 #000}
+#minimap{position:absolute;top:30px;right:10px;width:132px;height:132px;border:3px solid #000;box-shadow:0 0 0 2px #fff3;background:#1c1830;image-rendering:pixelated}
+#sysbtns{position:absolute;right:10px;top:170px;display:flex;gap:6px;pointer-events:auto}
+#sysbtns button{width:42px;height:42px;font-size:19px;background:rgba(20,16,31,.9);color:#fff;border:3px solid #000;box-shadow:inset 0 0 0 2px #ffffff2e;cursor:pointer}
+#sysbtns button:active{transform:translateY(2px)}
+#bossbar{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:min(640px,86vw);text-align:center}
+#bossname{font-weight:900;font-size:18px;letter-spacing:3px;color:#ff6b81;text-shadow:2px 2px 0 #000;margin-bottom:4px}
+#bossbg{height:20px;background:rgba(10,8,20,.85);border:3px solid #000;box-shadow:0 0 0 2px #ff475766}
+#bossfill{height:100%;width:100%;background:repeating-linear-gradient(90deg,#ff2e4d 0 16px,#c9183a 16px 32px);transition:width .12s}
+#banner{position:absolute;top:18%;left:0;right:0;text-align:center;font-size:clamp(24px,5vw,44px);font-weight:900;letter-spacing:3px;color:#ffd968;text-shadow:4px 4px 0 #000,-2px -2px 0 #000;animation:bannerPop .35s steps(3)}
+@keyframes bannerPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+#toast{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);max-width:92vw;text-align:center;background:rgba(20,16,31,.95);border:3px solid #f4c542;padding:9px 16px;font-weight:900;font-size:15px;box-shadow:5px 5px 0 #000;animation:bannerPop .25s steps(2)}
+
+/* ---------- Mobile controls ---------- */
+#joy{position:absolute;left:22px;bottom:30px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.35);z-index:6;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.4);border:3px solid rgba(0,0,0,.5);transform:translate(-50%,-50%)}
+#dashBtn{position:absolute;right:26px;bottom:44px;width:84px;height:84px;border-radius:50%;font-size:36px;background:rgba(244,197,66,.85);border:4px solid #000;box-shadow:0 5px 0 #000;z-index:6;touch-action:none;cursor:pointer}
+#dashBtn:active{transform:translateY(4px);box-shadow:0 1px 0 #000}
+
+/* ---------- Overlays / panels ---------- */
+.overlay{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(10,7,22,.55);overflow-y:auto}
+#menu{background:radial-gradient(ellipse at 50% 30%,rgba(58,134,255,.18),transparent 60%),rgba(10,7,22,.45)}
+.panel{background:#1d1836;border:4px solid #000;box-shadow:0 0 0 3px #f4c542,10px 10px 0 rgba(0,0,0,.55);padding:22px;text-align:center;max-width:860px;width:100%;max-height:96dvh;overflow-y:auto}
+.smallPanel{max-width:460px}
+.menuPanel{padding:20px 22px 16px}
+.logoSub{letter-spacing:5px;font-size:12px;font-weight:900;color:#38e1ff;text-shadow:2px 2px 0 #000}
+.logo{font-size:clamp(44px,10vw,84px);font-weight:900;letter-spacing:2px;line-height:1;color:#ffd968;text-shadow:4px 4px 0 #b3541e,8px 8px 0 #000;margin:4px 0 8px}
+.logo span{color:#38e1ff;text-shadow:4px 4px 0 #155e75,8px 8px 0 #000}
+.tagline{font-size:15px;line-height:1.45;color:#e8e4ff;max-width:640px;margin:0 auto 14px}
+.pickLabel{font-weight:900;letter-spacing:3px;color:#f4c542;margin-bottom:10px}
+#heroCards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.heroCard{background:#2a2350;border:4px solid #000;box-shadow:inset 0 0 0 2px #ffffff22;padding:12px 8px;cursor:pointer;color:#fff;font-family:inherit;transition:transform .08s}
+.heroCard:hover{transform:translateY(-3px)}
+.heroCard.selected{border-color:#f4c542;background:#3a2f6e;box-shadow:0 0 0 2px #f4c542,0 6px 0 #000}
+.heroCard canvas{width:72px;height:72px;image-rendering:pixelated}
+.heroCard h3{font-size:18px;margin:6px 0 2px}
+.heroCard .role{color:#38e1ff;font-weight:900;font-size:12px;letter-spacing:1px}
+.heroCard .desc{font-size:12.5px;color:#cfc9f2;line-height:1.4;margin:7px 0;min-height:52px}
+.heroCard .statsLine{font-size:12px;font-weight:900;color:#ffd968;line-height:1.6}
+.bigBtn{display:block;width:100%;padding:16px;font-family:inherit;font-size:clamp(19px,4vw,25px);font-weight:900;letter-spacing:2px;color:#14101f;background:#f4c542;border:4px solid #000;box-shadow:0 6px 0 #000;cursor:pointer;margin-top:10px}
+.bigBtn:hover{background:#ffd968}
+.bigBtn:active{transform:translateY(5px);box-shadow:0 1px 0 #000}
+.menuBtn{display:block;width:100%;padding:12px;font-family:inherit;font-size:16px;font-weight:900;color:#fff;background:#2a2350;border:4px solid #000;box-shadow:0 5px 0 #000;cursor:pointer;margin-top:10px}
+.menuBtn:active{transform:translateY(4px);box-shadow:0 1px 0 #000}
+#bestScore{margin-top:12px;font-weight:900;color:#ffd968;text-shadow:2px 2px 0 #000;min-height:20px}
+.howto{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;font-size:12.5px;color:#cfc9f2}
+.howto>div{background:#14101f;border:3px solid #000;padding:8px 6px;line-height:1.5}
+.howto b{color:#fff}
+.howtoWide{grid-column:1/-1}
+h2{font-size:clamp(26px,6vw,40px);font-weight:900;letter-spacing:2px;text-shadow:3px 3px 0 #000}
+.lvlTitle{color:#ffd968}
+.overTitle{color:#ff4757}
+.winTitle{color:#7bed6a}
+.sub{color:#cfc9f2;margin:6px 0 14px}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#2a2350;border:4px solid #000;padding:18px 12px;cursor:pointer;color:#fff;font-family:inherit;box-shadow:0 6px 0 #000;transition:transform .08s;text-align:center}
+.card:hover{transform:translateY(-5px)}
+.card .icon{font-size:46px;line-height:1.15}
+.card h3{font-size:18px;margin:8px 0 4px}
+.card .rarity{font-weight:900;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+.card .desc{font-size:13.5px;color:#e8e4ff;line-height:1.5;margin-top:8px;min-height:60px}
+.card .key{margin-top:10px;font-size:12px;color:#9d95c9;font-weight:900}
+.card.r-common{border-color:#9aa3b2}.card.r-common .rarity{color:#c7cedb}
+.card.r-rare{border-color:#3a86ff;box-shadow:0 6px 0 #000,0 0 18px #3a86ff66}.card.r-rare .rarity{color:#6db3ff}
+.card.r-epic{border-color:#b45cff;box-shadow:0 6px 0 #000,0 0 22px #b45cff77}.card.r-epic .rarity{color:#cf8bff}
+.card.r-legendary{border-color:#f4c542;background:#3d2f16;box-shadow:0 6px 0 #000,0 0 28px #f4c54299}.card.r-legendary .rarity{color:#ffd968}
+.stats{background:#14101f;border:3px solid #000;padding:14px;margin:14px 0;font-size:16px;line-height:1.9;font-weight:700;text-align:left}
+.stats b{float:right;color:#ffd968}
+#buildList{background:#14101f;border:3px solid #000;padding:12px;margin:14px 0;text-align:left;font-size:14px;line-height:1.8;max-height:38dvh;overflow-y:auto}
+#buildList h4{color:#f4c542;letter-spacing:2px;margin:6px 0 2px}
+
+@media (max-width:640px){
+  #minimap{width:88px;height:88px}
+  #sysbtns{top:126px}
+  #timer{font-size:19px}
+  #counters{font-size:13px;gap:8px}
+  #topleft{width:32vw}
+  #banner{font-size:21px;padding:0 10px;top:15%}
+  #heroCards{gap:7px}
+  .heroCard{padding:9px 4px}
+  .heroCard canvas{width:52px;height:52px}
+  .heroCard h3{font-size:14px}
+  .heroCard .desc{font-size:11px;min-height:64px}
+  .heroCard .statsLine{font-size:10.5px}
+  .howto{grid-template-columns:repeat(2,1fr)}
+  #cards{gap:8px}
+  .card{padding:12px 6px}
+  .card .icon{font-size:34px}
+  .card h3{font-size:14px}
+  .card .desc{font-size:12px;min-height:72px}
+  .panel{padding:16px 12px}
+  #bossbar{bottom:150px}
+  #toast{bottom:150px;font-size:13px}
+}
