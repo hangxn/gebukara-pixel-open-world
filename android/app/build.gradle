@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.hangxn.gebukara'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.hangxn.gebukara'
+        minSdk 24
+        targetSdk 35
+        versionCode 60
+        versionName '6.0'
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.debug }
+        debug { }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
