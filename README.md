@@ -1,8 +1,8 @@
-# 🔺 GEBUKARA v6.1 — 24 Jam Menuju Hidup
+# 🔺 GEBUKARA v6.2 — 24 Jam Menuju Hidup
 
-**▶️ Main sekarang (versi web): https://hangxn.github.io/gebukara-pixel-open-world/?v=61**
+**▶️ Main sekarang (versi web): https://hangxn.github.io/gebukara-pixel-open-world/?v=62**
 
-GEBUKARA turun ke hutan Abyss sebagai pengembara **bertudung merah**. Game **metroidvania side-scrolling** yang jalan langsung di browser HP & desktop, tanpa install. V6 menambah kampanye cerita **24 Jam Menuju Hidup** (7 Tugas Penebusan, pilihan moral, 3 ending, boss terakhir MARA). **V6.1** fokus perbaikan versi web: karakter lebih kecil, dunia & kamera menyesuaikan, UI tombol ringkas baru, teks tidak lagi bertumpuk, dan perburuan bug menyeluruh.
+GEBUKARA turun ke hutan Abyss sebagai pengembara **bertudung merah**. Game **metroidvania side-scrolling** yang jalan langsung di browser HP & desktop, tanpa install. V6 menambah kampanye cerita **24 Jam Menuju Hidup** (7 Tugas Penebusan, pilihan moral, 3 ending, boss terakhir MARA). **V6.1** fokus perbaikan versi web: karakter lebih kecil, dunia & kamera menyesuaikan, UI tombol ringkas baru, teks tidak lagi bertumpuk, dan perburuan bug menyeluruh. **V6.2** patch kamera desktop/landscape (tanah utama ~80% tinggi layar, langit lebih terlihat), hero menu lebih kecil tanpa label dunia yang tertutup, pil objektif wrap 2 baris terbaca penuh, loading tahan lambat (timeout per aset + tombol Masuk bila aset >8 detik), tanah/platform bersih tanpa tile kotak-kotak, dan joystick + tombol sentuh premium kaca gelap ring emas.
 
 📦 Repo: https://github.com/hangxn/gebukara-pixel-open-world
 

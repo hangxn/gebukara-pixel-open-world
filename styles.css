@@ -100,3 +100,23 @@ body.dialog-on .touchUI,body.dialog-on #interactBtn{opacity:.12;pointer-events:n
 .charmIcon{image-rendering:pixelated}
 span.ico{display:inline-block;background-size:704px 22px;background-repeat:no-repeat}
 body.dialog-on #touch,body.dialog-on .act,body.dialog-on #joy{opacity:.10!important;pointer-events:none!important}
+
+.loadEnter{margin-top:16px;min-height:46px;padding:0 34px;border-radius:999px;border:1px solid #ffe2a0;background:linear-gradient(180deg,#f4d98c,#c9963e);color:#231607;font-size:14px;font-weight:800;letter-spacing:.14em}
+.loadEnter:active{transform:scale(.97)}
+
+/* --- Kontrol sentuh premium v6.2: kaca gelap + ring emas, satu bahasa dgn menu/HUD --- */
+#joy{border:1.5px solid rgba(232,200,119,.55);background:radial-gradient(circle at 50% 38%,rgba(127,216,199,.14),rgba(6,20,26,.52) 62%,rgba(3,12,17,.72));box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 7px rgba(232,200,119,.07);backdrop-filter:blur(6px)}
+#joy:before,#joy:after{background:linear-gradient(90deg,transparent,rgba(232,200,119,.35),transparent)}
+#joy:after{background:linear-gradient(180deg,transparent,rgba(232,200,119,.35),transparent)}
+#joyKnob{width:48px;height:48px;border:1.5px solid rgba(255,226,160,.85);background:radial-gradient(circle at 34% 26%,#ff8a7a,#c1273a 46%,#6d0f1e 82%);box-shadow:0 8px 20px rgba(0,0,0,.55),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -6px 10px rgba(0,0,0,.45)}
+#joyKnob:after{content:"";position:absolute;left:50%;top:38%;width:16px;height:11px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 42%,#fff 0 2.2px,transparent 3px),radial-gradient(circle at 66% 42%,#fff 0 2.2px,transparent 3px),#160a10;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.act{border:1.5px solid rgba(232,200,119,.5);background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.20),rgba(16,44,52,.62) 56%,rgba(4,16,22,.82));box-shadow:0 12px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 5px rgba(232,200,119,.06);backdrop-filter:blur(6px);transition:transform .08s ease,filter .08s ease,box-shadow .08s ease}
+.act b{color:#ffe2a0;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.act span{color:rgba(238,243,236,.92);letter-spacing:.14em;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.act.big{border-color:rgba(255,226,160,.9);background:radial-gradient(circle at 34% 26%,rgba(255,244,200,.92),rgba(201,150,62,.82) 56%,rgba(84,54,10,.94));box-shadow:0 14px 32px rgba(0,0,0,.55),0 0 22px rgba(232,200,119,.28),inset 0 2px 3px rgba(255,255,255,.6)}
+.act.big b,.act.big span{color:#2a1a05;text-shadow:none}
+.act#attackBtn{border-color:rgba(255,138,122,.65)}
+.act#attackBtn b{color:#ffb0a0}
+.act.pressed{transform:scale(1.1);filter:brightness(1.45);box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 26px rgba(255,215,106,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.act.locked{opacity:.38;filter:grayscale(.85)}
+.sysBtn{border-color:rgba(232,200,119,.5);background:rgba(5,18,25,.62);box-shadow:0 8px 20px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16)}
