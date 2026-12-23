@@ -1,23 +1,25 @@
-# 🔺 GEBUKARA v6.3 — 24 Jam Menuju Hidup
+# 🔺 GEBUKARA v7.0 — 24 Jam Menuju Hidup
 
-**▶️ Main sekarang (versi web): https://hangxn.github.io/gebukara-pixel-open-world/?v=63**
+**▶️ Main sekarang (versi web): https://hangxn.github.io/gebukara-pixel-open-world/?v=70**
 
 GEBUKARA turun ke hutan Abyss sebagai pengembara **bertudung merah**. Game **metroidvania side-scrolling** yang jalan langsung di browser HP & desktop, tanpa install. V6 menambah kampanye cerita **24 Jam Menuju Hidup** (7 Tugas Penebusan, pilihan moral, 3 ending, boss terakhir MARA). **V6.1** fokus perbaikan versi web: karakter lebih kecil, dunia & kamera menyesuaikan, UI tombol ringkas baru, teks tidak lagi bertumpuk, dan perburuan bug menyeluruh. **V6.3** tombol ← KEMBALI besar di semua panel (skin/pengaturan/jeda/peta/jurnal/toko/bantuan) + Escape/back HP, panel skin dengan pratinjau sprite karakter asli beranimasi, prompt & toast kecil tidak lagi menutupi karakter, label NPC/dunia memudar saat hero dekat, kamera dialog bergeser agar hero terlihat, tablet lore batu berlumut menyatu dunia. **V6.2** patch kamera desktop/landscape (tanah utama ~80% tinggi layar, langit lebih terlihat), hero menu lebih kecil tanpa label dunia yang tertutup, pil objektif wrap 2 baris terbaca penuh, loading tahan lambat (timeout per aset + tombol Masuk bila aset >8 detik), tanah/platform bersih tanpa tile kotak-kotak, dan joystick + tombol sentuh premium kaca gelap ring emas.
 
 📦 Repo: https://github.com/hangxn/gebukara-pixel-open-world
 
-## 🗺️ Lima area, satu dunia
+## 🌍 Tujuh dunia, satu perjalanan
 
 1. **Gerbang Abyss** — rumah panjang Vikings, patung **Pantheon** (boss rush), tutorial, bangku pertama, Nenek Luma.
 2. **Hutan Jamur** — lebah & siput, pedagang Miro (quest Madu Emas), altar **Dash**, dan **Gerbang Madu** menuju sarang.
 3. **Kota Tenggelam** — pesisir laut Vikings, hujan, tangga kayu yang bisa dipanjat, penjaga viking biru, Bjarni, miniboss **Penjaga Gerbang Kota**, altar **Lompat Ganda**.
-4. **Puncak Kristal** — pohon emas, dinding rahasia, dan **Penjaga Puncak**.
-5. **Sarang Ratu Lebah** 🍯 — platform madu lengket, altar **Panjat Dinding**, dan boss **Ratu Lebah** bermahkota: sengat charge, hujan sengat, summon lebah.
+4. **Sungai Lupa** — kabut sungai, pemanah arwah, platform runtuh.
+5. **Tambang Kristal** — lantai es licin, salju, dinding rahasia.
+6. **Langit Patah** — angin dorong, kamikaze, **Penjaga Puncak / MARA**.
+7. **Sarang Ratu Lebah** 🍯 — platform madu lengket, altar **Panjat Dinding**, boss **Ratu Lebah**.
 
 ## 🎮 Cara main
 
 - **HP:** analog kiri, tombol **LOMPAT / SERANG / DASH / FOKUS / AKSI** kanan. Multi-touch. Mode kidal tersedia di Pengaturan.
-- **Desktop:** A/D gerak · W/S arah ayunan · Space lompat · J serang · Shift dash · tahan C fokus · E interaksi · M peta · P jeda.
+- **Desktop:** A/D gerak · W/S arah ayunan · Space lompat · J serang · Shift dash · tahan C fokus · E interaksi · P jeda. Penunjuk ◆ tepi layar menunjukkan arah + jarak objektif (peta dihapus di v7).
 - **Nail Art:** tahan SERANG sampai berkilau emas, lepas = gelombang tebasan damage 3×.
 - **Hantaman Jiwa:** analog bawah + tap FOKUS di udara = menghantam tanah AoE.
 - **Jiwa:** pukul monster untuk mengisi jiwa. Tap FOKUS menembak; tahan FOKUS menyembuhkan topeng.
@@ -28,7 +30,8 @@ GEBUKARA turun ke hutan Abyss sebagai pengembara **bertudung merah**. Game **met
 - **Skin:** Tudung Merah (awal), Ksatria Baja (kalahkan miniboss / 400 geo), Ksatria Senja (tamat / menang Pantheon / 800 geo).
 - **Kereta Lebah:** fast travel antar bangku yang sudah dikunjungi, dari panel bangku.
 - **Pengaturan:** kesulitan Santai/Normal/Abyss (Abyss: topeng maks 3, geo 2×), ukuran & opasitas tombol, mode kidal, kualitas efek, getar HP.
-- **Bangku** menyembuhkan, menyimpan, memasang jimat (7 jimat). Mati meninggalkan bayangan pembawa geo.
+- **Bangku** menyembuhkan, menyimpan, memasang jimat (7 jimat). ⚠️ **MATI = KEMBALI KE AWAL PERJALANAN**: fragmen/geo run reset, bayangan menunggu di tempat tumbang membawa geo bonus; skin/pengaturan/pencapaian tetap aman.
+- **Rintangan v7:** platform runtuh, batu jatuh (bayangan peringatan), menara sengat berkala, duri, es licin, angin dorong, madu lengket. Musuh baru: pelompat, pemanah, kamikaze; makin jauh babnya makin keras.
 - Simpanan v3/v4 tetap kompatibel — LANJUTKAN langsung jalan.
 
 ## ✨ Fitur teknis

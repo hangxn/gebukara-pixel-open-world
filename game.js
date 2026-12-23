@@ -16,11 +16,13 @@ const TAU = Math.PI*2;
 const WORLD_W = 12600, WORLD_H = 1180;
 const SAVE_KEY = "gebukara3_save", MUTE_KEY = "gebukara3_muted";
 const AREAS = [
-  {x0:0,    x1:2150, name:"GERBANG ABYSS",   sub:"tempat para pengembara turun", sky:["#0a2230","#123a44","#07131c"], far:"#173f4a", mid:"#102e39", glow:"#9fe8d8", ground:"#26343a", edge:"#7fc7ad", tint:"rgba(16,52,74,.34)", tree:6, groundY:790},
-  {x0:2150, x1:4320, name:"HUTAN JAMUR",     sub:"spora mengingat setiap langkah", sky:["#10251f","#1b4638","#071711"], far:"#1d4c3a", mid:"#14352a", glow:"#b8ffb0", ground:"#2a3a2c", edge:"#a9e58a", tint:"rgba(20,70,40,.10)", tree:0, groundY:800},
-  {x0:4320, x1:6820, name:"KOTA TENGGELAM",  sub:"hujan tidak pernah benar-benar berhenti", sky:["#102638","#23465e","#081725"], far:"#294d66", mid:"#1a3549", glow:"#a8dcff", ground:"#2b3540", edge:"#8fc3dd", tint:"rgba(30,70,110,.32)", tree:2, groundY:820},
-  {x0:6820, x1:9450, name:"PUNCAK KRISTAL",  sub:"cahaya terakhir sebelum pulang", sky:["#211a38","#3a2c5c","#100b24"], far:"#46356e", mid:"#2d214c", glow:"#d9b8ff", ground:"#332d47", edge:"#c9a7ff", tint:"rgba(84,56,150,.30)", tree:4, groundY:760},
-  {x0:9450, x1:12600, name:"SARANG RATU LEBAH", sub:"madu, sengat, dan sayap emas", sky:["#2a1c08","#4a320e","#170f04"], far:"#5c4214", mid:"#3d2c10", glow:"#ffd76a", ground:"#4a3517", edge:"#ffcf5e", tint:"rgba(150,100,20,.26)", tree:4, groundY:800}
+  {x0:0,    x1:2150, name:"GERBANG ABYSS",   sub:"bab 0 · tempat para pengembara turun", sky:["#0a2230","#123a44","#07131c"], far:"#173f4a", mid:"#102e39", glow:"#9fe8d8", ground:"#26343a", edge:"#7fc7ad", tint:"rgba(16,52,74,.34)", tree:6, groundY:790, weather:"kabut"},
+  {x0:2150, x1:4320, name:"HUTAN JAMUR",     sub:"bab 1 · spora mengingat setiap langkah", sky:["#10251f","#1b4638","#071711"], far:"#1d4c3a", mid:"#14352a", glow:"#b8ffb0", ground:"#2a3a2c", edge:"#a9e58a", tint:"rgba(20,70,40,.10)", tree:0, groundY:800, weather:"spora"},
+  {x0:4320, x1:6000, name:"KOTA TENGGELAM",  sub:"bab 2 · hujan tidak pernah benar-benar berhenti", sky:["#102638","#23465e","#081725"], far:"#294d66", mid:"#1a3549", glow:"#a8dcff", ground:"#2b3540", edge:"#8fc3dd", tint:"rgba(30,70,110,.32)", tree:2, groundY:820, weather:"hujan"},
+  {x0:6000, x1:6820, name:"SUNGAI LUPA",     sub:"bab 3 · air yang mengambil ingatan", sky:["#0d2b33","#175263","#06161d"], far:"#1d5a6b", mid:"#123d4a", glow:"#8ff2e2", ground:"#24383d", edge:"#6fd8c9", tint:"rgba(20,110,120,.30)", tree:2, groundY:820, weather:"kabut"},
+  {x0:6820, x1:8120, name:"TAMBANG KRISTAL", sub:"bab 4 · es, palu, dan pengampunan", sky:["#161a38","#2c3468","#0b0e26"], far:"#3a4480", mid:"#252c58", glow:"#bcd2ff", ground:"#2c3350", edge:"#a9c2ff", tint:"rgba(70,90,190,.30)", tree:4, groundY:760, weather:"salju"},
+  {x0:8120, x1:9450, name:"LANGIT PATAH",    sub:"bab 5 · angin menelan nama", sky:["#241433","#472a63","#12081f"], far:"#553672", mid:"#38234e", glow:"#e0b0ff", ground:"#372a47", edge:"#d9a7ff", tint:"rgba(110,60,170,.32)", tree:4, groundY:790, weather:"angin"},
+  {x0:9450, x1:12600, name:"SARANG RATU LEBAH", sub:"bab 6 · madu, sengat, dan sayap emas", sky:["#2a1c08","#4a320e","#170f04"], far:"#5c4214", mid:"#3d2c10", glow:"#ffd76a", ground:"#4a3517", edge:"#ffcf5e", tint:"rgba(150,100,20,.26)", tree:4, groundY:800, weather:"serbuk"}
 ];
 const FRAGS=["Nama","Janji","Kebaikan","Keberanian","Kebenaran","Pengampunan","Perpisahan"];
 const TASKS=[
@@ -145,7 +147,7 @@ function loadAssets(){
     // timeout per aset: lewat 12 detik anggap gagal, pakai fallback;
     // bila gambar akhirnya tiba, onload tetap meng-upgrade tampilan.
     setTimeout(()=>settle(false),12000);
-    img.src=ASSET_FILES[name]+"?v=63";
+    img.src=ASSET_FILES[name]+"?v=70";
   });
 }
 /* Gambar frame knight: cx=center, feetY=kaki, s=skala, face=1 kanan. */
@@ -239,8 +241,8 @@ const springs = [
 ];
 const benches = [
   {id:"abyss",x:540,y:790,area:0},{id:"forest",x:2520,y:800,area:1},
-  {id:"city",x:4680,y:820,area:2},{id:"crystal",x:7160,y:760,area:3},
-  {id:"hive",x:9780,y:800,area:4}
+  {id:"city",x:4680,y:820,area:2},{id:"crystal",x:7160,y:760,area:4},
+  {id:"hive",x:9780,y:800,area:6}
 ];
 const tablets = [
   {x:330,y:790,text:"Tablet retak: “Gerak dengan analog atau A/D. Lompat dengan tombol ↑ atau Space. Pedangmu mengingat arah: tahan atas/bawah lalu serang.”"},
@@ -412,7 +414,11 @@ const ENEMY_TEMPLATES=[
   {kind:"brute",x:7860,y:664},{kind:"bat",x:7980,y:520},
   {kind:"viking",x:5420,y:742},{kind:"viking",x:6620,y:428},{kind:"viking",x:8060,y:712},
   {kind:"bat",x:9860,y:600},{kind:"spitter",x:10120,y:742},{kind:"bat",x:10520,y:520},
-  {kind:"beetle",x:10860,y:742},{kind:"bat",x:11280,y:300},{kind:"spitter",x:11520,y:742}
+  {kind:"beetle",x:10860,y:742},{kind:"bat",x:11280,y:300},{kind:"spitter",x:11520,y:742},
+  {kind:"jumper",x:2550,y:742},{kind:"archer",x:3980,y:742},{kind:"kamikaze",x:4680,y:560},
+  {kind:"jumper",x:5650,y:762},{kind:"archer",x:6380,y:762},{kind:"kamikaze",x:7000,y:520},
+  {kind:"archer",x:7580,y:702},{kind:"jumper",x:8300,y:732},{kind:"kamikaze",x:9020,y:540},
+  {kind:"archer",x:10400,y:742},{kind:"jumper",x:11880,y:742},{kind:"kamikaze",x:12260,y:500}
 ];
 function makeEnemy(kind,x,y,opts={}){
   const base={kind,x,y,w:36,h:36,vx:0,vy:0,hp:2,maxHp:2,face:-1,t:rand(0,9),state:"idle",stateT:0,flash:0,invuln:0,dead:false,geo:6,homeX:x,homeY:y,phase:1,attackCd:rand(.6,1.4),stagger:0,animT:rand(0,9),hideT:0,...opts};
@@ -425,6 +431,13 @@ function makeEnemy(kind,x,y,opts={}){
   if(kind==="boss"){base.w=84;base.h=112;base.hp=base.maxHp=48;base.geo=450;base.name="PENJAGA PUNCAK";}
   if(kind==="viking"){base.w=38;base.h=58;base.hp=base.maxHp=6;base.geo=22;}
   if(kind==="queen"){base.w=120;base.h=102;base.hp=base.maxHp=40;base.geo=600;base.name="RATU LEBAH";}
+  if(kind==="jumper"){base.w=36;base.h=40;base.hp=base.maxHp=4;base.geo=18;}
+  if(kind==="archer"){base.w=36;base.h=56;base.hp=base.maxHp=4;base.geo=20;}
+  if(kind==="kamikaze"){base.w=30;base.h=28;base.hp=base.maxHp=2;base.geo=14;}
+  // kurva kesulitan per bab: makin timur, makin keras
+  const tier=areaAt(x);base.tier=tier;
+  if(!["boss","miniboss","queen"].includes(kind)&&tier>0){
+    base.hp=base.maxHp=Math.round(base.maxHp*(1+tier*.22));base.geo=Math.round(base.geo*(1+tier*.25));}
   if(opts.elite){base.elite=true;base.hp=base.maxHp=Math.round(base.maxHp*3);base.geo*=5;base.w=Math.round(base.w*1.18);base.h=Math.round(base.h*1.18);}
   const hm=diff().hp*(1+(save&&save.story?save.story.ng||0:0)*.3);if(hm!==1){base.hp=base.maxHp=Math.max(1,Math.round(base.maxHp*hm));}
   return base;
@@ -436,7 +449,7 @@ function resetEnemies(){
   bossGate.open=true;miniGateL.open=true;miniGateR.open=true;queenGateL.open=true;queenGateR.open=true;
 }
 function allSolids(){
-  const list=solids.concat(movingPlatforms);
+  const list=solids.concat(movingPlatforms,CRUMBLES.filter(c=>c.state!=="gone"));
   if(!secretWall.broken)list.push(secretWall);
   if(!cityGate.open)list.push(cityGate);
   if(!bossGate.open)list.push(bossGate);
@@ -464,7 +477,7 @@ function resize(){
   VW=window.innerWidth;VH=window.innerHeight;
   canvas.width=Math.round(VW*DPR);canvas.height=Math.round(VH*DPR);
   const aspect=VW/VH;
-  viewW=aspect<0.72?640:aspect<1.15?880:1180;
+  viewW=aspect<0.72?620:aspect<1.15?900:1240;
   viewH=viewW/aspect;scale=VW/viewW;
 }
 window.addEventListener("resize",resize);resize();
@@ -478,9 +491,8 @@ window.addEventListener("keydown",e=>{
   if(["ShiftLeft","ShiftRight","KeyL"].includes(e.code))input.dashPressed=true;
   if(["KeyC","KeyI"].includes(e.code)){input.focus=true;input.focusPressed=true;}
   if(e.code==="KeyE")input.interactPressed=true;
-  if(e.code==="KeyM"){if(state==="play")openMap();else if(state==="map")closeMap();}
   if(e.code==="KeyN")toggleMute();
-  if(e.code==="KeyP"||e.code==="Escape"){if(state==="play")openPause();else if(state==="panel"||state==="pause"||state==="map")closePanel();}
+  if(e.code==="KeyP"||e.code==="Escape"){if(state==="play")openPause();else if(state==="panel"||state==="pause")closePanel();}
 });
 window.addEventListener("keyup",e=>{keys[e.code]=false;
   if(["KeyJ","KeyZ","KeyX"].includes(e.code)){input.attackHeld=false;input.attackReleased=true;}
@@ -512,7 +524,7 @@ function joyMove(e){
   const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   let dx=(e.clientX-cx)/(r.width/2),dy=(e.clientY-cy)/(r.height/2);
   const len=Math.hypot(dx,dy);if(len>1){dx/=len;dy/=len;}
-  joyVec.x=Math.abs(dx)<.14?0:dx;joyVec.y=Math.abs(dy)<.22?0:dy;
+  joyVec.x=Math.abs(dx)<.2?0:dx;joyVec.y=Math.abs(dy)<.2?0:dy; // dead zone 0.2
   joyKnob.style.transform=`translate(calc(-50% + ${dx*36}px), calc(-50% + ${dy*36}px))`;
 }
 joy.addEventListener("pointerdown",e=>{e.preventDefault();ensureAudio();joyVec.active=true;joyVec.id=e.pointerId;joy.setPointerCapture(e.pointerId);joyMove(e);});
@@ -555,7 +567,6 @@ function closePanel(){
 }
 $("panelBack").onclick=()=>{ensureAudio();const fn=panelBackFn;panelBackFn=null;if(fn)fn();else closePanel();};
 window.addEventListener("popstate",()=>{
-  if(state==="map"){closeMap();return;}
   if(!$("panel").classList.contains("hidden")){const fn=panelBackFn;panelBackFn=null;if(fn)fn();else closePanel();}
 });
 function refreshMenu(){
@@ -566,12 +577,11 @@ function refreshMenu(){
 }
 function toggleMute(){muted=!muted;localStorage.setItem(MUTE_KEY,muted?"1":"0");if(master)master.gain.value=muted?0:.5;refreshMenu();toast(muted?"Suara mati":"Suara hidup",1200);}
 $("muteBtn").onclick=()=>{ensureAudio();toggleMute();};
-$("mapBtn").onclick=()=>{ensureAudio();if(state==="play")openMap();else if(state==="map")closeMap();};
 $("pauseBtn").onclick=()=>{ensureAudio();if(state==="play")openPause();else if(state==="panel"||state==="pause")closePanel();};
 $("howBtn").onclick=()=>{ensureAudio();openPanel("Cara main","Bertahan di Abyss",
   `<p><b>Gerak</b> analog / A-D · <b>Lompat</b> tombol ↑ / Space · <b>Serang</b> ⚔ / J. Tahan arah atas/bawah untuk menyerang ke arah itu; serang ke bawah di udara untuk <b>pogo</b>.</p>
    <p>Memukul monster mengisi <b>Jiwa</b>. <b>Tap FOKUS</b> menembak jiwa, <b>tahan FOKUS</b> sambil diam menyembuhkan 1 topeng.</p>
-   <p><b>Bangku</b> menyembuhkan, menyimpan, dan tempat memasang jimat. Mati meninggalkan <b>bayangan</b> pembawa geo — kalahkan dia untuk mengambilnya kembali.</p>
+   <p><b>Bangku</b> menyembuhkan, menyimpan, dan tempat memasang jimat. ⚠️ <b>MATI = KEMBALI KE AWAL PERJALANAN</b>: fragmen dan geo run ini reset, bayanganmu menunggu di tempat kau tumbang membawa geo bonus. Skin, pengaturan, dan pencapaian tetap aman. Penunjuk ◆ di tepi layar menunjukkan arah objektif.</p>
    <p>Temukan <b>Dash</b>, <b>Lompat Ganda</b>, dan <b>Panjat Dinding</b> di Sarang Ratu Lebah (Gerbang Madu di Hutan Jamur).</p>
    <p><b>Tahan SERANG</b> lalu lepas = Nail Art gelombang. <b>Analog bawah + tap FOKUS di udara</b> = Hantaman Jiwa. Panjat <b>tangga kayu</b> dengan analog atas/bawah.</p>
    <p>Kumpulkan 🍯 Madu untuk Miro, ✦ 20 Spora Emas, kalahkan elite emas, dan tantang <b>Pantheon</b> di patung Gerbang Abyss.</p>`,
@@ -685,14 +695,9 @@ function openPause(){
    [{label:"LANJUT",main:true,fn:closePanel},
     {label:"SKIN",fn:()=>openSkin("play")},
     {label:"PENGATURAN",fn:()=>openSettings("play")},
-    {label:"PETA",fn:()=>{closePanel();openMap();}},
     {label:"MENU UTAMA",fn:()=>{persist();state="menu";$("panel").classList.add("hidden");$("menu").classList.remove("hidden");refreshMenu();}}]);
   state="pause";
 }
-function openMap(){state="map";SFX.soul();$("prompt").classList.remove("show");$("interactBtn").classList.add("hidden");
-  $("mapBack").classList.remove("hidden");try{history.pushState({gebukaraPanel:1},"");}catch(e){}}
-function closeMap(){if(state==="map")state="play";$("mapBack").classList.add("hidden");}
-$("mapBack").onclick=()=>{ensureAudio();closeMap();};
 function showDialog(name,lines,onDone){
   let i=0;
   const render=()=>openPanel("Percakapan",name,`<p>“${lines[i]}”</p>`,
@@ -718,7 +723,7 @@ function openBench(bench){
           save.bench=b.id;player.lastSafe={x:player.x,y:player.y};resetEnemies();persist();snapCamera();
           toast("<b>"+AREAS[b.area].name+"</b>");},650);}}));
     openPanel("Bangku · tersimpan","Duduk dan bernafas",
-      `<p>Topeng pulih. Peta diperbarui. Takik jimat: <b>${notchUsed()} / 3</b></p>${rows}
+      `<p>Topeng pulih. Perjalanan tersimpan. Takik jimat: <b>${notchUsed()} / 3</b></p>${rows}
        <p>🐝 <b>Kereta Lebah</b> — terbang ke bangku yang sudah dikunjungi:</p>`,
       [{label:"BANGKIT",main:true,fn:closePanel},{label:"GANTI SKIN",fn:()=>openSkin("bench")},...travels]);
     document.querySelectorAll("[data-charm]").forEach(btn=>btn.onclick=()=>{
@@ -808,7 +813,11 @@ function moveEntity(e,dt,isPlayer=false){
   e.y+=e.vy*dt;e.grounded=false;e.groundPlat=null;
   for(const s of allSolids())if(rectsOverlap(e,s)){
     if(e.vy>=0&&prevBottom<=s.y+18){e.y=s.y-e.h;e.vy=0;e.grounded=true;e.groundPlat=s;}
-    else if(e.vy<0){e.y=s.y+s.h;e.vy=0;}
+    else if(e.vy<0){ // corner correction 6px: nyaris lolos = lolos (Summer/Celeste)
+      const leftGap=(e.x+e.w)-s.x,rightGap=(s.x+s.w)-e.x;
+      if(isPlayer&&leftGap>0&&leftGap<=6)e.x=s.x-e.w-1;
+      else if(isPlayer&&rightGap>0&&rightGap<=6)e.x=s.x+s.w+1;
+      else{e.y=s.y+s.h;e.vy=0;}}
     else if(e.vy>=0){e.y=s.y-e.h;e.vy=0;e.grounded=true;e.groundPlat=s;}
   }
   if(isPlayer&&e.groundPlat&&movingPlatforms.includes(e.groundPlat)){e.x+=e.groundPlat.dx;e.y+=e.groundPlat.dy;}
@@ -816,7 +825,7 @@ function moveEntity(e,dt,isPlayer=false){
 function hurtPlayer(dmg=1,fromX=null,heavy=false){
   if(player.invuln>0||player.dead||state!=="play")return false;
   if(heavy&&settings.difficulty==="abyss")dmg=2;
-  player.hp-=dmg;player.comboHits=0;player.comboTimer=0;player.chargeT=0;player.charging=false;buzz(60);player.invuln=settings.difficulty==="santai"?1.5:1.1;player.hurtT=.28;player.focusTime=0;shake=Math.max(shake,7);hitstop=Math.max(hitstop,.045);
+  duckAudio(.45);player.hp-=dmg;player.comboHits=0;player.comboTimer=0;player.chargeT=0;player.charging=false;buzz(60);player.invuln=settings.difficulty==="santai"?1.5:1.1;player.hurtT=.28;player.focusTime=0;shake=Math.max(shake,7);hitstop=Math.max(hitstop,.045);
   if(fromX!==null)player.vx=(player.x+12<fromX?-1:1)*300;
   player.vy=Math.min(player.vy,-260);SFX.hurt();
   spawnParticles(player.x+12,player.y+22,22,"#101820",220,.7,4,260);
@@ -1022,15 +1031,19 @@ function updatePlayer(dt){
   player.onLadder=false;
   const onHoney=player.grounded&&player.groundPlat&&player.groundPlat.type==="honey";
   const speed=(hasCharm("steps")?305:272)*(onHoney?.55:1);
-  const accel=player.grounded?2600:1750;
+  const onIce=player.grounded&&player.x>6820&&player.x<8120; // Tambang Kristal licin
+  const accel=player.grounded?(onIce?620:2600):1690; // air control 0.65x (Summer/Celeste)
+  if(player.x>8120&&player.x<9450&&!player.grounded)player.vx+=Math.sin(time*.9)*150*dt-60*dt; // angin Langit Patah
   if(player.dashTime>0){
     player.dashTime-=dt;player.vx=player.dashDir*(hasCharm("steps")?760:700);player.vy=0;
     afterimages.push({x:player.x,y:player.y,face:player.face,life:.28,runPhase:player.runPhase});
   }else{
     const target=input.x*speed;
+    if(player.grounded&&Math.abs(input.x)>.12&&Math.sign(input.x)!==Math.sign(player.vx)&&Math.abs(player.vx)>170&&Math.random()<.7)
+      particles.push({x:player.x+12,y:player.y+44,vx:-player.vx*.25,vy:rand(-40,-8),life:.45,maxLife:.45,color:"#cfe5dc",size:rand(2,4),grav:160}); // skid
     player.vx+=clamp(target-player.vx,-accel*dt,accel*dt);
     if(Math.abs(input.x)>.12)player.face=input.x>0?1:-1;
-    player.vy+=1780*dt;
+    player.vy+=(Math.abs(player.vy)<110&&input.jump?975:player.vy>120?2600:1950)*dt; // jump_tuner: naik 1950, puncak separuh, jatuh 1.33x
     player.climbing=false;
     if(player.wallDir!==0&&Math.sign(input.x)===player.wallDir){
       if(save.abilities.climb&&(input.y<-.3||input.jump)){
@@ -1045,7 +1058,7 @@ function updatePlayer(dt){
   if(input.jumpPressed)player.jumpBuffer=.12;else player.jumpBuffer-=dt;
   if(player.jumpBuffer>0){
     if(player.grounded||player.coyote>0){
-      player.vy=-735;player.grounded=false;player.coyote=0;player.jumpBuffer=0;player.jumps=save.abilities.double?1:0;SFX.jump();
+      player.vy=-770;player.squash=-.22; // launch velocity dari jump_tuner (target ~3.4 tile)player.grounded=false;player.coyote=0;player.jumpBuffer=0;player.jumps=save.abilities.double?1:0;SFX.jump();
       spawnParticles(player.x+12,player.y+44,8,"#cfe5dc",90,.4,2,120);
     }else if(player.wallDir!==0){
       player.vy=-700;player.vx=-player.wallDir*330;player.face=-player.wallDir;player.jumpBuffer=0;SFX.jump();
@@ -1099,8 +1112,13 @@ function updatePlayer(dt){
     player.focusTime=0;player.focusHeld=0;
   }
 
-  const wasAir=!player.grounded;
+  const wasAir=!player.grounded,fallV=player.vy;
   moveEntity(player,dt,true);
+  if(wasAir&&player.grounded){player.squash=Math.min(.34,fallV/2400);player.landT=.16;
+    if(fallV>420){SFX.land&&SFX.land();spawnParticles(player.x+12,player.y+44,10,"#cfe5dc",130,.45,3,220);}}
+  player.squash=Math.max(0,(player.squash||0)-dt*1.9);player.landT=Math.max(0,(player.landT||0)-dt);
+  if(player.grounded&&Math.abs(player.vx)>190&&Math.random()<.35)
+    particles.push({x:player.x+12-player.face*10,y:player.y+44,vx:-player.vx*.14,vy:rand(-46,-12),life:.5,maxLife:.5,color:"rgba(207,229,220,.8)",size:rand(1.6,3.4),grav:140}); // debu langkah
   if(player.dive&&player.grounded){
     player.dive=false;shake=Math.max(shake,11);hitstop=Math.max(hitstop,.06);buzz(70);SFX.hit();
     spawnParticles(player.x+12,player.y+44,54,"#b8ffe9",340,.8,5,420);
@@ -1108,7 +1126,7 @@ function updatePlayer(dt){
       damageEnemy(e,3,"down");
   }
   player.x=clamp(player.x,20,WORLD_W-60);
-  if(Math.abs(player.vx)>30&&player.grounded)player.runPhase+=dt*Math.abs(player.vx)*.045;
+  if(Math.abs(player.vx)>24&&player.grounded)player.runPhase+=dt*(4.5+Math.abs(player.vx)*.026);
   player.blink-=dt;if(player.blink<-.12)player.blink=rand(2.2,5);
   // cloak physics points (relative, updated in draw space)
   if(!player.cloak.length)for(let i=0;i<7;i++)player.cloak.push({x:player.x+12,y:player.y+24+i*7});
@@ -1162,14 +1180,14 @@ function updateEnemy(e,dt){
   const dx=px-cx,dy=py-cy,dist=Math.hypot(dx,dy);
   if(dist>1250&&(e.kind!=="boss"&&e.kind!=="miniboss"))return;
   e.face=dx>=0?1:-1;
-  const gravityKind=["beetle","spitter","shield","brute","miniboss","boss","shade","viking"].includes(e.kind);
+  const gravityKind=["beetle","spitter","shield","brute","miniboss","boss","shade","viking","jumper","archer"].includes(e.kind);
   if(e.stagger>0){e.stagger-=dt;e.vx*=.86;}
   else switch(e.kind){
-    case "beetle":
+    case "jumper": case "beetle":
       e.vx=(dist<430?Math.sign(dx)*92:Math.sin(e.t*.8)*42);
       if(dist<92&&e.attackCd<=0&&e.grounded){e.vx=Math.sign(dx)*330;e.vy=-300;e.attackCd=1.5;}
       break;
-    case "bat": {
+    case "kamikaze": case "bat": {
       const tx=e.homeX+Math.sin(e.t*1.3)*130,ty=e.homeY+Math.sin(e.t*2.2)*42;
       const gx=dist<520?px:tx,gy=dist<520?py-8:ty;
       e.vx+=clamp((gx-cx)*2.2-e.vx,-620*dt,620*dt);
@@ -1200,6 +1218,24 @@ function updateEnemy(e,dt){
       if(e.state==="telegraph"&&e.stateT<=0){e.state="charge";e.stateT=.3;e.vx=e.face*460;SFX.slash();}
       if(e.state==="charge")e.vx=e.face*460;
       break;
+    case "jumper":
+      e.vx=dist<540&&e.grounded?0:e.vx;
+      if(dist<540&&e.grounded&&e.attackCd<=0){e.vy=-640;e.vx=Math.sign(dx)*(240+e.tier*22);e.attackCd=1.25;SFX.jump();}
+      break;
+    case "archer":
+      e.vx=dist<620?(dist<240?-Math.sign(dx)*95:dist>460?Math.sign(dx)*70:0):0;
+      if(dist<640&&e.attackCd<=0){e.state="telegraph";e.stateT=.5;e.attackCd=2.0-e.tier*.08;}
+      if(e.state==="telegraph"&&e.stateT<=0){enemyShoot(e,470+e.tier*25);e.state="idle";noise(.08,.09,2000);}
+      break;
+    case "kamikaze": {
+      const gx=dist<620?px:e.homeX+Math.sin(e.t*1.6)*110,gy=dist<620?py-6:e.homeY+Math.sin(e.t*2.6)*36;
+      e.vx+=clamp((gx-cx)*2.8-e.vx,-780*dt,780*dt);
+      e.vy+=clamp((gy-cy)*2.8-e.vy,-780*dt,780*dt);
+      if(dist<64&&e.state!=="fuse"){e.state="fuse";e.stateT=.55;tone(1200,.3,"square",.07,500);}
+      if(e.state==="fuse"&&e.stateT<=0){e.dead=true;shake=Math.max(shake,8);SFX.hit();buzz(50);
+        spawnParticles(cx,cy,44,"#ff8a5c",320,.8,5,220);
+        if(dist<118)hurtPlayer(1,cx,true);}
+      break;}
     case "queen": {
       e.phase=e.hp<e.maxHp*.35?3:e.hp<e.maxHp*.68?2:1;
       const hoverY=430+Math.sin(e.t*1.7)*36;
@@ -1353,12 +1389,13 @@ function update(dt){
   if(state==="play"){
     storyTick(dt);
     runTime+=dt;if(rush.active)rush.timer+=dt;readInput();updatePlayer(dt);
+    updateHazards(dt);
     enemies.forEach(e=>updateEnemy(e,dt));
     enemies=enemies.filter(e=>!e.dead||e===bossRef);
     updateProjectiles(dt);checkTriggers();updateCamera(dt);
     if(Math.random()<.35){const a=AREAS[areaAt(player.x)];
       particles.push({x:cam.x+rand(0,viewW),y:cam.y+rand(0,viewH),vx:rand(-16,22),vy:rand(-24,-4),life:rand(1.4,3),maxLife:3,color:a.glow,size:rand(1,2.6),grav:-8});}
-    if(areaAt(player.x)===2&&Math.random()<.8)
+    if((areaAt(player.x)===2||areaAt(player.x)===3)&&Math.random()<.8)
       particles.push({x:cam.x+rand(0,viewW),y:cam.y-10,vx:-90,vy:760,life:.8,maxLife:.8,color:"#a8dcff",size:1.6,grav:0,rain:true});
   }else if(state==="menu"){
     cam.x=420+Math.sin(time*.08)*130;cam.y=clamp(790-viewH*.84+Math.sin(time*.11)*16,0,Math.max(0,WORLD_H-viewH));
@@ -1374,7 +1411,7 @@ function update(dt){
   for(const c of corpses)c.t+=dt;
   corpses=corpses.filter(c=>c.t<c.life);
   if(player.dead)player.deadT+=dt;
-  shake=Math.max(0,shake-42*dt);
+  shake=Math.max(0,shake-(16+shake*3.4)*dt); // trauma shake: besar cepat reda, kecil lembut
   consumePressed();
 }
 
@@ -1820,7 +1857,7 @@ function drawDecor(){
   const start=Math.floor(cam.x/260)*260;
   for(let x=start;x<cam.x+viewW+260;x+=260){
     const n=hash(x*.37),area=areaAt(x),a=AREAS[area];
-    const groundY=area===2?820:area===3?760:area===1?800:790;
+    const groundY=AREAS[area].groundY;
     if(n>.42){
       ctx.strokeStyle="rgba(10,24,30,.9)";ctx.lineWidth=5;ctx.beginPath();
       ctx.moveTo(x,groundY);ctx.quadraticCurveTo(x+6,groundY-56,x,groundY-92);ctx.stroke();
@@ -2025,9 +2062,16 @@ function drawPlayer(){
     for(const a of afterimages)
       drawKnight(skinPrefix()==="red"?"redVanish":"dash",time*14,a.x+12,a.y+44,heroScale(),a.face,{alpha:a.life*1.4});
     const[anim,frame]=playerAnim();player.anim=anim;
+    const lean=clamp(player.vx*.00022,-.09,.09)+(player.grounded?Math.sin(player.runPhase*2)*.012:clamp(player.vy*.00006,-.05,.07));
+    const breathe=player.grounded&&Math.abs(player.vx)<=24?Math.sin(time*2.1)*.014:0;
+    const sq=player.squash||0;
     const blink=player.invuln>0&&player.dashTime<=0&&!player.dead&&Math.floor(time*18)%2===0;
     if(player.charging&&player.chargeT>.25)glowCircle(player.x+12,player.y+22,58+player.chargeT*46,"#ffd76a",.5);
+    ctx.save();ctx.translate(player.x+12,player.y+44);ctx.rotate(lean);
+    ctx.scale(1+sq+breathe*.4,1-sq+breathe);ctx.translate(-(player.x+12),-(player.y+44));
     drawKnight(anim,frame,player.x+12,player.y+44,heroScale(),player.face,{alpha:blink?.45:1,white:player.hurtT>.16});
+    ctx.restore();
+    if(player.blink<0&&skinPrefix()==="red"){ctx.fillStyle="#160a10";ctx.fillRect(player.x+8,player.y+9,3,2);ctx.fillRect(player.x+15,player.y+9,3,2);} // kedip
     drawSlashArc();
     if(player.focusTime>0){
       ctx.strokeStyle="rgba(184,255,233,.85)";ctx.lineWidth=3;ctx.beginPath();
@@ -2315,7 +2359,7 @@ function drawWorld(){
   for(const s of solids)if(s.x+s.w>cam.x-80&&s.x<cam.x+viewW+80)drawPlatform(s);
   for(const m of movingPlatforms)drawPlatform(m);
   drawPropsDecor();
-  spikes.forEach(drawSpikes);springs.forEach(drawSpring);
+  spikes.forEach(drawSpikes);springs.forEach(drawSpring);drawHazards();
   benches.forEach(drawBench);tablets.forEach(drawTablet);altars.forEach(drawAltar);
   drawV5Decor();drawStoryDecor();
   geoRocks.forEach(drawGeoRock);pickups.forEach(drawPickup);drawLever();
@@ -2395,7 +2439,7 @@ function wrapLines(txt,maxW){
   return lines;
 }
 function drawHUD(){
-  if(state==="menu"||state==="map")return;
+  if(state==="menu")return;
   const portrait=viewW<viewH;
   // panel HUD ringkas kiri-atas
   const pw=portrait?196:224,ph=74;
@@ -2442,41 +2486,6 @@ function drawHUD(){
     ctx.fillStyle=bg;pathRoundRect(bx+1.5,by+1.5,(bw-3)*clamp(bossRef.hp/bossRef.maxHp,0,1),6,3);ctx.fill();
   }
 }
-function drawMap(){
-  ctx.fillStyle="rgba(3,12,17,.88)";ctx.fillRect(0,0,viewW,viewH);
-  ctx.fillStyle="#f8f3e3";ctx.font="600 30px Georgia";ctx.textAlign="center";
-  ctx.fillText("PETA ABYSS",viewW/2,116);
-  ctx.font="13px Georgia";ctx.fillStyle="#bcd2c7";
-  ctx.fillText("✦ bangku · ● kamu · ◆ objektif · Spora "+save.spora.length+"/20",viewW/2,142);
-  const mx=viewW*.08,mw=viewW*.84,my=viewH*.40,mh=Math.min(190,viewH*.3);
-  AREAS.forEach((a,i)=>{
-    const x=mx+mw*a.x0/WORLD_W,w=mw*(a.x1-a.x0)/WORLD_W;
-    const visited=save.visited.includes(i);
-    ctx.fillStyle=visited?a.mid:"rgba(30,45,52,.55)";
-    pathRoundRect(x+4,my,w-8,mh,16);ctx.fill();
-    ctx.strokeStyle=visited?a.edge:"rgba(160,180,172,.3)";ctx.lineWidth=2;ctx.stroke();
-    ctx.fillStyle=visited?"#f8f3e3":"rgba(220,235,228,.38)";
-    ctx.font="700 13px Georgia";ctx.textAlign="center";
-    const words=a.name.split(" ");
-    words.forEach((word,wi)=>ctx.fillText(visited?word:"???",x+w/2,my+34+wi*18));
-    if(visited){
-      ctx.strokeStyle=a.edge;ctx.lineWidth=4;ctx.beginPath();
-      ctx.moveTo(x+16,my+mh-42);ctx.lineTo(x+w*.38,my+mh-76);ctx.lineTo(x+w*.62,my+mh-52);ctx.lineTo(x+w-16,my+mh-88);ctx.stroke();
-    }
-  });
-  benches.forEach(b=>{if(!save.visited.includes(b.area))return;
-    const x=mx+mw*b.x/WORLD_W;ctx.fillStyle="#ffe2a0";ctx.font="18px Georgia";ctx.textAlign="center";
-    ctx.fillText("✦",x,my+mh-18);});
-  const objX=TASKS[currentTask()].x;
-  const ox=mx+mw*objX/WORLD_W;
-  ctx.fillStyle="#ffd76a";ctx.font="20px Georgia";ctx.textAlign="center";
-  ctx.fillText("◆",ox,my+mh/2-26+Math.sin(time*3)*4);
-  ctx.font="11px Georgia";wrapLines(objectiveText(),viewW-40).slice(0,2).forEach((ln,i)=>ctx.fillText(ln,viewW/2,my+mh+72+i*14));
-  const px=mx+mw*(player.x+12)/WORLD_W;
-  glowCircle(px,my+mh/2,34,"#ffffff",.5);ellipse(px,my+mh/2,7,7,"#ffffff");
-  ctx.fillStyle="#dcebe2";ctx.font="14px Georgia";ctx.textAlign="center";
-  ctx.fillText("Tombol ← KEMBALI di kiri atas untuk keluar",viewW/2,my+mh+52);
-}
 function drawMenuScene(){
   menuBackdrop=true;drawWorld();menuBackdrop=false;
   // hero HD besar di tebing kiri / tengah portrait
@@ -2512,12 +2521,12 @@ function drawMenuScene(){
   }
 }
 function render(){
-  const st=document.getElementById("stage");st.classList.toggle("inMenu",state==="menu");st.classList.toggle("inMap",state==="map");
+  const st=document.getElementById("stage");st.classList.toggle("inMenu",state==="menu");
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.imageSmoothingEnabled=false;
   ctx.save();ctx.scale(scale,scale);
   if(state==="menu")drawMenuScene();
-  else{drawWorld();drawHUD();drawStoryDialog();if(state==="map")drawMap();}
+  else{drawWorld();drawHUD();drawObjectiveArrow();drawStoryDialog();}
   ctx.restore();
 }
 let acc=0,frameMsAvg=16,adaptT=0;
@@ -2532,7 +2541,7 @@ function frame(ts){
       if(frameMsAvg>26&&DPR>1){DPR=Math.max(1,DPR-.25);canvas.width=Math.round(VW*DPR);canvas.height=Math.round(VH*DPR);}}}
   if(hitstop>0){hitstop-=dt;dt*=.12;}
   if(slowmo>0){slowmo-=dt;dt*=.38;}
-  if(state!=="panel"&&state!=="pause"&&state!=="map")update(dt);
+  if(state!=="panel"&&state!=="pause")update(dt);
   else{time+=dt*.25;if(areaTitleTimer>0){areaTitleTimer-=dt;if(areaTitleTimer<=0)$("areaTitle").classList.remove("show");}}
   render();
 }
@@ -2553,8 +2562,8 @@ window.GEBUKARA={
   hurt:()=>{player.invuln=0;return hurtPlayer(1,player.x-10);},
   killPlayer:()=>{player.hp=1;player.invuln=0;hurtPlayer(1,player.x-10);},
   damageBoss:(n=999)=>{if(bossRef)damageEnemy(bossRef,n);},
-  openMap,closeMap,interact:()=>{const i=nearestInteract();if(i)i.fn();return !!i;},
-  area:()=>AREAS[areaAt(player.x)].name,version:"6.3.0",
+  interact:()=>{const i=nearestInteract();if(i)i.fn();return !!i;},
+  area:()=>AREAS[areaAt(player.x)].name,version:"7.0.0",
   settings:()=>settings,setSettings:v=>{settings={...settings,...v};saveSettings();player.maxHp=maxHpCalc();player.hp=Math.min(player.hp,player.maxHp);},
   rush:()=>rush,startRush:startBossRush,objective:objectiveText,
   story:()=>JSON.parse(JSON.stringify(story())),fragCount:()=>fragCount(),task:()=>currentTask(),
@@ -2974,6 +2983,9 @@ const AREA_MUSIC=[
  {root:261.6,seq:[0,2,4,3,5,4,2,1],wave:"sine",tempo:1.15,amb:"daun"},     // Hutan lembut
  {root:220,seq:[0,3,2,3,0,3,5,3],wave:"triangle",tempo:1.0,amb:"ombak"},   // Kota laut
  {root:329.6,seq:[0,4,7,4,9,7,4,2],wave:"triangle",tempo:1.3,amb:"kristal"},// Puncak megah
+ {root:293.7,seq:[0,2,5,4,2,0,-2,0],wave:"sine",tempo:1.35,amb:"ombak"},     // Sungai Lupa
+ {root:349.2,seq:[0,4,7,11,7,4,2,4],wave:"triangle",tempo:1.2,amb:"kristal"}, // Tambang es
+ {root:233.1,seq:[0,3,6,3,8,6,3,1],wave:"sawtooth",tempo:.9,amb:"angin"},     // Langit Patah
  {root:174.6,seq:[0,0,3,0,5,3,0,2],wave:"square",tempo:.62,amb:"lebah"}];  // Sarang dengung ritmis
 let _ambTimer=0,_stepTimer=0;
 function updateMusic(dt){
@@ -3009,6 +3021,142 @@ function updateMusic(dt){
   if(state==="play"&&player.grounded&&Math.abs(player.vx)>120&&_stepTimer<=0){
     _stepTimer=.34;
     const a=areaAt(player.x);
-    SFX.step(a===2?"air":a===4?"kayu":"rumput");
+    SFX.step(a===2||a===3?"air":a===6?"kayu":"rumput");
   }
+}
+
+/* ===== v7.0 ROMBAK: rintangan, mati=awal, penunjuk objektif ===== */
+const CRUMBLES=[
+ {x:1660,y:560,w:130,h:22,type:"crumble",state:"idle",t:0},{x:3120,y:500,w:130,h:22,type:"crumble",state:"idle",t:0},
+ {x:5200,y:600,w:130,h:22,type:"crumble",state:"idle",t:0},{x:6520,y:420,w:130,h:22,type:"crumble",state:"idle",t:0},
+ {x:7480,y:540,w:130,h:22,type:"crumble",state:"idle",t:0},{x:8560,y:560,w:140,h:22,type:"crumble",state:"idle",t:0},
+ {x:10540,y:500,w:130,h:22,type:"crumble",state:"idle",t:0},{x:11960,y:560,w:130,h:22,type:"crumble",state:"idle",t:0}];
+const ROCK_DROPS=[{x:1980,y:790,t:1.2},{x:3420,y:800,t:2.1},{x:5760,y:820,t:1.6},{x:7060,y:760,t:1.0},
+ {x:7980,y:760,t:2.4},{x:8920,y:790,t:1.4},{x:10880,y:800,t:1.8},{x:12080,y:800,t:2.6}];
+const TURRETS=[{x:3860,y:742,t:1.4,dir:-1},{x:6120,y:762,t:2.0,dir:-1},{x:7760,y:702,t:1.2,dir:-1},
+ {x:9180,y:732,t:1.7,dir:-1},{x:11280,y:742,t:1.1,dir:-1}];
+spikes.push({x:2380,y:776,w:130,h:24},{x:4700,y:796,w:140,h:24},{x:6300,y:796,w:150,h:24},
+ {x:7060,y:736,w:150,h:24},{x:8460,y:766,w:170,h:24},{x:10060,y:776,w:150,h:24},{x:11680,y:776,w:160,h:24});
+movingPlatforms.push(
+ {x:1980,y:640,w:140,h:22,ax:1980,ay:640,bx:1980,by:500,phase:0,speed:.7,dx:0,dy:0,type:"lift"},
+ {x:6680,y:600,w:140,h:22,ax:6600,ay:600,bx:6820,by:600,phase:1,speed:.65,dx:0,dy:0,type:"lift"},
+ {x:10260,y:620,w:140,h:22,ax:10260,ay:620,bx:10260,by:480,phase:2,speed:.75,dx:0,dy:0,type:"lift"});
+function updateHazards(dt){
+  for(const c of CRUMBLES){
+    if(c.state==="idle"&&player.groundPlat===c){c.state="shake";c.t=.55;}
+    else if(c.state==="shake"){c.t-=dt;if(Math.random()<.6)spawnParticles(c.x+rand(0,c.w),c.y+c.h,2,"#cfd8ce",60,.4,2,300);
+      if(c.t<=0){c.state="gone";c.t=2.2;noise(.15,.1,500);}}
+    else if(c.state==="gone"){c.t-=dt;if(c.t<=0)c.state="idle";}
+  }
+  for(const r of ROCK_DROPS){
+    r.t-=dt;
+    if(r.t<=0){r.t=rand(2.6,4.2);
+      if(Math.abs(player.x-r.x)<760){enemyShots.push({x:r.x,y:r.y-430,vx:rand(-25,25),vy:60,r:17,dmg:1,life:2.4,kind:"rock"});
+        floater(r.x,r.y-450,"⚠","#ffd76a");}}
+  }
+  for(const t of TURRETS){
+    t.t-=dt;
+    if(t.t<=0){t.t=rand(2.2,3.1);
+      if(Math.abs(player.x-t.x)<680){enemyShots.push({x:t.x,y:t.y,vx:t.dir*430,vy:0,r:8,dmg:1,life:2.2,kind:"sting"});noise(.08,.08,2200);}}
+  }
+}
+function drawHazards(){
+  for(const c of CRUMBLES){
+    if(c.state==="gone")continue;
+    const jx=c.state==="shake"?rand(-2,2):0;
+    ctx.save();ctx.translate(jx,0);
+    const g=ctx.createLinearGradient(0,c.y,0,c.y+c.h);
+    g.addColorStop(0,"#8a7a5c");g.addColorStop(1,"#4a3f2c");
+    ctx.fillStyle=g;pathRoundRect(c.x,c.y,c.w,c.h,7);ctx.fill();
+    ctx.strokeStyle="rgba(255,215,106,.75)";ctx.lineWidth=1.6;pathRoundRect(c.x,c.y,c.w,c.h,7);ctx.stroke();
+    ctx.strokeStyle="rgba(20,14,8,.7)";ctx.beginPath();
+    ctx.moveTo(c.x+18,c.y+3);ctx.lineTo(c.x+34,c.y+c.h-3);ctx.moveTo(c.x+c.w-26,c.y+3);ctx.lineTo(c.x+c.w-42,c.y+c.h-3);ctx.stroke();
+    ctx.restore();
+  }
+  for(const r of ROCK_DROPS){ // bayangan telegraph batu jatuh
+    if(Math.abs(player.x-r.x)>900)continue;
+    ctx.save();ctx.globalAlpha=.35+.25*Math.sin(time*6);
+    ellipse(r.x,r.y-4,30,7,"rgba(0,0,0,.8)");ctx.restore();
+  }
+  for(const t of TURRETS){
+    ctx.save();ctx.translate(t.x,t.y);
+    ctx.fillStyle="#3a2c18";pathRoundRect(-16,-34,32,36,8);ctx.fill();
+    ctx.strokeStyle="#ffd76a";ctx.lineWidth=1.6;pathRoundRect(-16,-34,32,36,8);ctx.stroke();
+    ctx.fillStyle=t.t<.45?"#ff5a3c":"#ffd76a";ctx.beginPath();ctx.arc(t.dir*8,-18,5,0,TAU);ctx.fill();
+    ctx.strokeStyle="#c9a7ff";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-18);ctx.lineTo(t.dir*26,-18);ctx.stroke();
+    ctx.restore();
+  }
+}
+/* penunjuk arah objektif pengganti peta */
+function drawObjectiveArrow(){
+  if(state!=="play"||!save||dlg)return;
+  const tx=TASKS[currentTask()].x,ty=AREAS[areaAt(tx)].groundY-70;
+  const sx=tx-cam.x,sy=ty-cam.y,px=player.x+12-cam.x,py=player.y+22-cam.y;
+  const dist=Math.round(Math.abs(tx-(player.x+12))/50);
+  ctx.save();ctx.textAlign="center";
+  if(sx>30&&sx<viewW-30&&sy>90&&sy<viewH-40){
+    const bob=Math.sin(time*3.4)*6;
+    ctx.fillStyle="#ffd76a";ctx.shadowColor="#000";ctx.shadowBlur=8;
+    ctx.beginPath();ctx.moveTo(sx,sy+bob+14);ctx.lineTo(sx-10,sy+bob-4);ctx.lineTo(sx+10,sy+bob-4);ctx.closePath();ctx.fill();
+    ctx.font="800 12px Georgia";ctx.fillText("◆ "+dist+"m",sx,sy+bob-12);
+  }else{
+    const ex=clamp(sx,44,viewW-44),ey=clamp(sy,120,viewH*.56);
+    const ang=Math.atan2(sy-py,sx-px);
+    ctx.translate(ex,ey);ctx.rotate(ang);
+    ctx.fillStyle="rgba(4,14,18,.78)";ctx.beginPath();ctx.arc(0,0,24,0,TAU);ctx.fill();
+    ctx.strokeStyle="#ffd76a";ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle="#ffd76a";ctx.beginPath();ctx.moveTo(13,0);ctx.lineTo(-7,-9);ctx.lineTo(-3,0);ctx.lineTo(-7,9);ctx.closePath();ctx.fill();
+    ctx.rotate(-ang);ctx.font="800 11px Georgia";ctx.shadowColor="#000";ctx.shadowBlur=5;
+    ctx.fillText(dist+"m",0,38);
+  }
+  ctx.restore();
+}
+/* MATI = KEMBALI KE AWAL PERJALANAN (override die) */
+function die(){
+  if(player.dead)return;player.dead=true;player.deadT=0;state="dead";SFX.death();playVoice("death",.8);
+  shake=Math.max(shake,12);buzz(140);
+  spawnParticles(player.x+12,player.y+22,80,"#101820",280,1.3,5,120);
+  spawnParticles(player.x+12,player.y+22,40,"#dff7ef",190,1,3,-40);
+  const lostGeo=player.geo,fragsLost=fragCount(),runSecs=Math.floor(runTime);
+  save.deaths=(save.deaths||0)+1;
+  if(rush.active){rush.active=false;bossGate.open=true;bossActive=miniActive=false;bossRef=null;}
+  save.shade={x:clamp(player.x,80,WORLD_W-120),y:clamp(player.y,120,760),geo:lostGeo};
+  // reset run: fragmen, kemampuan, geo, boss, quest — skin/pengaturan/pencapaian tetap
+  const keep={skin:save.skin,skinsUnlocked:save.skinsUnlocked,achievements:save.achievements,
+    deaths:save.deaths,bossRushBest:save.bossRushBest,shade:save.shade,ng:story().ng};
+  const fresh=defaultSave();
+  Object.assign(save,fresh,{skin:keep.skin,skinsUnlocked:keep.skinsUnlocked,
+    achievements:keep.achievements,deaths:keep.deaths,bossRushBest:keep.bossRushBest,shade:keep.shade});
+  save.story.intro=true;save.story.ng=keep.ng;
+  player.geo=0;secretWall.broken=false;lever.on=false;cityGate.open=false;
+  persist();
+  setTimeout(()=>{
+    state="panel";
+    openPanel("Kau tumbang","Kembali ke awal perjalanan",
+     `<p>Jiwa Raka retak dan terlempar ke <b>Gerbang Abyss</b>. Tujuh hari dimulai lagi dari nol.</p>
+      <div class="stats"><div class="stat"><b>${fragsLost}/7</b>Fragmen hilang</div>
+      <div class="stat"><b>◆ ${lostGeo}</b>Geo dibawa bayangan</div>
+      <div class="stat"><b>${fmtTime(runSecs)}</b>Waktu run</div>
+      <div class="stat"><b>${save.deaths}</b>Total kematian</div></div>
+      <p>Bayanganmu menunggu di tempat kau tumbang — kalahkan dia untuk merebut geo bonus. Skin, pengaturan, dan pencapaian tetap aman.</p>`,
+     [{label:"MULAI DARI AWAL",main:true,fn:()=>{player.dead=false;startGame(false);
+        toast("<b>Hari pertama lagi.</b> Raka, jangan mati konyol.",3200);}},
+      {label:"MENU UTAMA",fn:()=>{player.dead=false;state="menu";
+        $("panel").classList.add("hidden");$("menu").classList.remove("hidden");refreshMenu();}}],
+     "play",null);
+    $("panelBack").style.display="none";
+    const restore=()=>{$("panelBack").style.display="";};
+    document.querySelectorAll("#panelActions .panelBtn").forEach(b=>b.addEventListener("click",restore));
+  },1500);
+}
+window.GEBUKARA.version="7.0.0";
+window.GEBUKARA.hazards=()=>({crumbles:CRUMBLES.length,turrets:TURRETS.length,rockDrops:ROCK_DROPS.length});
+
+/* Summer game-feel: audio ducking sesaat saat pukulan berat */
+function duckAudio(amount=.4){
+  if(!AC||!master||muted)return;
+  const t=AC.currentTime,base=.5;
+  try{master.gain.cancelScheduledValues(t);
+    master.gain.setValueAtTime(base*(1-amount),t);
+    master.gain.linearRampToValueAtTime(base,t+.28);}catch(e){}
 }

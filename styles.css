@@ -150,3 +150,32 @@ body.lefty #prompt{right:auto;left:14px}
 @media (min-width:900px) and (hover:hover){#touch{opacity:.92}}
 #toast{max-width:min(72vw,380px);font-size:12px;padding:6px 12px}
 #prompt{bottom:calc(218px + env(safe-area-inset-bottom))}
+
+/* ===== v7.0: kontrol ergonomis, tanpa bar hitam, prompt rapi ===== */
+html,body{background:linear-gradient(180deg,#0a2230,#07131c)}
+#stage{background:linear-gradient(180deg,#0a2230,#07131c)}
+#game{width:100dvw;height:100dvh}
+#joy{left:calc(14px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:112px;height:112px}
+#buttons{right:calc(10px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:152px;height:152px}
+.act{width:60px;height:60px}
+.act.big{width:72px;height:72px;right:0;bottom:0}
+.act#attackBtn{right:78px;bottom:16px}
+.act.small{width:54px;height:54px}
+.act#dashBtn{right:14px;bottom:84px}
+.act#focusBtn{right:80px;bottom:80px}
+.act.interact{right:8px;bottom:162px;width:auto;min-width:92px;height:44px;border-radius:999px;flex-direction:row;gap:6px;padding:0 14px}
+.act.interact b{font-size:15px}.act.interact span{font-size:10px}
+#prompt{right:calc(12px + env(safe-area-inset-right));bottom:calc(272px + env(safe-area-inset-bottom));max-width:min(46vw,280px)}
+body.lefty #joy{left:auto;right:calc(14px + env(safe-area-inset-right))}
+body.lefty #buttons{right:auto;left:calc(10px + env(safe-area-inset-left))}
+body.lefty #prompt{right:auto;left:calc(12px + env(safe-area-inset-left))}
+@media (max-height:520px){
+  #joy{width:96px;height:96px;left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom))}
+  #buttons{width:140px;height:140px;right:calc(8px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom))}
+  .act.big{width:64px;height:64px}.act#attackBtn{right:70px;bottom:12px}
+  .act#dashBtn{right:10px;bottom:76px}.act#focusBtn{right:72px;bottom:72px}
+  .act.interact{bottom:146px}
+  #prompt{bottom:calc(196px + env(safe-area-inset-bottom))}
+  #topButtons{top:calc(8px + env(safe-area-inset-top))}
+}
+@media (min-aspect-ratio:1/1){#prompt{bottom:calc(196px + env(safe-area-inset-bottom))}}

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b1f1a">
-<meta name="description" content="GEBUKARA v6.3 — metroidvania di browser: tudung merah menembus lima area termasuk Sarang Ratu Lebah, nail art, combo, boss rush Pantheon, skin, quest madu dan spora emas.">
+<meta name="description" content="GEBUKARA v7.0 — metroidvania tujuh dunia: tudung merah, rintangan sulit, mati kembali ke awal, penunjuk objektif, boss MARA.">
 <title>GEBUKARA — Metroidvania Hutan Abyss</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=63">
+<link rel="stylesheet" href="styles.css?v=70">
 </head>
 <body>
 <main id="stage" aria-label="Game GEBUKARA">
@@ -24,7 +24,6 @@
   </div>
 
   <div id="topButtons" aria-label="Tombol sistem">
-    <button id="mapBtn" class="sysBtn" type="button" aria-label="Buka peta">PETA</button>
     <button id="pauseBtn" class="sysBtn" type="button" aria-label="Jeda">II</button>
     <button id="muteBtn" class="sysBtn" type="button" aria-label="Suara">♪</button>
   </div>
@@ -32,14 +31,13 @@
   <div id="areaTitle" aria-live="polite"><small id="areaSub"></small><strong id="areaName"></strong></div>
   <div id="prompt" aria-live="polite"></div>
   <div id="toast" aria-live="polite"></div>
-  <button id="mapBack" class="panelBack mapBack hidden" type="button" aria-label="Kembali dari peta">← KEMBALI</button>
 
   <section id="menu" aria-label="Menu utama">
     <div class="menuShade"></div>
     <div class="menuCard">
-      <p class="eyebrow">METROIDVANIA · LIMA AREA · PANTHEON</p>
+      <p class="eyebrow">METROIDVANIA · TUJUH DUNIA · MATI = AWAL LAGI</p>
       <h1>GEBUK<span>ARA</span></h1>
-      <p class="tagline">24 Jam Menuju Hidup — tujuh hari, tujuh Fragmen Hidup.<br>Gebuk monster, taklukkan Ratu Lebah dan MARA, lalu pulang.</p>
+      <p class="tagline">24 Jam Menuju Hidup — tujuh hari, tujuh Fragmen Hidup.<br>⚠️ Mati = kembali ke awal perjalanan. Taklukkan Ratu Lebah dan MARA, lalu pulang.</p>
       <div class="menuActions">
         <button id="continueBtn" class="primary hidden" type="button">LANJUTKAN</button>
         <button id="newBtn" class="primary" type="button">MULAI BARU</button>
@@ -48,7 +46,7 @@
         <button id="settingsBtn" class="ghost" type="button">PENGATURAN</button>
       </div>
       <p id="saveInfo" class="saveInfo"></p>
-      <p class="controls">HP: analog kiri · tombol kanan &nbsp;|&nbsp; Desktop: A/D gerak · Space lompat · J serang · Shift dash · tahan C fokus · E interaksi · M peta</p>
+      <p class="controls">HP: analog kiri · tombol kanan &nbsp;|&nbsp; Desktop: A/D gerak · Space lompat · J serang · Shift dash · tahan C fokus · E interaksi</p>
       <p class="credit">Karya hangxn · Fantasy Knight: aamatniekss · Legacy Fantasy: Anokolisa · Vikings: Fernando Baroli &amp; Jose Maria Costa · UI: nvisibles · Ikon: Clockwork Raven Studios · Suara: Dillon Becker (CC BY 4.0)</p>
     </div>
   </section>
@@ -74,6 +72,6 @@
     </div>
   </div>
 </main>
-<script src="game.js?v=63"></script>
+<script src="game.js?v=70"></script>
 </body>
 </html>
