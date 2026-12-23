@@ -1,0 +1,56 @@
+name: Build GEBUKARA APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Salin game web ke assets APK (sumber tunggal, tanpa duplikasi manual)
+        run: |
+          mkdir -p android/app/src/main/assets/www/assets
+          cp index.html styles.css game.js favicon.svg android/app/src/main/assets/www/
+          cp -r assets/. android/app/src/main/assets/www/assets/
+          ls -R android/app/src/main/assets/www
+
+      - name: Build APK release (tanda tangan debug, bisa langsung diinstal)
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+
+      - name: Siapkan GEBUKARA.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk GEBUKARA.apk
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GEBUKARA-APK
+          path: GEBUKARA.apk
+
+      - name: Publikasikan ke GitHub Release v6.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v6.0 >/dev/null 2>&1 || \
+            gh release create v6.0 --title "GEBUKARA v6.0 — 24 Jam Menuju Hidup (APK)" \
+              --notes "Unduh GEBUKARA.apk lalu instal di HP Android. Izinkan instal dari sumber tidak dikenal bila diminta. Game 100% offline, save tersimpan di HP."
+          gh release upload v6.0 GEBUKARA.apk --clobber
