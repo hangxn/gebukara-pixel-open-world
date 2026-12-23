@@ -179,3 +179,177 @@ body.lefty #prompt{right:auto;left:calc(12px + env(safe-area-inset-left))}
   #topButtons{top:calc(8px + env(safe-area-inset-top))}
 }
 @media (min-aspect-ratio:1/1){#prompt{bottom:calc(196px + env(safe-area-inset-bottom))}}
+
+/* ===== v7.1: panel bisa scroll sentuh + dek kontrol portrait terpisah ===== */
+/* Scroll: jangan kunci touch-action di html/body/#stage — nilai leluhur
+   diiris browser dgn target, jadi pan-y panel ikut mati. Kunci hanya
+   di permukaan gameplay (canvas/kontrol), panel bebas pan-y. */
+html,body{touch-action:auto}
+#game,#touch,#joy,.act{touch-action:none}
+#panel,.panelCard,#panelBody,#panelActions,.panelBtn,.panelBack,.miniBtn,.skinCard,.charmRow,.shopRow{touch-action:pan-y}
+#panel{overscroll-behavior:contain}
+.panelCard{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(232,200,119,.65) rgba(255,255,255,.06);max-height:92dvh}
+.panelCard::-webkit-scrollbar{width:6px}
+.panelCard::-webkit-scrollbar-thumb{background:rgba(232,200,119,.55);border-radius:99px}
+.panelCard::-webkit-scrollbar-track{background:rgba(255,255,255,.05)}
+.menuCard{max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+#stage.inMenu #touch *,body.dialog-on #touch *{pointer-events:none!important}
+
+/* Portrait: dunia di jendela atas, kontrol di dek sendiri di bawah.
+   Canvas berhenti di atas dek -> tombol mustahil menimpa dunia/karakter. */
+:root{--deckH:calc(56px + 166px*var(--btnScale,1) + env(safe-area-inset-bottom))}
+@media (orientation:portrait){
+  #game{width:100dvw;height:calc(100dvh - var(--deckH))}
+  #touch{top:auto;bottom:0;left:0;right:0;height:var(--deckH);z-index:28;
+    background:linear-gradient(180deg,rgba(16,42,50,.96),rgba(4,14,20,.99) 34%,#030b10);
+    border-top:1.5px solid rgba(232,200,119,.55);
+    box-shadow:0 -14px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+  #touch:before{content:"✦";position:absolute;left:50%;top:9px;transform:translateX(-50%);color:rgba(232,200,119,.4);font-size:13px;pointer-events:none}
+  #joy{bottom:calc(14px + env(safe-area-inset-bottom))}
+  #buttons{bottom:calc(10px + env(safe-area-inset-bottom))}
+  /* prompt + pill AKSI sebaris di kepala dek, jauh dari NPC/karakter */
+  #prompt{left:12px;right:auto;bottom:calc(var(--deckH) - 47px);max-width:min(52vw,300px);z-index:29}
+  body.lefty #prompt{left:auto;right:12px}
+  .act.interact{right:8px;bottom:calc(var(--deckH) - 58px)}
+  #stage.inMenu #touch{opacity:0}
+  #menu{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+/* Landscape HP: kontrol kecil semi-transparan di sudut, dunia penuh */
+@media (orientation:landscape) and (max-height:520px){
+  #game{width:100dvw;height:100dvh}
+  #touch{opacity:.88}
+  #joy{width:88px;height:88px}
+  #buttons{width:132px;height:132px}
+  .act{width:52px;height:52px}.act.big{width:62px;height:62px}
+  .act#attackBtn{right:66px;bottom:10px}
+  .act.small{width:48px;height:48px}
+  .act#dashBtn{right:8px;bottom:72px}.act#focusBtn{right:66px;bottom:68px}
+  .act.interact{right:6px;bottom:138px;min-width:84px;height:40px}
+  #prompt{bottom:calc(184px + env(safe-area-inset-bottom))}
+}
+/* v7.1 polish dari screenshot: prompt landscape di atas pill AKSI, kicker panel bebas tombol kembali */
+@media (orientation:landscape) and (max-height:520px){#prompt{bottom:calc(192px + env(safe-area-inset-bottom))}}
+#panelKicker{margin-top:16px}
+@media (min-aspect-ratio:1/1){#prompt{bottom:calc(234px + env(safe-area-inset-bottom))}}
+@media (orientation:landscape) and (max-height:520px){#prompt{bottom:calc(192px + env(safe-area-inset-bottom))}}
+
+/* ===== v7.1 Dark Ages UI (Hypnobius): bar/panel/tombol/dek =====
+   Atlas assets/ui-darkages.png 384x204; background-size/position dihitung
+   agar potongan atlas meregang penuh menutupi elemen. */
+.primary,.panelBtn.main,.loadEnter{border:none;border-radius:6px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.75);
+  background-image:url("assets/ui-darkages.png?v=71");background-repeat:no-repeat;
+  background-size:600% 755.56%;background-position:0% 55.37%;image-rendering:pixelated;
+  box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.ghost,.panelBtn{border:none;border-radius:6px;color:#f2ead8;text-shadow:0 1px 4px rgba(0,0,0,.75);
+  background-image:url("assets/ui-darkages.png?v=71");background-repeat:no-repeat;
+  background-size:600% 1073.68%;background-position:69.38% 0%;image-rendering:pixelated;
+  box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.primary:active,.ghost:active,.panelBtn:active,.loadEnter:active{filter:brightness(1.25)}
+.panelBack{border:none;border-radius:6px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.75);
+  background-image:url("assets/ui-darkages.png?v=71");background-repeat:no-repeat;
+  background-size:600% 755.56%;background-position:0% 55.37%;image-rendering:pixelated}
+.miniBtn,.sysBtn{border:none;border-radius:5px;color:#f2ead8;text-shadow:0 1px 4px rgba(0,0,0,.75);
+  background-image:url("assets/ui-darkages.png?v=71");background-repeat:no-repeat;
+  background-size:1200% 1360%;background-position:28.41% 51.85%;image-rendering:pixelated}
+.sysBtn{backdrop-filter:none}
+.panelCard,.menuCard{border:18px solid transparent;border-radius:0;
+  border-image:url("assets/ui-frame.png?v=71") 18 stretch;
+  background:linear-gradient(165deg,rgba(21,32,47,.97),rgba(10,16,24,.98));
+  box-shadow:0 24px 80px rgba(0,0,0,.65);backdrop-filter:none}
+.menuCard{background:linear-gradient(180deg,rgba(21,32,47,.88),rgba(10,16,24,.94))}
+.panelCard{padding-top:52px}
+#panelKicker{color:#dcc47c}
+.panelCard h2{color:#f8f3e3}
+.charmRow,.shopRow,.skinCard,#panelBody .stat{border:1px solid rgba(220,196,124,.35);border-radius:6px;
+  background:linear-gradient(180deg,rgba(64,108,145,.16),rgba(21,32,47,.55))}
+.charmIcon{border:none;border-radius:6px;
+  background-image:url("assets/ui-darkages.png?v=71");background-repeat:no-repeat;
+  background-size:1371.43% 755.56%;background-position:56.74% 55.37%;image-rendering:pixelated}
+.skinPreview{border:1px solid rgba(220,196,124,.5);border-radius:6px}
+#prompt{border:none;border-radius:6px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8);
+  background-image:url("assets/ui-darkages.png?v=71");background-repeat:no-repeat;
+  background-size:600% 1073.68%;background-position:90% 0%;image-rendering:pixelated;
+  padding:9px 16px;white-space:normal;text-overflow:clip;line-height:1.3}
+#toast{border:none;border-radius:6px;color:#f2ead8;
+  background-image:url("assets/ui-darkages.png?v=71");background-repeat:no-repeat;
+  background-size:600% 1073.68%;background-position:69.38% 0%;image-rendering:pixelated;
+  padding:10px 16px}
+.loadCard{border:18px solid transparent;border-image:url("assets/ui-frame.png?v=71") 18 stretch;
+  background:linear-gradient(165deg,rgba(21,32,47,.96),rgba(10,16,24,.98));padding:26px 22px}
+.loadBar{height:16px;border:none;border-radius:4px;
+  background-image:url("assets/ui-darkages.png?v=71");background-repeat:no-repeat;
+  background-size:457.14% 2914.29%;background-position:28.67% 67.01%;image-rendering:pixelated}
+#loadFill{background:linear-gradient(90deg,#406c91,#dcc47c)}
+/* tombol sentuh: kotak ornate Dark Ages, tetap besar ergonomis */
+.act{border:none;border-radius:12px;backdrop-filter:none;
+  background-image:url("assets/ui-darkages.png?v=71");background-repeat:no-repeat;
+  background-size:1371.43% 755.56%;background-position:56.74% 55.37%;image-rendering:pixelated;
+  box-shadow:0 12px 28px rgba(0,0,0,.5)}
+.act.big{background-size:1200% 637.5%;background-position:47.73% 56.98%}
+.act#attackBtn{background-size:1371.43% 755.56%;background-position:65.17% 55.37%}
+.act.interact{border-radius:8px;background-size:600% 755.56%;background-position:0% 55.37%}
+.act b{color:#ffe2a0}.act.big b,.act.big span{color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.85)}
+#joy{border:2px solid rgba(220,196,124,.85);backdrop-filter:none;
+  background-image:url("assets/ui-darkages.png?v=71");background-repeat:no-repeat;
+  background-size:640% 340%;background-position:30.25% 0%;image-rendering:pixelated}
+#joyKnob{border:1.5px solid #dcc47c;
+  background:radial-gradient(circle at 34% 26%,#9fc3e0,#406c91 48%,#15202f 85%)}
+#joyKnob:after{display:none}
+@media (orientation:portrait){
+  #touch{background-image:url("assets/ui-strip.png?v=71"),linear-gradient(180deg,#1b2a3d,#0d1622 34%,#070d16);
+    background-repeat:repeat-x,no-repeat;background-position:center 10px,0 0;background-size:110px 16px,100% 100%;
+    border-top:2px solid rgba(220,196,124,.75);image-rendering:pixelated}
+  #touch:before{display:none}
+}
+
+/* ===== v7.1 menu simple + key art Canva ===== */
+#menu{background-image:url("assets/menu-keyart.webp?v=71");background-size:cover;
+  background-position:center 14%;background-repeat:no-repeat;background-color:#07131c}
+.menuShade{background:linear-gradient(180deg,rgba(3,10,15,.06) 30%,rgba(3,10,15,.55) 68%,rgba(3,10,15,.9))}
+.menuCard{width:min(430px,100%);background:linear-gradient(180deg,rgba(10,16,24,.62),rgba(10,16,24,.86));
+  padding:14px 20px 10px}
+.menuCard h1{font-size:clamp(38px,9vw,58px)}
+.menuActions{flex-direction:column;align-items:center;gap:9px}
+.menuActions button{width:min(300px,86vw);min-height:50px;font-size:15px}
+.tagline{margin-bottom:12px}
+.saveInfo{margin-top:9px}
+.credit{font-size:9.5px;line-height:1.5;letter-spacing:.06em}
+@media (min-aspect-ratio:1/1){
+  #menu{background-image:url("assets/menu-keyart-land.webp?v=71");background-position:center 42%}
+  .menuShade{background:linear-gradient(90deg,rgba(3,10,15,.05) 34%,rgba(3,10,15,.72) 78%)}
+  .menuCard{width:min(430px,92vw)}
+}
+
+/* ===== v7.1 Kenney Fantasy UI Borders (CC0): border tombol/panel/dek ===== */
+.panelCard,.menuCard,.loadCard{border:14px solid transparent;
+  border-image:url("assets/ui-kenney-frame.png?v=71") 12 stretch}
+.primary,.ghost,.panelBtn,.panelBack,.loadEnter{border:9px solid transparent;
+  border-image:url("assets/ui-kenney-btn.png?v=71") 12 stretch;background-clip:padding-box}
+.miniBtn,.sysBtn{border:7px solid transparent;
+  border-image:url("assets/ui-kenney-btn.png?v=71") 12 stretch;background-clip:padding-box}
+.act{border:8px solid transparent;border-radius:0;
+  border-image:url("assets/ui-kenney-btn.png?v=71") 12 stretch;background-clip:padding-box}
+.act.big{background-image:url("assets/ui-darkages.png?v=71");background-repeat:no-repeat;
+  background-size:1200% 637.5%;background-position:47.73% 56.98%}
+.act.interact{background-image:url("assets/ui-darkages.png?v=71");background-repeat:no-repeat;
+  background-size:600% 755.56%;background-position:0% 55.37%}
+#prompt,#toast{border:8px solid transparent;border-radius:0;
+  border-image:url("assets/ui-kenney-btn.png?v=71") 12 stretch;background-clip:padding-box}
+@media (orientation:portrait){
+  #touch{background-image:url("assets/ui-kenney-divider.png?v=71"),linear-gradient(180deg,#1b2a3d,#0d1622 34%,#070d16);
+    background-repeat:repeat-x,no-repeat;background-position:center 6px,0 0;background-size:96px 18px,100% 100%}
+}
+#prompt,#toast{background-color:#15202f}
+.panelCard{padding-top:78px}
+@media (max-width:480px){.panelCard{padding-top:74px}}
+@media (orientation:landscape) and (max-height:520px){
+  #menu{padding:10px 14px}
+  .menuCard{max-height:97dvh;padding:8px 16px 6px}
+  .menuCard h1{font-size:34px;margin:2px 0}
+  .eyebrow{font-size:9px}
+  .tagline{font-size:13px;margin-bottom:8px}
+  .menuActions{gap:7px}
+  .menuActions button{min-height:40px;font-size:13.5px}
+  .saveInfo{margin-top:6px;font-size:12px}
+  .credit{display:none}
+}

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b1f1a">
-<meta name="description" content="GEBUKARA v7.0 — metroidvania tujuh dunia: tudung merah, rintangan sulit, mati kembali ke awal, penunjuk objektif, boss MARA.">
+<meta name="description" content="GEBUKARA v7.1 — metroidvania tujuh dunia: tudung merah, rintangan sulit, mati kembali ke awal, UI Dark Ages, boss MARA.">
 <title>GEBUKARA — Metroidvania Hutan Abyss</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=70">
+<link rel="stylesheet" href="styles.css?v=71">
 </head>
 <body>
 <main id="stage" aria-label="Game GEBUKARA">
@@ -35,19 +35,17 @@
   <section id="menu" aria-label="Menu utama">
     <div class="menuShade"></div>
     <div class="menuCard">
-      <p class="eyebrow">METROIDVANIA · TUJUH DUNIA · MATI = AWAL LAGI</p>
+      <p class="eyebrow" id="menuEyebrow">METROIDVANIA · TUJUH DUNIA</p>
       <h1>GEBUK<span>ARA</span></h1>
-      <p class="tagline">24 Jam Menuju Hidup — tujuh hari, tujuh Fragmen Hidup.<br>⚠️ Mati = kembali ke awal perjalanan. Taklukkan Ratu Lebah dan MARA, lalu pulang.</p>
+      <p class="tagline" id="menuTagline">24 Jam Menuju Hidup — tujuh hari, tujuh Fragmen Hidup.</p>
       <div class="menuActions">
         <button id="continueBtn" class="primary hidden" type="button">LANJUTKAN</button>
-        <button id="newBtn" class="primary" type="button">MULAI BARU</button>
-        <button id="howBtn" class="ghost" type="button">CARA MAIN</button>
-        <button id="skinBtn" class="ghost" type="button">SKIN</button>
+        <button id="newBtn" class="primary" type="button">START GAME</button>
         <button id="settingsBtn" class="ghost" type="button">PENGATURAN</button>
+        <button id="howBtn" class="ghost" type="button">CARA MAIN</button>
       </div>
       <p id="saveInfo" class="saveInfo"></p>
-      <p class="controls">HP: analog kiri · tombol kanan &nbsp;|&nbsp; Desktop: A/D gerak · Space lompat · J serang · Shift dash · tahan C fokus · E interaksi</p>
-      <p class="credit">Karya hangxn · Fantasy Knight: aamatniekss · Legacy Fantasy: Anokolisa · Vikings: Fernando Baroli &amp; Jose Maria Costa · UI: nvisibles · Ikon: Clockwork Raven Studios · Suara: Dillon Becker (CC BY 4.0)</p>
+      <p class="credit" id="menuCredit">hangxn · Key art menu dibuat dengan Canva · UI Dark Ages: Hypnobius · Border Kenney (CC0) · Mossy · Plant · Slimes · BlueWizard · Sample Idle/Walk</p>
     </div>
   </section>
 
@@ -72,6 +70,6 @@
     </div>
   </div>
 </main>
-<script src="game.js?v=70"></script>
+<script src="game.js?v=71"></script>
 </body>
 </html>

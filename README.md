@@ -1,8 +1,8 @@
-# 🔺 GEBUKARA v7.0 — 24 Jam Menuju Hidup
+# 🔺 GEBUKARA v7.1 — 24 Jam Menuju Hidup
 
-**▶️ Main sekarang (versi web): https://hangxn.github.io/gebukara-pixel-open-world/?v=70**
+**▶️ Main sekarang (versi web): https://hangxn.github.io/gebukara-pixel-open-world/?v=71**
 
-GEBUKARA turun ke hutan Abyss sebagai pengembara **bertudung merah**. Game **metroidvania side-scrolling** yang jalan langsung di browser HP & desktop, tanpa install. V6 menambah kampanye cerita **24 Jam Menuju Hidup** (7 Tugas Penebusan, pilihan moral, 3 ending, boss terakhir MARA). **V6.1** fokus perbaikan versi web: karakter lebih kecil, dunia & kamera menyesuaikan, UI tombol ringkas baru, teks tidak lagi bertumpuk, dan perburuan bug menyeluruh. **V6.3** tombol ← KEMBALI besar di semua panel (skin/pengaturan/jeda/peta/jurnal/toko/bantuan) + Escape/back HP, panel skin dengan pratinjau sprite karakter asli beranimasi, prompt & toast kecil tidak lagi menutupi karakter, label NPC/dunia memudar saat hero dekat, kamera dialog bergeser agar hero terlihat, tablet lore batu berlumut menyatu dunia. **V6.2** patch kamera desktop/landscape (tanah utama ~80% tinggi layar, langit lebih terlihat), hero menu lebih kecil tanpa label dunia yang tertutup, pil objektif wrap 2 baris terbaca penuh, loading tahan lambat (timeout per aset + tombol Masuk bila aset >8 detik), tanah/platform bersih tanpa tile kotak-kotak, dan joystick + tombol sentuh premium kaca gelap ring emas.
+GEBUKARA turun ke hutan Abyss sebagai pengembara **bertudung merah**. Game **metroidvania side-scrolling** yang jalan langsung di browser HP & desktop, tanpa install. V6 menambah kampanye cerita **24 Jam Menuju Hidup** (7 Tugas Penebusan, pilihan moral, 3 ending, boss terakhir MARA). **V7.1** semua aset diganti pack baru dari Farhan: hero Ara Bertanduk (Sample Idle/Walk, Raka tudung merah tetap skin), dunia Mossy Tileset, musuh Slimes + Plant Animations, NPC/boss BlueWizard — atlas `assets/hero.png` + `assets/creatures.png` + `assets/mossy.png` (zip mentah tidak masuk repo; kelima pack tidak menyertakan file lisensi/README, kredit nama pack dicantumkan). panel Cara Main/jurnal/pengaturan/skin/toko bisa di-scroll dengan jari di HP, dan mode portrait memakai dek kontrol terpisah + lompatan diturunkan jadi wajar (~2,1× tinggi badan, platform diaudit ulang): dunia diangkat ke jendela atas (tanah ~65% layar), joystick + tombol di panel bawah sendiri sehingga tidak lagi menimpa karakter/NPC; landscape kontrol kecil semi-transparan, dunia penuh tanpa bar hitam. **V6.1** fokus perbaikan versi web: karakter lebih kecil, dunia & kamera menyesuaikan, UI tombol ringkas baru, teks tidak lagi bertumpuk, dan perburuan bug menyeluruh. **V6.3** tombol ← KEMBALI besar di semua panel (skin/pengaturan/jeda/peta/jurnal/toko/bantuan) + Escape/back HP, panel skin dengan pratinjau sprite karakter asli beranimasi, prompt & toast kecil tidak lagi menutupi karakter, label NPC/dunia memudar saat hero dekat, kamera dialog bergeser agar hero terlihat, tablet lore batu berlumut menyatu dunia. **V6.2** patch kamera desktop/landscape (tanah utama ~80% tinggi layar, langit lebih terlihat), hero menu lebih kecil tanpa label dunia yang tertutup, pil objektif wrap 2 baris terbaca penuh, loading tahan lambat (timeout per aset + tombol Masuk bila aset >8 detik), tanah/platform bersih tanpa tile kotak-kotak, dan joystick + tombol sentuh premium kaca gelap ring emas.
 
 📦 Repo: https://github.com/hangxn/gebukara-pixel-open-world
 
@@ -19,7 +19,7 @@ GEBUKARA turun ke hutan Abyss sebagai pengembara **bertudung merah**. Game **met
 ## 🎮 Cara main
 
 - **HP:** analog kiri, tombol **LOMPAT / SERANG / DASH / FOKUS / AKSI** kanan. Multi-touch. Mode kidal tersedia di Pengaturan.
-- **Desktop:** A/D gerak · W/S arah ayunan · Space lompat · J serang · Shift dash · tahan C fokus · E interaksi · P jeda. Penunjuk ◆ tepi layar menunjukkan arah + jarak objektif (peta dihapus di v7).
+- **Desktop:** A/D gerak · W/S arah ayunan · Space lompat · J serang · Shift dash · tahan C fokus · E interaksi · P jeda. Objektif tertulis di pil atas layar (peta dan panah arah dihapus).
 - **Nail Art:** tahan SERANG sampai berkilau emas, lepas = gelombang tebasan damage 3×.
 - **Hantaman Jiwa:** analog bawah + tap FOKUS di udara = menghantam tanah AoE.
 - **Jiwa:** pukul monster untuk mengisi jiwa. Tap FOKUS menembak; tahan FOKUS menyembuhkan topeng.
@@ -86,3 +86,21 @@ Catatan tanda tangan: APK ditandatangani kunci debug dari CI (tidak ada keystore
 Build manual: tab **Actions** → workflow "Build GEBUKARA APK" → **Run workflow**. APK juga tersedia sebagai artifact run tersebut.
 
 Versi web/GitHub Pages hanya pratinjau sumber yang sama; fokus utama adalah APK. Proyek Android ada di `android/` (WebView native ringan, tanpa Capacitor/Node), workflow menyalin file game root ke assets APK saat build sehingga tidak ada duplikasi manual.
+
+## UI Dark Ages (v7.1)
+
+- Bar UI (HUD HP/Jiwa, bar boss, pil objektif, panel/dialog, tombol menu, dek kontrol) memakai **Dark Ages UI v1.0 oleh Hypnobius** (https://hypnobius.itch.io/), dari Farhan.
+- Lisensi pack: boleh dipakai proyek komersial/personal, boleh dimodifikasi, kredit dihargai; dilarang menjual ulang/mendistribusikan pack, memasukkannya ke pack unduhan lain, NFT/blockchain, atau dataset AI.
+- Yang masuk repo hanya atlas potongan terpakai `assets/ui-darkages.png` (384×204, ±12 KB) + `assets/ui-frame.png` + `assets/ui-strip.png`; zip/sheet mentah tidak didistribusikan.
+
+## Menu & key art (v7.1)
+
+- Menu utama simple: START GAME / LANJUTKAN, PENGATURAN, CARA MAIN. Skin ada di Pengaturan & Jeda.
+- Latar menu: **key art menu dibuat dengan Canva** (hutan lumut, hero tudung merah, penyihir biru, slime, tanaman monster, bulan), dikompres ke `assets/menu-keyart.webp` (900×1594, ±76 KB) + crop landscape `assets/menu-keyart-land.webp` (1280×720, ±33 KB).
+- Pengaturan grafik Rendah/Sedang/Tinggi (partikel, bayangan kabut/glow, resolusi render) dan bahasa Indonesia/English (menu/HUD/panel/dialog utama), tersimpan di localStorage.
+
+## Border UI Kenney (v7.1)
+
+- Tema border tombol, bar nyawa/Jiwa, panel/dialog/menu, dan dek kontrol memakai **Fantasy UI Borders oleh Kenney** (www.kenney.nl), lisensi **CC0** — kredit dicantumkan sukarela.
+- Frame putih pack di-tint emas dan digabung atlas `assets/ui-kenney.png` (192×148, <1 KB) + `ui-kenney-frame.png`, `ui-kenney-btn.png`, `ui-kenney-divider.png`; selaras dengan isian Dark Ages UI.
+- Bar nyawa merah berbingkai Kenney berubah halus + kilat saat kena; bar Jiwa biru; sekat per satuan nyawa.
