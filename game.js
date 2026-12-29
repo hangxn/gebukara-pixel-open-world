@@ -2927,13 +2927,13 @@ function simpleBar(x,y,w,h,frac,c0,c1){
   ctx.strokeStyle="rgba(255,255,255,.28)";ctx.lineWidth=1;
   pathRoundRect(x,y,w,h,h/2);ctx.stroke();
 }
-function drawHUD(){
+function drawHUD(dt=1/60){
   if(state==="menu")return;
   const portrait=viewW<viewH;
   if(hpShown===null)hpShown=player.hp;
   if(player.hp<hpShown-.01)hpFlashT=.35;
-  hpShown+=(player.hp-hpShown)*.16;if(Math.abs(player.hp-hpShown)<.02)hpShown=player.hp;
-  if(hpFlashT>0)hpFlashT-=.016;
+  hpShown+=(player.hp-hpShown)*(1-Math.exp(-dt*10));if(Math.abs(player.hp-hpShown)<.02)hpShown=player.hp;
+  if(hpFlashT>0)hpFlashT-=dt;
   /* v7.3 bar nyawa SIMPLE: ikon topeng kecil + bar tipis, tanpa bingkai ribet */
   const hx=14,hy=14,barW=portrait?132:152;
   ctx.fillStyle="rgba(4,14,18,.52)";pathRoundRect(hx-6,hy-6,barW+52,52,14);ctx.fill();
@@ -3023,13 +3023,13 @@ function drawMenuScene(){
     ellipse(hx+Math.cos(a)*r,hy-74+Math.sin(a*1.3)*48,2.4,2.4,"rgba(184,255,233,.75)");
   }
 }
-function render(){
+function render(dt=1/60){
   const st=document.getElementById("stage");st.classList.toggle("inMenu",state==="menu");
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.imageSmoothingEnabled=false;
   ctx.save();ctx.scale(scale,scale);
   if(state==="menu")drawMenuScene();
-  else{drawWorld();drawHUD();drawStoryDialog();}
+  else{drawWorld();drawHUD(dt);drawStoryDialog();}
   ctx.restore();
 }
 let acc=0,frameMsAvg=16,adaptT=0;
@@ -3049,7 +3049,7 @@ function frame(ts){
   if(slowmo>0){slowmo-=dt;dt*=.38;}
   if(state!=="panel"&&state!=="pause")update(dt);
   else{time+=dt*.25;if(areaTitleTimer>0){areaTitleTimer-=dt;if(areaTitleTimer<=0)$("areaTitle").classList.remove("show");}}
-  render();
+  render(dt);
 }
 save=loadSave()||defaultSave();applySettings();
 player.geo=save.geo||0;player.maxHp=maxHpCalc();player.hp=player.maxHp;
