@@ -617,8 +617,9 @@ function dropGeo(x,y,amount){
 }
 
 /* ---------------- Input ---------------- */
+function targetDPR(){return Math.min(gfx()==="low"?1:gfx()==="medium"?1.25:1.5,window.devicePixelRatio||1);}
 function resize(){
-  DPR=Math.min(gfx()==="low"?1:gfx()==="medium"?1.25:1.5,window.devicePixelRatio||1);
+  DPR=targetDPR();
   VW=canvas.clientWidth||window.innerWidth;VH=canvas.clientHeight||window.innerHeight;
   canvas.width=Math.round(VW*DPR);canvas.height=Math.round(VH*DPR);
   const aspect=VW/VH;
@@ -3041,6 +3042,9 @@ function frame(ts){
   if(rawMs>0&&rawMs<250){frameMsAvg=frameMsAvg*.95+rawMs*.05;adaptT+=dt;
     if(adaptT>2.5){adaptT=0;
       if(frameMsAvg>26&&DPR>1){DPR=Math.max(1,DPR-.25);canvas.width=Math.round(VW*DPR);canvas.height=Math.round(VH*DPR);}}}
+  const nextDPR=targetDPR();
+  if(nextDPR>DPR&&frameMsAvg<21){DPR=Math.min(nextDPR,DPR+.25);canvas.width=Math.round(VW*DPR);canvas.height=Math.round(VH*DPR);}
+  else if(nextDPR<DPR&&DPR>1){DPR=Math.max(nextDPR,1);canvas.width=Math.round(VW*DPR);canvas.height=Math.round(VH*DPR);}
   if(hitstop>0){hitstop-=dt;dt*=.12;}
   if(slowmo>0){slowmo-=dt;dt*=.38;}
   if(state!=="panel"&&state!=="pause")update(dt);
