@@ -100,6 +100,7 @@ function applySettings(){
   if(!["low","medium","high"].includes(settings.quality))settings.quality="high";
   if(!["id","en"].includes(settings.lang))settings.lang="id";
   try{applyLang();}catch(e){}
+  syncAudioVolume();
   try{if(typeof applyBtnLayout==="function")applyBtnLayout();}catch(e){}
   try{if(typeof resize==="function"&&typeof canvas!=="undefined")resize();}catch(e){}
 }
@@ -203,7 +204,7 @@ function loadAssets(){
     // timeout per aset: lewat 12 detik anggap gagal, pakai fallback;
     // bila gambar akhirnya tiba, onload tetap meng-upgrade tampilan.
     setTimeout(()=>settle(false),12000);
-    img.src=ASSET_FILES[name]+"?v=74";
+    img.src=ASSET_FILES[name]+"?v=75";
   });
 }
 /* Gambar frame knight: cx=center, feetY=kaki, s=skala, face=1 kanan. */
@@ -447,11 +448,13 @@ function fmtTime(s){s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,"
 let AC=null,master=null,musicTimer=0,noteIdx=0;
 function ensureAudio(){if(AC){if(AC.state==="suspended")AC.resume();return;}
   try{AC=new (window.AudioContext||window.webkitAudioContext)();
-    master=AC.createGain();master.gain.value=muted?0:.5;
+    master=AC.createGain();master.gain.value=muted?0:.5*audioVolume();
     const comp=AC.createDynamicsCompressor(); // anti pecah saat SFX bertumpuk
     comp.threshold.value=-18;comp.knee.value=24;comp.ratio.value=8;
     comp.attack.value=.003;comp.release.value=.18;
     master.connect(comp);comp.connect(AC.destination);}catch(e){}}
+function audioVolume(){return clamp(Number(settings.musicVol??.7),0,1);}
+function syncAudioVolume(){if(master)master.gain.value=muted?0:.5*audioVolume();}
 function tone(f,d=.15,type="sine",v=.16,slide=0,delay=0){if(!AC||muted)return;const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();
   o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);
   g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(master);o.start(t);o.stop(t+d+.02);}
@@ -643,6 +646,12 @@ window.addEventListener("keyup",e=>{keys[e.code]=false;
   if(["Space","KeyK"].includes(e.code))input.jump=false;
   if(["KeyC","KeyI"].includes(e.code)){input.focus=false;input.focusReleased=true;}
 });
+window.addEventListener("blur",()=>{
+  for(const code of Object.keys(keys))keys[code]=false;
+  joyVec.active=false;joyVec.x=joyVec.y=0;joyKnob.style.transform="translate(-50%,-50%)";
+  for(const key of Object.keys(btnState))btnState[key]=false;
+  input.jump=input.attackHeld=input.focus=false;
+});
 function bindButton(id,prop,pressedProp){
   const el=$(id);
   const down=e=>{e.preventDefault();ensureAudio();el.classList.add("pressed");btnState[prop]=true;
@@ -726,7 +735,7 @@ function refreshMenu(){
   $("continueBtn").textContent=s?`${T("continue")} · ${taskBab(s.story?Math.min(7,(s.story.frags||[]).length):0).split("·")[0].trim()}`:T("continue");
   $("muteBtn").textContent=muted?"✕":"♪";
 }
-function toggleMute(){muted=!muted;localStorage.setItem(MUTE_KEY,muted?"1":"0");if(master)master.gain.value=muted?0:.5;refreshMenu();toast(muted?(settings.lang==="en"?"Sound off":"Suara mati"):(settings.lang==="en"?"Sound on":"Suara hidup"),1200);}
+function toggleMute(){muted=!muted;localStorage.setItem(MUTE_KEY,muted?"1":"0");syncAudioVolume();refreshMenu();toast(muted?(settings.lang==="en"?"Sound off":"Suara mati"):(settings.lang==="en"?"Sound on":"Suara hidup"),1200);}
 $("muteBtn").onclick=()=>{ensureAudio();toggleMute();};
 $("pauseBtn").onclick=()=>{ensureAudio();if(state==="play")openPause();else if(state==="panel"||state==="pause")closePanel();};
 $("howBtn").onclick=()=>{ensureAudio();openPanel(T("howKick"),T("howSub"),
@@ -3050,7 +3059,7 @@ window.GEBUKARA={
   killPlayer:()=>{player.hp=1;player.invuln=0;hurtPlayer(1,player.x-10);},
   damageBoss:(n=999)=>{if(bossRef)damageEnemy(bossRef,n);},
   interact:()=>{const i=nearestInteract();if(i)i.fn();return !!i;},
-  area:()=>AREAS[areaAt(player.x)].name,version:"7.4.0",
+  area:()=>AREAS[areaAt(player.x)].name,version:"7.5.0",
   settings:()=>settings,setSettings:v=>{settings={...settings,...v};saveSettings();player.maxHp=maxHpCalc();player.hp=Math.min(player.hp,player.maxHp);},
   rush:()=>rush,startRush:startBossRush,objective:objectiveText,
   story:()=>JSON.parse(JSON.stringify(story())),fragCount:()=>fragCount(),task:()=>currentTask(),
@@ -3724,7 +3733,7 @@ function die(){
     document.querySelectorAll("#panelActions .panelBtn").forEach(b=>b.addEventListener("click",restore));
   },1500);
 }
-window.GEBUKARA.version="7.4.0";
+window.GEBUKARA.version="7.5.0";
 window.GEBUKARA.hazards=()=>({crumbles:CRUMBLES.length,turrets:TURRETS.length,rockDrops:ROCK_DROPS.length});
 
 /* Summer game-feel: audio ducking sesaat saat pukulan berat */

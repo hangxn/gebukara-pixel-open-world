@@ -376,3 +376,21 @@ body.layout-edit #prompt{display:none!important}
 }
 #layoutBar{border:1px solid rgba(232,200,119,.5);border-radius:16px;background:rgba(8,20,28,.94)}
 #layoutBar button{border-radius:999px}
+
+/* v7.5 visual polish: clearer depth and responsive feedback without extra assets */
+#menu:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.26;
+  background:radial-gradient(circle at 18% 22%,rgba(184,255,233,.18) 0 1px,transparent 2px),
+    radial-gradient(circle at 72% 18%,rgba(255,226,160,.22) 0 1px,transparent 2px),
+    radial-gradient(circle at 42% 64%,rgba(184,255,233,.15) 0 1px,transparent 2px);
+  background-size:137px 149px,181px 173px,113px 127px;animation:abyssMotes 18s linear infinite}
+.menuCard{isolation:isolate;overflow:hidden}
+.menuCard:before{content:"";position:absolute;inset:-40%;z-index:-1;pointer-events:none;
+  background:conic-gradient(from 120deg,transparent 0 28%,rgba(127,216,199,.08) 38%,transparent 48% 70%,rgba(232,200,119,.08) 80%,transparent 90%);
+  animation:menuGleam 12s linear infinite}
+.primary:hover,.ghost:hover,.panelBtn:hover,.panelBack:hover,.miniBtn:hover,.sysBtn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.primary:active,.ghost:active,.panelBtn:active,.panelBack:active,.miniBtn:active,.sysBtn:active{transform:translateY(1px) scale(.97)}
+.act:not(.locked):hover{filter:brightness(1.16);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 18px rgba(232,200,119,.18)}
+#loadFill{box-shadow:0 0 14px rgba(127,216,199,.55)}
+@keyframes abyssMotes{from{background-position:0 0,0 0,0 0}to{background-position:137px 149px,-181px 173px,113px -127px}}
+@keyframes menuGleam{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#menu:after,.menuCard:before{animation:none}.primary:hover,.ghost:hover,.panelBtn:hover,.panelBack:hover,.miniBtn:hover,.sysBtn:hover{transform:none}}
