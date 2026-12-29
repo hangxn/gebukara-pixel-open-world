@@ -442,7 +442,8 @@ const PROMPT_EN={"Duduk di bangku":"Sit at the bench","Bicara":"Talk","Baca tabl
 function promptLabel(l){if(settings.lang!=="en")return l;
   for(const k in PROMPT_EN)if(l.startsWith(k))return PROMPT_EN[k]+l.slice(k.length);
   return l;}
-function fmtTime(s){s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function fmtTime(s){s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,sec=s%60;
+  return h>0?(h+":"+String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0")):(String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0"));}
 
 /* ---------------- Audio ---------------- */
 let AC=null,master=null,musicTimer=0,noteIdx=0;
