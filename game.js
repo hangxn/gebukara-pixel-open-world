@@ -448,13 +448,19 @@ function fmtTime(s){s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,"
 let AC=null,master=null,musicTimer=0,noteIdx=0;
 function ensureAudio(){if(AC){if(AC.state==="suspended")AC.resume();return;}
   try{AC=new (window.AudioContext||window.webkitAudioContext)();
-    master=AC.createGain();master.gain.value=muted?0:.5*audioVolume();
+    master=AC.createGain();master.gain.value=masterAudioLevel();
     const comp=AC.createDynamicsCompressor(); // anti pecah saat SFX bertumpuk
     comp.threshold.value=-18;comp.knee.value=24;comp.ratio.value=8;
     comp.attack.value=.003;comp.release.value=.18;
     master.connect(comp);comp.connect(AC.destination);}catch(e){}}
 function audioVolume(){return clamp(Number(settings.musicVol??.7),0,1);}
-function syncAudioVolume(){if(master)master.gain.value=muted?0:.5*audioVolume();}
+function masterAudioLevel(){return muted?0:.5*audioVolume();}
+function syncAudioVolume(){
+  if(!master)return;
+  const t=AC.currentTime;
+  master.gain.cancelScheduledValues(t);
+  master.gain.setValueAtTime(masterAudioLevel(),t);
+}
 function tone(f,d=.15,type="sine",v=.16,slide=0,delay=0){if(!AC||muted)return;const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();
   o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);
   g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(master);o.start(t);o.stop(t+d+.02);}
@@ -3749,7 +3755,7 @@ window.GEBUKARA.hazards=()=>({crumbles:CRUMBLES.length,turrets:TURRETS.length,ro
 /* Summer game-feel: audio ducking sesaat saat pukulan berat */
 function duckAudio(amount=.4){
   if(!AC||!master||muted)return;
-  const t=AC.currentTime,base=.5;
+  const t=AC.currentTime,base=masterAudioLevel();
   try{master.gain.cancelScheduledValues(t);
     master.gain.setValueAtTime(base*(1-amount),t);
     master.gain.linearRampToValueAtTime(base,t+.28);}catch(e){}
