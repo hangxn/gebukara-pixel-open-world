@@ -693,10 +693,16 @@ function joyMove(e){
   joyVec.x=Math.abs(dx)<.2?0:dx;joyVec.y=Math.abs(dy)<.2?0:dy; // dead zone 0.2
   joyKnob.style.transform=`translate(calc(-50% + ${dx*36}px), calc(-50% + ${dy*36}px))`;
 }
-joy.addEventListener("pointerdown",e=>{e.preventDefault();ensureAudio();joyVec.active=true;joyVec.id=e.pointerId;joy.setPointerCapture(e.pointerId);joyMove(e);});
+joy.addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  if(joyVec.active)return;
+  ensureAudio();joy.setPointerCapture(e.pointerId);
+  joyVec.active=true;joyVec.id=e.pointerId;joyMove(e);
+});
 joy.addEventListener("pointermove",e=>{if(joyVec.active&&e.pointerId===joyVec.id)joyMove(e);});
 const joyEnd=e=>{if(e.pointerId!==joyVec.id)return;joyVec.active=false;joyVec.x=joyVec.y=0;joyKnob.style.transform="translate(-50%,-50%)";};
 joy.addEventListener("pointerup",joyEnd);joy.addEventListener("pointercancel",joyEnd);
+joy.addEventListener("lostpointercapture",joyEnd);
 document.addEventListener("touchmove",e=>{
   if(e.target&&e.target.closest&&e.target.closest("#panel,#menu"))return; // panel wajib bisa scroll jari
   e.preventDefault();
