@@ -654,6 +654,10 @@ window.addEventListener("blur",()=>{
   input.jumpPressed=input.attackPressed=input.dashPressed=input.focusPressed=input.interactPressed=false;
   input.attackReleased=input.focusReleased=false;
 });
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden)return;
+  if(state==="play")openPause();
+});
 function bindButton(id,prop,pressedProp){
   const el=$(id);
   const down=e=>{e.preventDefault();ensureAudio();el.classList.add("pressed");btnState[prop]=true;
