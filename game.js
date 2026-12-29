@@ -651,6 +651,8 @@ window.addEventListener("blur",()=>{
   joyVec.active=false;joyVec.x=joyVec.y=0;joyKnob.style.transform="translate(-50%,-50%)";
   for(const key of Object.keys(btnState))btnState[key]=false;
   input.jump=input.attackHeld=input.focus=false;
+  input.jumpPressed=input.attackPressed=input.dashPressed=input.focusPressed=input.interactPressed=false;
+  input.attackReleased=input.focusReleased=false;
 });
 function bindButton(id,prop,pressedProp){
   const el=$(id);
