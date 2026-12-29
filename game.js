@@ -2914,10 +2914,23 @@ function drawHoodIcon(x,y,filled){
 function truncText(txt,maxW){if(ctx.measureText(txt).width<=maxW)return txt;while(txt.length>4&&ctx.measureText(txt+"…").width>maxW)txt=txt.slice(0,-1);return txt+"…";}
 function wrapLines(txt,maxW){
   const words=txt.split(" "),lines=[];let cur="";
+  const pushHardBreak=(w)=>{
+    // break an over-long single word so narrow HUD pills never overflow
+    let chunk="";
+    for(const ch of w){
+      const test=chunk+ch;
+      if(chunk&&ctx.measureText(test).width>maxW){lines.push(chunk);chunk=ch;}
+      else chunk=test;
+    }
+    return chunk;
+  };
   for(const w of words){
     const test=cur?cur+" "+w:w;
     if(ctx.measureText(test).width<=maxW||!cur)cur=test;
-    else{lines.push(cur);cur=w;}
+    else{
+      lines.push(cur);cur="";
+      if(ctx.measureText(w).width>maxW)cur=pushHardBreak(w);
+    }
   }
   if(cur)lines.push(cur);
   return lines;
