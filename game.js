@@ -687,8 +687,10 @@ bindButton("dashBtn","dash","dashPressed");
 bindButton("focusBtn","focus",null);
 $("interactBtn").addEventListener("pointerdown",e=>{e.preventDefault();ensureAudio();input.interactPressed=true;});
 const joy=$("joy"),joyKnob=$("joyKnob");
+let joySizeDirty=true;
 function joyMove(e){
-  const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  if(joySizeDirty){joy._rect=joy.getBoundingClientRect();joySizeDirty=false;}
+  const r=joy._rect,cx=r.left+r.width/2,cy=r.top+r.height/2;
   let dx=(e.clientX-cx)/(r.width/2),dy=(e.clientY-cy)/(r.height/2);
   const len=Math.hypot(dx,dy);if(len>1){dx/=len;dy/=len;}
   joyVec.x=Math.abs(dx)<.2?0:dx;joyVec.y=Math.abs(dy)<.2?0:dy; // dead zone 0.2
@@ -698,8 +700,11 @@ joy.addEventListener("pointerdown",e=>{
   e.preventDefault();
   if(joyVec.active)return;
   ensureAudio();joy.setPointerCapture(e.pointerId);
+  joy._rect=joy.getBoundingClientRect();joySizeDirty=false;
   joyVec.active=true;joyVec.id=e.pointerId;joyMove(e);
 });
+window.addEventListener("resize",()=>{joySizeDirty=true;});
+if(window.visualViewport)window.visualViewport.addEventListener("resize",()=>{joySizeDirty=true;});
 joy.addEventListener("pointermove",e=>{if(joyVec.active&&e.pointerId===joyVec.id)joyMove(e);});
 const joyEnd=e=>{if(e.pointerId!==joyVec.id)return;joyVec.active=false;joyVec.x=joyVec.y=0;joyKnob.style.transform="translate(-50%,-50%)";};
 joy.addEventListener("pointerup",joyEnd);joy.addEventListener("pointercancel",joyEnd);
