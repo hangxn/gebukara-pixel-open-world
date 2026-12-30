@@ -99,6 +99,7 @@ function applySettings(){
   document.body.classList.toggle("lefty",!!settings.lefty);
   if(!["low","medium","high"].includes(settings.quality))settings.quality="high";
   if(!["id","en"].includes(settings.lang))settings.lang="id";
+  const vol=Number(settings.musicVol);settings.musicVol=Number.isFinite(vol)?clamp(vol,0,1):.7;
   try{applyLang();}catch(e){}
   syncAudioVolume();
   try{if(typeof applyBtnLayout==="function")applyBtnLayout();}catch(e){}
