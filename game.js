@@ -1723,12 +1723,16 @@ function updateProjectiles(dt){
   for(const s of enemyShots){
     if(s.grav)s.vy+=s.grav*dt;
     s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;
+    if(s.life<=0)continue;
+    for(const sol of allSolids()){
+      if(s.x>sol.x&&s.x<sol.x+sol.w&&s.y>sol.y&&s.y<sol.y+sol.h){s.life=0;break;}
+    }
+    if(s.life<=0)continue;
     if(s.fx&&Math.random()<.7)particles.push({x:s.x,y:s.y,vx:rand(-25,25),vy:rand(-25,25),life:.3,maxLife:.3,
       color:SHOT_FX[s.fx]||"#d8ffb0",size:rand(2,4.5),grav:0});
     if(Math.hypot(s.x-(player.x+12),s.y-(player.y+22))<s.r+22&&player.dashTime<=0){
       if(hurtPlayer(s.dmg,s.x))s.life=0;
     }
-    for(const sol of allSolids())if(s.x>sol.x&&s.x<sol.x+sol.w&&s.y>sol.y&&s.y<sol.y+sol.h)s.life=0;
   }
   enemyShots=enemyShots.filter(s=>s.life>0);
   for(const g of geoDrops){
