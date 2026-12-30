@@ -372,6 +372,8 @@ function migrateSave(raw){
   s.abilities={dash:false,double:false,climb:false,...(raw&&raw.abilities||{})};
   for(const k of["charmsOwned","charmsEquipped","visited","pickups","rocks","spora","sporaRewards","achievements","skinsUnlocked","visitedBenches"])
     if(!Array.isArray(s[k]))s[k]=defaultSave()[k];
+  s.charmsOwned=[...new Set(s.charmsOwned.filter(id=>Object.prototype.hasOwnProperty.call(CHARMS,id)))];
+  s.charmsEquipped=[...new Set(s.charmsEquipped.filter(id=>CHARMS[id]&&s.charmsOwned.includes(id)))];
   if(!s.skinsUnlocked.includes("red"))s.skinsUnlocked.push("red");
   if(!s.skinsUnlocked.includes("ara"))s.skinsUnlocked.push("ara");
   if(!SKINS[s.skin])s.skin="ara";
