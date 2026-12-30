@@ -2954,8 +2954,7 @@ function drawHoodIcon(x,y,filled){
 function truncText(txt,maxW){if(ctx.measureText(txt).width<=maxW)return txt;while(txt.length>4&&ctx.measureText(txt+"…").width>maxW)txt=txt.slice(0,-1);return txt+"…";}
 function wrapLines(txt,maxW){
   const words=txt.split(" "),lines=[];let cur="";
-  const pushHardBreak=(w)=>{
-    // break an over-long single word so narrow HUD pills never overflow
+  const hardBreak=(w)=>{
     let chunk="";
     for(const ch of w){
       const test=chunk+ch;
@@ -2965,12 +2964,14 @@ function wrapLines(txt,maxW){
     return chunk;
   };
   for(const w of words){
+    if(ctx.measureText(w).width>maxW){
+      if(cur){lines.push(cur);cur="";}
+      cur=hardBreak(w);
+      continue;
+    }
     const test=cur?cur+" "+w:w;
     if(ctx.measureText(test).width<=maxW||!cur)cur=test;
-    else{
-      lines.push(cur);cur="";
-      if(ctx.measureText(w).width>maxW)cur=pushHardBreak(w);
-    }
+    else{lines.push(cur);cur=w;}
   }
   if(cur)lines.push(cur);
   return lines;
