@@ -653,7 +653,11 @@ window.addEventListener("keydown",e=>{
   if(focusKeys.includes(e.code)&&!input.focus){input.focus=true;input.focusPressed=true;}
   if(e.code==="KeyE")input.interactPressed=true;
   if(e.code==="KeyN")toggleMute();
-  if(e.code==="KeyP"||e.code==="Escape"){if(state==="play")openPause();else if(state==="panel"||state==="pause")closePanel();}
+  if(e.code==="KeyP"||e.code==="Escape"){
+    if(layoutEditing)closeLayoutEditor();
+    else if(state==="play")openPause();
+    else if(state==="panel"||state==="pause")closePanel();
+  }
 });
 window.addEventListener("keyup",e=>{keys[e.code]=false;
   if(attackKeys.includes(e.code)&&!keyHeld(attackKeys)&&!btnState.attack){input.attackHeld=false;input.attackReleased=true;}
