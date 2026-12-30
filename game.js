@@ -637,22 +637,24 @@ window.addEventListener("resize",resize);
 if(window.visualViewport)window.visualViewport.addEventListener("resize",resize);
 window.addEventListener("orientationchange",()=>setTimeout(resize,60));resize();
 const keyMap={ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right",ArrowUp:"up",KeyW:"up",ArrowDown:"down",KeyS:"down"};
+const keyHeld=codes=>codes.some(code=>keys[code]);
+const attackKeys=["KeyJ","KeyZ","KeyX"],focusKeys=["KeyC","KeyI"],jumpKeys=["Space","KeyK"];
 window.addEventListener("keydown",e=>{
   ensureAudio();
   if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();
   if(e.repeat)return;keys[e.code]=true;
-  if(["Space","KeyK"].includes(e.code)){input.jumpPressed=true;input.jump=true;}
-  if(["KeyJ","KeyZ","KeyX"].includes(e.code)){input.attackPressed=true;input.attackHeld=true;}
+  if(jumpKeys.includes(e.code)&&!input.jump){input.jumpPressed=true;input.jump=true;}
+  if(attackKeys.includes(e.code)&&!input.attackHeld){input.attackPressed=true;input.attackHeld=true;}
   if(["ShiftLeft","ShiftRight","KeyL"].includes(e.code))input.dashPressed=true;
-  if(["KeyC","KeyI"].includes(e.code)){input.focus=true;input.focusPressed=true;}
+  if(focusKeys.includes(e.code)&&!input.focus){input.focus=true;input.focusPressed=true;}
   if(e.code==="KeyE")input.interactPressed=true;
   if(e.code==="KeyN")toggleMute();
   if(e.code==="KeyP"||e.code==="Escape"){if(state==="play")openPause();else if(state==="panel"||state==="pause")closePanel();}
 });
 window.addEventListener("keyup",e=>{keys[e.code]=false;
-  if(["KeyJ","KeyZ","KeyX"].includes(e.code)){input.attackHeld=false;input.attackReleased=true;}
-  if(["Space","KeyK"].includes(e.code))input.jump=false;
-  if(["KeyC","KeyI"].includes(e.code)){input.focus=false;input.focusReleased=true;}
+  if(attackKeys.includes(e.code)&&!keyHeld(attackKeys)&&!btnState.attack){input.attackHeld=false;input.attackReleased=true;}
+  if(jumpKeys.includes(e.code)&&!keyHeld(jumpKeys)&&!btnState.jump)input.jump=false;
+  if(focusKeys.includes(e.code)&&!keyHeld(focusKeys)&&!btnState.focus){input.focus=false;input.focusReleased=true;}
 });
 window.addEventListener("blur",()=>{
   for(const code of Object.keys(keys))keys[code]=false;
@@ -669,14 +671,15 @@ document.addEventListener("visibilitychange",()=>{
 function bindButton(id,prop,pressedProp){
   const el=$(id);
   const down=e=>{e.preventDefault();ensureAudio();el.classList.add("pressed");btnState[prop]=true;
+    if((prop==="attack"&&input.attackHeld)||(prop==="jump"&&input.jump)||(prop==="focus"&&input.focus))return;
     if(pressedProp)input[pressedProp]=true;
     if(prop==="attack")input.attackHeld=true;
     if(prop==="jump")input.jump=true;
     if(prop==="focus"){input.focus=true;input.focusPressed=true;}};
   const up=e=>{e.preventDefault();el.classList.remove("pressed");btnState[prop]=false;
-    if(prop==="attack"){input.attackHeld=false;input.attackReleased=true;}
-    if(prop==="jump")input.jump=false;
-    if(prop==="focus"){input.focus=false;input.focusReleased=true;}};
+    if(prop==="attack"&&!keyHeld(attackKeys)){input.attackHeld=false;input.attackReleased=true;}
+    if(prop==="jump"&&!keyHeld(jumpKeys))input.jump=false;
+    if(prop==="focus"&&!keyHeld(focusKeys)){input.focus=false;input.focusReleased=true;}};
   el.addEventListener("pointerdown",down);el.addEventListener("pointerup",up);
   el.addEventListener("pointercancel",up);el.addEventListener("pointerleave",up);
   el.addEventListener("contextmenu",e=>e.preventDefault());
