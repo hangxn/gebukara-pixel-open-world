@@ -859,6 +859,7 @@ for(const[key,id]of Object.entries(LAYOUT_CONTROLS)){
   el.addEventListener("pointerdown",e=>{
     if(!layoutEditing)return;
     e.preventDefault();e.stopPropagation();
+    if(layoutDrag)return;
     layoutDrag={key,id,pointerId:e.pointerId};
     try{el.setPointerCapture(e.pointerId);}catch(err){}
     moveLayoutControl(e);
@@ -868,12 +869,15 @@ for(const[key,id]of Object.entries(LAYOUT_CONTROLS)){
     e.preventDefault();e.stopPropagation();moveLayoutControl(e);
   },true);
   const end=e=>{
-    if(!layoutEditing||!layoutDrag||layoutDrag.id!==id)return;
-    e.preventDefault();e.stopPropagation();layoutDrag=null;
+    if(!layoutEditing)return;
+    e.preventDefault();e.stopPropagation();
+    if(!layoutDrag||layoutDrag.id!==id||e.pointerId!==layoutDrag.pointerId)return;
+    layoutDrag=null;
     localStorage.setItem(SET_KEY,JSON.stringify(settings));
   };
   el.addEventListener("pointerup",end,true);
   el.addEventListener("pointercancel",end,true);
+  el.addEventListener("lostpointercapture",end,true);
 }
 function moveLayoutControl(e){
   if(!layoutDrag)return;
