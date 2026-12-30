@@ -347,7 +347,7 @@ const honeyPickups=[{id:"h1",x:10470,y:692},{id:"h2",x:11220,y:402},{id:"h3",x:1
 let secretWall = {x:7560,y:692,w:44,h:68,hp:3,broken:false};
 let queenGateL={x:11590,y:620,w:32,h:180,open:true};
 let queenGateR={x:12460,y:620,w:32,h:180,open:true};
-let rush={active:false,idx:0,timer:0};
+let rush={active:false,idx:0,timer:0,nextBossAt:null};
 let lever = {x:5140,y:690,on:false};
 let cityGate = {x:5270,y:640,w:34,h:180,open:false};
 let bossGate = {x:8240,y:610,w:36,h:180,open:true};
@@ -802,7 +802,7 @@ function benchPos(id){return benches.find(b=>b.id===id)||benches[0];}
 function startGame(fresh){
   if(fresh||!loadSave()){save=defaultSave();localStorage.setItem(SAVE_KEY,JSON.stringify(save));}
   else save=loadSave();
-  runTime=save.playTime||0;rush={active:false,idx:0,timer:0};
+  runTime=save.playTime||0;rush={active:false,idx:0,timer:0,nextBossAt:null};
   player.maxHp=maxHpCalc();player.hp=player.maxHp;player.soul=0;player.geo=save.geo||0;
   player.comboHits=0;player.comboTimer=0;player.chargeT=0;player.charging=false;player.dive=false;player.onLadder=false;
   player.dead=false;player.vx=player.vy=0;player.invuln=0;
@@ -959,7 +959,7 @@ function openSkin(returnState="play"){
 function startBossRush(){
   const unlocked=save.miniboss;
   if(!unlocked){toast("Pantheon terkunci. Kalahkan Penjaga Gerbang Kota dulu.");return;}
-  rush={active:true,idx:0,timer:0};dlg=null;document.body.classList.remove("dialog-on");
+  rush={active:true,idx:0,timer:0,nextBossAt:null};dlg=null;document.body.classList.remove("dialog-on");
   $("menu").classList.add("hidden");$("panel").classList.add("hidden");
   player.x=8450;player.y=790-player.h;player.vx=player.vy=0;player.hp=player.maxHp;
   enemies=enemies.filter(e=>!["miniboss","queen","boss"].includes(e.kind));
@@ -1250,7 +1250,7 @@ function killEnemy(e){
     }else{
       player.hp=Math.min(player.maxHp,player.hp+Math.ceil(player.maxHp/2));
       toast(`<b>Penjaga ${rush.idx} tumbang!</b> Topeng pulih sebagian. Berikutnya…`,3000);
-      setTimeout(()=>{if(rush.active&&state==="play")spawnRushBoss();},1400);
+      rush.nextBossAt=rush.timer+1.4;
     }
     return;
   }
@@ -1803,7 +1803,15 @@ function update(dt){
   if(state==="play"&&dlg){const _b=Math.floor(dlg.chars/3);dlg.chars+=dt*46;if(Math.floor(dlg.chars/3)!==_b&&dlg.chars<dlg.lines[dlg.i].text.length&&SFX.dialogBlip)SFX.dialogBlip();updateCamera(dt);return;}
   if(state==="play"){
     storyTick(dt);
-    runTime+=dt;if(rush.active)rush.timer+=dt;readInput();updatePlayer(dt);
+    runTime+=dt;
+    if(rush.active){
+      rush.timer+=dt;
+      if(rush.nextBossAt!==null&&rush.timer>=rush.nextBossAt){
+        rush.nextBossAt=null;
+        spawnRushBoss();
+      }
+    }
+    readInput();updatePlayer(dt);
     updateHazards(dt);
     enemies.forEach(e=>updateEnemy(e,dt));
     enemies=enemies.filter(e=>!e.dead||e===bossRef);
