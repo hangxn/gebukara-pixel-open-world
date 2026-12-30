@@ -640,6 +640,7 @@ window.addEventListener("orientationchange",()=>setTimeout(resize,60));resize();
 const keyMap={ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right",ArrowUp:"up",KeyW:"up",ArrowDown:"down",KeyS:"down"};
 const keyHeld=codes=>codes.some(code=>keys[code]);
 const attackKeys=["KeyJ","KeyZ","KeyX"],focusKeys=["KeyC","KeyI"],jumpKeys=["Space","KeyK"];
+const buttonPointers=new Map();
 window.addEventListener("keydown",e=>{
   ensureAudio();
   if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();
@@ -661,6 +662,8 @@ window.addEventListener("blur",()=>{
   for(const code of Object.keys(keys))keys[code]=false;
   joyVec.active=false;joyVec.x=joyVec.y=0;joyKnob.style.transform="translate(-50%,-50%)";
   for(const key of Object.keys(btnState))btnState[key]=false;
+  for(const el of buttonPointers.keys())el.classList.remove("pressed");
+  buttonPointers.clear();
   input.jump=input.attackHeld=input.focus=false;
   input.jumpPressed=input.attackPressed=input.dashPressed=input.focusPressed=input.interactPressed=false;
   input.attackReleased=input.focusReleased=false;
@@ -671,18 +674,25 @@ document.addEventListener("visibilitychange",()=>{
 });
 function bindButton(id,prop,pressedProp){
   const el=$(id);
-  const down=e=>{e.preventDefault();ensureAudio();el.classList.add("pressed");btnState[prop]=true;
+  const down=e=>{e.preventDefault();
+    if(buttonPointers.has(el))return;
+    buttonPointers.set(el,e.pointerId);
+    ensureAudio();el.classList.add("pressed");btnState[prop]=true;
     if((prop==="attack"&&input.attackHeld)||(prop==="jump"&&input.jump)||(prop==="focus"&&input.focus))return;
     if(pressedProp)input[pressedProp]=true;
     if(prop==="attack")input.attackHeld=true;
     if(prop==="jump")input.jump=true;
     if(prop==="focus"){input.focus=true;input.focusPressed=true;}};
-  const up=e=>{e.preventDefault();el.classList.remove("pressed");btnState[prop]=false;
+  const up=e=>{
+    if(buttonPointers.get(el)!==e.pointerId)return;
+    buttonPointers.delete(el);
+    e.preventDefault();el.classList.remove("pressed");btnState[prop]=false;
     if(prop==="attack"&&!keyHeld(attackKeys)){input.attackHeld=false;input.attackReleased=true;}
     if(prop==="jump"&&!keyHeld(jumpKeys))input.jump=false;
     if(prop==="focus"&&!keyHeld(focusKeys)){input.focus=false;input.focusReleased=true;}};
   el.addEventListener("pointerdown",down);el.addEventListener("pointerup",up);
   el.addEventListener("pointercancel",up);el.addEventListener("pointerleave",up);
+  el.addEventListener("lostpointercapture",up);
   el.addEventListener("contextmenu",e=>e.preventDefault());
 }
 bindButton("jumpBtn","jump","jumpPressed");
