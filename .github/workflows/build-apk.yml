@@ -1,4 +1,4 @@
-name: Build GEBUKARA APK
+name: Build Pixel MYTHOS APK
 
 on:
   push:
@@ -28,29 +28,28 @@ jobs:
 
       - name: Salin game web ke assets APK (sumber tunggal, tanpa duplikasi manual)
         run: |
-          mkdir -p android/app/src/main/assets/www/assets
+          mkdir -p android/app/src/main/assets/www
           cp index.html styles.css game.js favicon.svg android/app/src/main/assets/www/
-          cp -r assets/. android/app/src/main/assets/www/assets/
           ls -R android/app/src/main/assets/www
 
       - name: Build APK release (tanda tangan debug, bisa langsung diinstal)
         working-directory: android
         run: gradle assembleRelease --no-daemon
 
-      - name: Siapkan GEBUKARA.apk
-        run: cp android/app/build/outputs/apk/release/app-release.apk GEBUKARA.apk
+      - name: Siapkan Pixel-MYTHOS.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk Pixel-MYTHOS.apk
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GEBUKARA-APK
-          path: GEBUKARA.apk
+          name: Pixel-MYTHOS-APK
+          path: Pixel-MYTHOS.apk
 
-      - name: Publikasikan ke GitHub Release v6.0
+      - name: Publikasikan ke GitHub Release v1.0-mythos
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release view v6.0 >/dev/null 2>&1 || \
-            gh release create v6.0 --title "GEBUKARA v6.0 — 24 Jam Menuju Hidup (APK)" \
-              --notes "Unduh GEBUKARA.apk lalu instal di HP Android. Izinkan instal dari sumber tidak dikenal bila diminta. Game 100% offline, save tersimpan di HP."
-          gh release upload v6.0 GEBUKARA.apk --clobber
+          gh release view v1.0-mythos >/dev/null 2>&1 || \
+            gh release create v1.0-mythos --title "Pixel MYTHOS v1.0 (APK)" \
+              --notes "Unduh Pixel-MYTHOS.apk lalu instal di HP Android. Izinkan instal dari sumber tidak dikenal bila diminta. Game 100% offline, save tersimpan di HP."
+          gh release upload v1.0-mythos Pixel-MYTHOS.apk --clobber
