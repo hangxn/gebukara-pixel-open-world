@@ -1,77 +1,120 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0b1f1a">
-<meta name="description" content="GEBUKARA v7.4 — metroidvania tujuh dunia: tudung merah, rintangan sulit, mati kembali ke awal, UI simple, boss MARA.">
-<title>GEBUKARA — Metroidvania Hutan Abyss</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Pixel MYTHOS — Setiap dosa punya asal mula</title>
+<meta name="description" content="Pixel MYTHOS: action RPG open world pixel-art. Jelajahi dunia prosedural tanpa ujung, ungkap kebenaran 7 kerajaan dosa, kalahkan para penguasanya.">
+<meta name="theme-color" content="#0b0e1a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=75">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main id="stage" aria-label="Game GEBUKARA">
-  <canvas id="game" aria-label="Arena permainan GEBUKARA"></canvas>
+<canvas id="game"></canvas>
 
-  <div id="loading" aria-live="polite">
-    <div class="loadCard">
-      <p class="loadTitle">GEBUKARA</p>
-      <p class="loadSub">Memuat hutan Abyss…</p>
-      <div class="loadBar"><div id="loadFill"></div></div>
-      <p id="loadPct" class="loadPct">0%</p>
-      <button id="loadEnter" class="loadEnter hidden" type="button">MASUK</button>
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="hud-left">
+    <div id="lvl-badge">Lv 1</div>
+    <div id="bars">
+      <div class="bar" id="bar-hp"><div class="bar-fill"></div><span class="bar-txt"></span></div>
+      <div class="bar slim" id="bar-st"><div class="bar-fill"></div></div>
+      <div class="bar slim" id="bar-ult"><div class="bar-fill"></div></div>
+      <div class="bar slim" id="bar-xp"><div class="bar-fill"></div></div>
+    </div>
+    <div id="hud-res"><span id="res-gold">🪙 0</span><span id="res-pot">🧪 3</span><span id="res-fish">🐟 0</span></div>
+  </div>
+  <div id="objective"><div id="obj-title"></div><div id="obj-dist"></div></div>
+  <div id="hud-right">
+    <canvas id="minimap" width="112" height="112"></canvas>
+    <div id="hud-btns">
+      <button class="icon-btn" id="btn-kingdoms" title="7 Dosa">👑</button>
+      <button class="icon-btn" id="btn-style" title="Gaya">⚔️</button>
+      <button class="icon-btn" id="btn-sound" title="Suara">🔊</button>
+      <button class="icon-btn" id="btn-pause" title="Jeda">⏸️</button>
+    </div>
+    <div id="clock"></div>
+  </div>
+  <div id="bossbar" class="hidden">
+    <div id="boss-name"></div>
+    <div id="boss-track"><div id="boss-fill"></div><div id="boss-shield"></div></div>
+  </div>
+  <div id="combo" class="hidden"></div>
+  <div id="interact-hint" class="hidden"></div>
+</div>
+
+<!-- Touch controls -->
+<div id="touch" class="hidden">
+  <div id="joy-zone"><div id="joy-base"><div id="joy-knob"></div></div></div>
+  <div id="touch-btns">
+    <button class="tbtn small" id="tb-whistle" data-act="whistle">🎵<small id="lb-whistle">Siul</small></button>
+    <button class="tbtn small" id="tb-potion" data-act="potion">🧪<small id="lb-potion">Ramuan</small></button>
+    <button class="tbtn" id="tb-dash" data-act="dash">💨<small>DASH</small></button>
+    <button class="tbtn" id="tb-act" data-act="act">✋<small id="lb-act">AKSI</small></button>
+    <button class="tbtn" id="tb-ult" data-act="ult">🌟<small>ULTI</small></button>
+    <button class="tbtn" id="tb-skill" data-act="skill">🔥<small id="lb-skill">JURUS</small></button>
+    <button class="tbtn big" id="tb-atk" data-act="atk">⚔️<small id="lb-atk">SERANG</small></button>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+<div id="vignette"></div>
+<div id="fade"></div>
+
+<!-- Main menu -->
+<section id="panel-menu" class="panel-screen">
+  <div class="menu-inner">
+    <div class="menu-kicker" id="menu-kicker">ACTION RPG · OPEN WORLD</div>
+    <h1 class="game-title">Pixel<br><span>MYTHOS</span></h1>
+    <p class="tagline" id="menu-tagline">“Setiap dosa punya asal mula.”</p>
+    <nav class="menu-nav">
+      <button class="menu-btn primary" id="m-continue">▶ <span data-i18n="continue">Lanjut</span></button>
+      <button class="menu-btn" id="m-new">✦ <span data-i18n="newgame">Mulai Baru</span></button>
+      <button class="menu-btn" id="m-create">🎨 <span data-i18n="create">Ruang Cipta</span></button>
+      <button class="menu-btn" id="m-settings">⚙️ <span data-i18n="settings">Pengaturan</span></button>
+      <button class="menu-btn" id="m-help">📖 <span data-i18n="howto">Cara Main</span></button>
+    </nav>
+    <div class="menu-foot">
+      <span id="menu-progress"></span>
+      <span id="menu-credit">Berdasarkan profil Pixel MYTHOS — Higa Brew · versi web prosedural original</span>
     </div>
   </div>
+</section>
 
-  <div id="topButtons" aria-label="Tombol sistem">
-    <button id="pauseBtn" class="sysBtn" type="button" aria-label="Jeda">II</button>
-    <button id="muteBtn" class="sysBtn" type="button" aria-label="Suara">♪</button>
+<!-- Generic panel shell -->
+<section id="panel" class="panel-screen hidden">
+  <div class="panel-card">
+    <header class="panel-head">
+      <h2 id="panel-title"></h2>
+      <button class="icon-btn" id="panel-close">✕</button>
+    </header>
+    <div class="panel-body" id="panel-body"></div>
+    <footer class="panel-foot" id="panel-foot"></footer>
   </div>
+</section>
 
-  <div id="areaTitle" aria-live="polite"><small id="areaSub"></small><strong id="areaName"></strong></div>
-  <div id="prompt" aria-live="polite"></div>
-  <div id="toast" aria-live="polite"></div>
+<!-- Dialog -->
+<section id="dialog" class="hidden">
+  <div id="dialog-card">
+    <div id="dialog-name"></div>
+    <p id="dialog-text"></p>
+    <div id="dialog-actions"></div>
+  </div>
+</section>
 
-  <section id="menu" aria-label="Menu utama">
-    <div class="menuShade"></div>
-    <div class="menuCard">
-      <p class="eyebrow" id="menuEyebrow">METROIDVANIA · TUJUH DUNIA</p>
-      <h1>GEBUK<span>ARA</span></h1>
-      <p class="tagline" id="menuTagline">24 Jam Menuju Hidup — tujuh hari, tujuh Fragmen Hidup.</p>
-      <div class="menuActions">
-        <button id="continueBtn" class="primary hidden" type="button">LANJUTKAN</button>
-        <button id="newBtn" class="primary" type="button">START GAME</button>
-        <button id="settingsBtn" class="ghost" type="button">PENGATURAN</button>
-        <button id="howBtn" class="ghost" type="button">CARA MAIN</button>
-      </div>
-      <p id="saveInfo" class="saveInfo"></p>
-      <p class="credit" id="menuCredit">hangxn · Key art menu, boss MARA & Ratu Lebah, latar hutan dibuat dengan Canva · Mossy · Plant · Slimes · BlueWizard · Sample Idle/Walk · Monster sheet kiriman Farhan</p>
-    </div>
-  </section>
-
-  <section id="panel" class="hidden" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
-    <div class="panelCard">
-      <button id="panelBack" class="panelBack" type="button" aria-label="Kembali">← KEMBALI</button>
-      <div class="panelScroll" id="panelScroll">
-        <p id="panelKicker"></p>
-        <h2 id="panelTitle"></h2>
-        <div id="panelBody"></div>
-        <div id="panelActions"></div>
-      </div>
-    </div>
-  </section>
-
-  <div id="touch" aria-label="Kontrol sentuh">
-    <div id="joy" aria-label="Analog gerak"><div id="joyKnob"></div></div>
-    <div id="buttons">
-      <button id="focusBtn" class="act small" type="button"><b>✦</b><span>FOKUS</span></button>
-      <button id="dashBtn" class="act small locked" type="button"><b>≫</b><span>DASH</span></button>
-      <button id="attackBtn" class="act" type="button"><b>⚔</b><span>SERANG</span></button>
-      <button id="jumpBtn" class="act big" type="button"><b>↑</b><span>LOMPAT</span></button>
-      <button id="interactBtn" class="act small interact hidden" type="button"><b>E</b><span>AKSI</span></button>
+<!-- Fishing -->
+<section id="fishing" class="hidden">
+  <div id="fish-card">
+    <div id="fish-title">🎣 Memancing…</div>
+    <div id="fish-track"><div id="fish-zone"></div><div id="fish-marker"></div></div>
+    <p id="fish-hint"></p>
+    <div class="row-btns">
+      <button class="menu-btn primary" id="fish-hit">Tarik!</button>
+      <button class="menu-btn" id="fish-cancel">Batal</button>
     </div>
   </div>
-</main>
-<script src="game.js?v=82"></script>
+</section>
+
+<script src="game.js"></script>
 </body>
 </html>
